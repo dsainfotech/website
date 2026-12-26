@@ -1,0 +1,264 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Core Helpers
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(val) {
+      return isBoundedString(val, 5, 180) && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidRefCode(val) {
+      return isBoundedString(val, 4, 32) && val.matches('^[A-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalUrl(val) {
+      return val is string && val.size() <= 300 && (val.size() == 0 || val.matches('^https?://.+'));
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'imayubalam@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'imayubalam@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (called on BOTH create and update)
+    // -------------------------------------------------------------------------
+    function isValidAdminUser(data) {
+      return isValidId(data.uid) &&
+        isValidEmail(data.email) &&
+        isBoundedString(data.displayName, 1, 120) &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return isValidRefCode(data.refCode) &&
+        isBoundedString(data.fullName, 2, 120) &&
+        isValidEmail(data.email) &&
+        isBoundedString(data.phone, 7, 40) &&
+        isBoundedString(data.companyName, 2, 140) &&
+        isBoundedString(data.serviceRequired, 2, 120) &&
+        isBoundedString(data.budgetRange, 2, 80) &&
+        isBoundedString(data.timeline, 2, 80) &&
+        data.preferredContact in ['Email', 'Phone', 'Video Call'] &&
+        isBoundedString(data.description, 20, 3000) &&
+        data.status in ['new', 'reviewing', 'quoted', 'won', 'archived'] &&
+        (!('notes' in data) || isBoundedString(data.notes, 0, 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return isValidRefCode(data.refCode) &&
+        isBoundedString(data.name, 2, 120) &&
+        isValidEmail(data.email) &&
+        (!('phone' in data) || isBoundedString(data.phone, 0, 40)) &&
+        isBoundedString(data.subject, 3, 160) &&
+        isBoundedString(data.message, 15, 3000) &&
+        data.status in ['new', 'in_progress', 'replied', 'archived'] &&
+        (!('notes' in data) || isBoundedString(data.notes, 0, 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCareerApplication(data) {
+      return isValidRefCode(data.refCode) &&
+        isBoundedString(data.fullName, 2, 120) &&
+        isValidEmail(data.email) &&
+        (!('phone' in data) || isBoundedString(data.phone, 0, 40)) &&
+        isBoundedString(data.role, 2, 140) &&
+        (!('portfolioUrl' in data) || isValidOptionalUrl(data.portfolioUrl)) &&
+        isBoundedString(data.message, 20, 3000) &&
+        data.status in ['new', 'reviewing', 'shortlisted', 'rejected', 'hired'] &&
+        (!('notes' in data) || isBoundedString(data.notes, 0, 2000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOpenRole(data) {
+      return isBoundedString(data.title, 2, 140) &&
+        data.department in ['Engineering', 'Design', 'Quality', 'Growth'] &&
+        isBoundedString(data.type, 2, 60) &&
+        isBoundedString(data.location, 2, 120) &&
+        isBoundedString(data.experience, 1, 60) &&
+        isBoundedString(data.summary, 10, 600) &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // /admins/{adminId}
+    // -------------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) &&
+        isValidAdminUser(incoming()) &&
+        incoming().keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        incoming().keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        incoming().uid == adminId &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(adminId) &&
+        isValidAdminUser(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName']) &&
+        incoming().uid == existing().uid &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin();
+      allow delete: if isValidId(adminId) &&
+        isBootstrappedAdmin() &&
+        adminId != request.auth.uid;
+    }
+
+    // -------------------------------------------------------------------------
+    // /enquiries/{enquiryId} — Public create (status == 'new'), Admin-only PII read/manage
+    // -------------------------------------------------------------------------
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().keys().hasAll([
+          'refCode', 'fullName', 'email', 'phone', 'companyName',
+          'serviceRequired', 'budgetRange', 'timeline', 'preferredContact',
+          'description', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'refCode', 'fullName', 'email', 'phone', 'companyName',
+          'serviceRequired', 'budgetRange', 'timeline', 'preferredContact',
+          'description', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']) &&
+        incoming().refCode == existing().refCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /contacts/{contactId} — Public create (status == 'new'), Admin-only PII read/manage
+    // -------------------------------------------------------------------------
+    match /contacts/{contactId} {
+      allow get: if isValidId(contactId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(contactId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().keys().hasAll([
+          'refCode', 'name', 'email', 'subject', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'refCode', 'name', 'email', 'phone', 'subject', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(contactId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']) &&
+        incoming().refCode == existing().refCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow delete: if isValidId(contactId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /career_applications/{applicationId} — Public create (status == 'new'), Admin-only PII read/manage
+    // -------------------------------------------------------------------------
+    match /career_applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(applicationId) &&
+        isValidCareerApplication(incoming()) &&
+        incoming().keys().hasAll([
+          'refCode', 'fullName', 'email', 'role', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'refCode', 'fullName', 'email', 'phone', 'role', 'portfolioUrl', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(applicationId) &&
+        isValidCareerApplication(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']) &&
+        incoming().refCode == existing().refCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow delete: if isValidId(applicationId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /open_roles/{roleId} — Public read of active roles only, Admin full CRUD
+    // -------------------------------------------------------------------------
+    match /open_roles/{roleId} {
+      allow get: if isValidId(roleId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isValidId(roleId) &&
+        isValidOpenRole(incoming()) &&
+        incoming().keys().hasAll([
+          'title', 'department', 'type', 'location', 'experience', 'summary', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'title', 'department', 'type', 'location', 'experience', 'summary', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(roleId) &&
+        isValidOpenRole(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'department', 'type', 'location', 'experience', 'summary', 'active', 'updatedAt'
+        ]) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow delete: if isValidId(roleId) && isAdmin();
+    }
+  }
+}

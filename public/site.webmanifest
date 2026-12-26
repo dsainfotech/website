@@ -1,0 +1,33 @@
+{
+  "name": "DSA Infotech – Software Engineering & Digital Solutions",
+  "short_name": "DSA Infotech",
+  "description": "Custom websites, mobile apps, SaaS platforms, AI tools, and cloud systems built to scale by DSA Infotech in Birgunj, Nepal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080D1A",
+  "theme_color": "#4169FF",
+  "lang": "en",
+  "categories": ["business", "technology", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
