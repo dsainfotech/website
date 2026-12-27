@@ -1,5 +1,6 @@
 import {
   ComponentType,
+  isValidElement,
   KeyboardEvent,
   ReactNode,
   useCallback,
@@ -52,8 +53,12 @@ function renderIconNode(
   className: string
 ): ReactNode {
   if (!icon) return null;
-  if (typeof icon === 'function') {
-    const Icon = icon;
+  if (isValidElement(icon)) return icon;
+  if (
+    typeof icon === 'function' ||
+    (typeof icon === 'object' && '$$typeof' in icon)
+  ) {
+    const Icon = icon as ComponentType<{ className?: string }>;
     return <Icon className={className} aria-hidden="true" />;
   }
   return icon;
