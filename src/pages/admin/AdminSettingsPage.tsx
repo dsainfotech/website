@@ -1,6 +1,11 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Copy, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { Copy, Mail, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+import {
+  AdminDataTable,
+  AdminDataTableColumn,
+} from '../../components/admin/AdminDataTable';
+import { AdminActionItem } from '../../components/admin/AdminActionMenu';
 import { SEO } from '../../components/common/SEO';
 import { useAuth } from '../../contexts/AuthContext';
 import {
@@ -62,7 +67,7 @@ export default function AdminSettingsPage() {
     }
   };
 
-  const handleRemove = async (targetUid: string) => {
+  const handleRemove = useCallback(async (targetUid: string) => {
     setError(null);
     try {
       await removeAdminUser(targetUid);
@@ -70,18 +75,88 @@ export default function AdminSettingsPage() {
     } catch (err) {
       setError(getFriendlyFirestoreMessage(err));
     }
-  };
+  }, []);
 
-  const copyMyUid = async () => {
-    if (!user?.uid) return;
+  const copyValue = useCallback(async (value: string, successText?: string) => {
     try {
-      await navigator.clipboard.writeText(user.uid);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(value);
+      if (successText) {
+        setMessage(successText);
+        setTimeout(() => setMessage(null), 2000);
+      }
     } catch {
       // ignore clipboard errors
     }
+  }, []);
+
+  const copyMyUid = async () => {
+    if (!user?.uid) return;
+    await copyValue(user.uid);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
+
+  const adminColumns = useMemo<AdminDataTableColumn<AdminUserRecord>[]>(
+    () => [
+      {
+        key: 'name',
+        header: 'Administrator',
+        sortValue: (admin) => admin.displayName,
+        render: (admin) => (
+          <div className="min-w-0">
+            <p className="font-medium text-slate-900 dark:text-slate-100 truncate">
+              {admin.displayName}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+              {admin.email}
+            </p>
+          </div>
+        ),
+      },
+      {
+        key: 'createdAt',
+        header: 'Added',
+        align: 'right',
+        sortValue: (admin) => admin.createdAt,
+        render: (admin) => (
+          <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            {formatShortDate(admin.createdAt)}
+          </span>
+        ),
+      },
+    ],
+    []
+  );
+
+  const getAdminActions = useCallback(
+    (admin: AdminUserRecord): AdminActionItem[] => [
+      {
+        key: 'copy-uid',
+        label: 'Copy UID',
+        icon: Copy,
+        color: 'default',
+        onClick: () => copyValue(admin.uid, `Copied UID for ${admin.displayName}.`),
+      },
+      {
+        key: 'email',
+        label: 'Send email',
+        icon: Mail,
+        color: 'info',
+        href: `mailto:${admin.email}`,
+      },
+      {
+        key: 'remove',
+        label: 'Remove access',
+        confirmLabel: 'Confirm remove',
+        icon: Trash2,
+        color: 'danger',
+        separatorBefore: true,
+        hidden: !isBootstrappedAdmin || admin.uid === user?.uid,
+        onClick: () => handleRemove(admin.uid),
+      },
+    ],
+    [copyValue, handleRemove, isBootstrappedAdmin, user?.uid]
+  );
 
   return (
     <AdminLayout>
@@ -122,40 +197,34 @@ export default function AdminSettingsPage() {
               </p>
             ) : null}
 
-            <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
-              {loading ? (
-                <div className="py-4 text-xs text-slate-500 dark:text-slate-400">Loading...</div>
-              ) : admins.length === 0 ? (
-                <div className="py-4 text-xs text-slate-500 dark:text-slate-400">
-                  No additional team administrators added yet.
-                </div>
-              ) : (
-                admins.map((admin) => (
-                  <div key={admin.uid} className="flex items-center justify-between gap-4 py-3.5">
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                        {admin.displayName}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                        {admin.email} · Added {formatShortDate(admin.createdAt)}
-                      </p>
-                    </div>
-                    {isBootstrappedAdmin && admin.uid !== user?.uid ? (
-                      <button
-                        type="button"
-                        onClick={() => void handleRemove(admin.uid)}
-                        aria-label={`Remove ${admin.displayName}`}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 cursor-pointer"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    ) : null}
-                  </div>
-                ))
-              )}
-            </div>
+            <AdminDataTable
+              className="mt-5"
+              data={admins}
+              columns={adminColumns}
+              getRowId={(admin) => admin.uid}
+              loading={loading}
+              loadingRows={3}
+              compact
+              minWidthClass="min-w-[420px]"
+              pagination={{ defaultPageSize: 5, pageSizeOptions: [5, 10, 20] }}
+              defaultSort={{ key: 'name', direction: 'asc' }}
+              search={{
+                placeholder: 'Search admins...',
+                filterFn: (a, q) =>
+                  a.displayName.toLowerCase().includes(q) ||
+                  a.email.toLowerCase().includes(q) ||
+                  a.uid.toLowerCase().includes(q),
+              }}
+              actions={getAdminActions}
+              actionsMenuAriaLabel={(admin) => `Actions for ${admin.displayName}`}
+              emptyState={{
+                icon: ShieldCheck,
+                title: 'No additional team administrators added yet',
+                description: 'Add a colleague below using their Firebase Auth UID.',
+              }}
+            />
 
-            <form onSubmit={(e) => void handleAdd(e)} className="mt-5 space-y-3">
+            <form onSubmit={(e) => void handleAdd(e)} className="mt-5 space-y-3 border-t border-slate-200 pt-5 dark:border-white/10">
               <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
                 Add administrator
               </p>

@@ -44,6 +44,16 @@ export default function HomePage() {
         title={SITE_CONFIG.defaultTitle}
         description={SITE_CONFIG.defaultDescription}
         canonicalPath={SITE_CONFIG.routes.home}
+        keywords={[
+          'DSA Infotech',
+          'software engineering Nepal',
+          'custom software development',
+          'web development Birgunj',
+          'mobile app development',
+          'SaaS development',
+          'AI integration',
+          'cloud solutions',
+        ]}
         schema={HOME_SCHEMA}
       />
       <HeroSection />

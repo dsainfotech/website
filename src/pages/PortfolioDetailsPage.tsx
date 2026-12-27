@@ -48,15 +48,30 @@ export default function PortfolioDetailsPage() {
         canonicalPath={`/portfolio/${project.slug}`}
         image={project.image || undefined}
         imageAlt={`${project.title} – ${project.domain}`}
+        type="article"
+        keywords={[
+          project.title,
+          project.category,
+          'case study',
+          SITE_CONFIG.name,
+          project.location,
+        ]}
         schema={[
           {
             '@context': 'https://schema.org',
             '@type': 'CreativeWork',
             name: project.title,
+            headline: `${project.title} – ${project.category} Case Study`,
             description: project.shortDescription,
             url: `${SITE_URL}/portfolio/${project.slug}`,
             sameAs: project.liveUrl,
             genre: project.category,
+            inLanguage: 'en',
+            keywords: `${project.title}, ${project.category}, ${project.location}`,
+            locationCreated: {
+              '@type': 'Place',
+              name: project.location,
+            },
             ...(project.image ? { image: project.image } : {}),
             creator: {
               '@type': 'Organization',

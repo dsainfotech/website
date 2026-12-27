@@ -1,16 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Archive,
+  CheckCircle2,
+  Clock,
   Download,
   ExternalLink,
+  Eye,
   Mail,
   Phone,
   RefreshCw,
-  Search,
   Trash2,
 } from 'lucide-react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { AdminDrawer } from '../../components/admin/AdminDrawer';
-import { AdminStatusLabel, formatStatusLabel } from '../../components/admin/AdminStatus';
+import {
+  AdminDataTable,
+  AdminDataTableColumn,
+  AdminDataTableFilter,
+} from '../../components/admin/AdminDataTable';
+import { AdminSelect, AdminSelectOption } from '../../components/admin/AdminSelect';
+import { AdminActionItem } from '../../components/admin/AdminActionMenu';
+import {
+  AdminStatusLabel,
+  formatStatusLabel,
+  getStatusMeta,
+} from '../../components/admin/AdminStatus';
 import { SEO } from '../../components/common/SEO';
 import {
   ContactRecord,
@@ -26,6 +40,7 @@ import { getFriendlyFirestoreMessage } from '../../lib/firebase';
 
 export default function AdminContactsPage() {
   const [items, setItems] = useState<ContactRecord[]>([]);
+  const [filteredRows, setFilteredRows] = useState<ContactRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -54,27 +69,53 @@ export default function AdminContactsPage() {
     void load();
   }, [load]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return items.filter((item) => {
-      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.email.toLowerCase().includes(q) ||
-        item.subject.toLowerCase().includes(q) ||
-        item.refCode.toLowerCase().includes(q)
-      );
-    });
-  }, [items, search, statusFilter]);
+  const statusSelectOptions = useMemo<AdminSelectOption<ContactStatus>[]>(
+    () =>
+      CONTACT_STATUSES.map((st) => {
+        const meta = getStatusMeta(st);
+        return {
+          value: st,
+          label: meta.label,
+          icon: meta.Icon,
+          colorClass: meta.colorClass,
+        };
+      }),
+    []
+  );
 
-  const openRecord = (record: ContactRecord) => {
+  const openRecord = useCallback((record: ContactRecord) => {
     setSelected(record);
     setDraftStatus(record.status);
     setDraftNotes(record.notes ?? '');
     setConfirmDelete(false);
     setFeedback(null);
-  };
+  }, []);
+
+  const quickUpdateStatus = useCallback(async (record: ContactRecord, nextStatus: ContactStatus) => {
+    setError(null);
+    try {
+      await updateContact(record.id, { status: nextStatus, notes: record.notes ?? '' });
+      setItems((prev) =>
+        prev.map((row) => (row.id === record.id ? { ...row, status: nextStatus } : row))
+      );
+      setSelected((prev) =>
+        prev && prev.id === record.id ? { ...prev, status: nextStatus } : prev
+      );
+    } catch (err) {
+      setError(getFriendlyFirestoreMessage(err));
+    }
+  }, []);
+
+  const deleteRecordById = useCallback(async (id: string) => {
+    setError(null);
+    try {
+      await deleteContact(id);
+      setItems((prev) => prev.filter((row) => row.id !== id));
+      setSelected((prev) => (prev && prev.id === id ? null : prev));
+    } catch (err) {
+      setError(getFriendlyFirestoreMessage(err));
+    }
+  }, []);
 
   const handleSave = async () => {
     if (!selected) return;
@@ -115,7 +156,7 @@ export default function AdminContactsPage() {
     exportToCsv(
       'dsa-infotech-contacts.csv',
       ['Ref', 'Name', 'Email', 'Phone', 'Subject', 'Status', 'Message', 'Created'],
-      filtered.map((item) => [
+      filteredRows.map((item) => [
         item.refCode,
         item.name,
         item.email,
@@ -128,6 +169,131 @@ export default function AdminContactsPage() {
     );
   };
 
+  const columns = useMemo<AdminDataTableColumn<ContactRecord>[]>(
+    () => [
+      {
+        key: 'sender',
+        header: 'Sender',
+        sortValue: (item) => item.name,
+        render: (item) => (
+          <div>
+            <p className="font-medium text-slate-950 dark:text-white">{item.name}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{item.email}</p>
+          </div>
+        ),
+      },
+      {
+        key: 'subject',
+        header: 'Subject',
+        sortValue: (item) => item.subject,
+        render: (item) => (
+          <span className="block max-w-md truncate text-slate-700 dark:text-slate-300">
+            {item.subject}
+          </span>
+        ),
+      },
+      {
+        key: 'status',
+        header: 'Status',
+        sortValue: (item) => item.status,
+        render: (item) => <AdminStatusLabel status={item.status} />,
+      },
+      {
+        key: 'createdAt',
+        header: 'Received',
+        align: 'right',
+        sortValue: (item) => item.createdAt,
+        render: (item) => (
+          <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            {formatShortDate(item.createdAt)}
+          </span>
+        ),
+      },
+    ],
+    []
+  );
+
+  const filters = useMemo<AdminDataTableFilter<ContactRecord>[]>(
+    () => [
+      {
+        key: 'status',
+        label: 'Filter contacts by status',
+        type: 'tabs',
+        value: statusFilter,
+        onChange: (val) => setStatusFilter(val as 'all' | ContactStatus),
+        includeCounts: true,
+        options: [
+          { value: 'all', label: 'All' },
+          ...CONTACT_STATUSES.map((st) => ({ value: st, label: formatStatusLabel(st) })),
+        ],
+        matchRow: (row, val) => row.status === val,
+      },
+    ],
+    [statusFilter]
+  );
+
+  const getRowActions = useCallback(
+    (item: ContactRecord): AdminActionItem[] => [
+      {
+        key: 'view',
+        label: 'Read message',
+        icon: Eye,
+        color: 'primary',
+        onClick: () => openRecord(item),
+      },
+      {
+        key: 'reply',
+        label: 'Reply by email',
+        icon: Mail,
+        color: 'info',
+        href: `mailto:${item.email}?subject=${encodeURIComponent(`Re: ${item.subject}`)}`,
+      },
+      {
+        key: 'call',
+        label: 'Call sender',
+        icon: Phone,
+        color: 'default',
+        href: `tel:${(item.phone ?? '').replace(/[^+\d]/g, '')}`,
+        hidden: !item.phone,
+      },
+      {
+        key: 'in-progress',
+        label: 'Mark In Progress',
+        icon: Clock,
+        color: 'warning',
+        separatorBefore: true,
+        hidden: item.status === 'in_progress',
+        onClick: () => quickUpdateStatus(item, 'in_progress'),
+      },
+      {
+        key: 'replied',
+        label: 'Mark Replied',
+        icon: CheckCircle2,
+        color: 'success',
+        hidden: item.status === 'replied',
+        onClick: () => quickUpdateStatus(item, 'replied'),
+      },
+      {
+        key: 'archive',
+        label: 'Archive',
+        icon: Archive,
+        color: 'default',
+        hidden: item.status === 'archived',
+        onClick: () => quickUpdateStatus(item, 'archived'),
+      },
+      {
+        key: 'delete',
+        label: 'Delete message',
+        confirmLabel: 'Confirm delete',
+        icon: Trash2,
+        color: 'danger',
+        separatorBefore: true,
+        onClick: () => deleteRecordById(item.id),
+      },
+    ],
+    [deleteRecordById, openRecord, quickUpdateStatus]
+  );
+
   return (
     <AdminLayout
       actions={
@@ -135,7 +301,7 @@ export default function AdminContactsPage() {
           <button
             type="button"
             onClick={handleExport}
-            disabled={filtered.length === 0}
+            disabled={filteredRows.length === 0}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5" />
@@ -164,113 +330,39 @@ export default function AdminContactsPage() {
         </p>
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="tablist"
-          aria-label="Filter contacts by status"
-          className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-[#0B1020] w-fit"
-        >
-          {(['all', ...CONTACT_STATUSES] as const).map((status) => {
-            const count =
-              status === 'all' ? items.length : items.filter((i) => i.status === status).length;
-            const active = statusFilter === status;
-            return (
-              <button
-                key={status}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setStatusFilter(status)}
-                className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
-                    : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                <span>{status === 'all' ? 'All' : formatStatusLabel(status)}</span>
-                <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-70">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search sender, email, subject..."
-            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#0B1020] dark:text-slate-100"
-          />
-        </div>
-      </div>
-
-      {error ? (
-        <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
-          {error}
-        </div>
-      ) : null}
-
-      <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]">
-        {loading ? (
-          <div className="divide-y divide-slate-200 dark:divide-white/10">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="flex h-12 items-center px-6">
-                <div className="h-3.5 w-full max-w-lg animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-              </div>
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="px-6 py-14 text-center">
-            <Mail className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-            <p className="mt-3 text-sm font-medium text-slate-900 dark:text-slate-100">
-              No contact messages found
-            </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {items.length === 0
-                ? 'Messages submitted through the Contact form will appear here.'
-                : 'Try adjusting your search or filter.'}
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.02] dark:text-slate-400">
-                <tr>
-                  <th className="px-5 py-3">Sender</th>
-                  <th className="px-4 py-3">Subject</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-5 py-3 text-right">Received</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-white/10">
-                {filtered.map((item) => (
-                  <tr
-                    key={item.id}
-                    onClick={() => openRecord(item)}
-                    className="cursor-pointer transition-colors hover:bg-slate-50/90 dark:hover:bg-white/[0.03]"
-                  >
-                    <td className="px-5 py-3">
-                      <p className="font-medium text-slate-950 dark:text-white">{item.name}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{item.email}</p>
-                    </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300 max-w-md truncate">
-                      {item.subject}
-                    </td>
-                    <td className="px-4 py-3">
-                      <AdminStatusLabel status={item.status} />
-                    </td>
-                    <td className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      {formatShortDate(item.createdAt)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+      <AdminDataTable
+        className="mt-6"
+        data={items}
+        columns={columns}
+        getRowId={(item) => item.id}
+        loading={loading}
+        error={error}
+        minWidthClass="min-w-[700px]"
+        defaultSort={{ key: 'createdAt', direction: 'desc' }}
+        onRowClick={openRecord}
+        onFilteredRowsChange={setFilteredRows}
+        search={{
+          value: search,
+          onChange: setSearch,
+          placeholder: 'Search sender, email, subject...',
+          filterFn: (item, q) =>
+            item.name.toLowerCase().includes(q) ||
+            item.email.toLowerCase().includes(q) ||
+            item.subject.toLowerCase().includes(q) ||
+            item.refCode.toLowerCase().includes(q),
+        }}
+        filters={filters}
+        actions={getRowActions}
+        actionsMenuAriaLabel={(item) => `Actions for ${item.name}`}
+        emptyState={{
+          icon: Mail,
+          title: 'No contact messages found',
+          description:
+            items.length === 0
+              ? 'Messages submitted through the Contact form will appear here.'
+              : 'Try adjusting your search or filter.',
+        }}
+      />
 
       <AdminDrawer
         open={Boolean(selected)}
@@ -316,18 +408,12 @@ export default function AdminContactsPage() {
                 <label htmlFor="contact-status" className="text-xs font-medium text-slate-700 dark:text-slate-300">
                   Status
                 </label>
-                <select
+                <AdminSelect
                   id="contact-status"
                   value={draftStatus}
-                  onChange={(e) => setDraftStatus(e.target.value as ContactStatus)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
-                >
-                  {CONTACT_STATUSES.map((st) => (
-                    <option key={st} value={st}>
-                      {formatStatusLabel(st)}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setDraftStatus}
+                  options={statusSelectOptions}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">

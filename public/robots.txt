@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
 
-Sitemap: https://dsainfotech.dev/sitemap.xml
+Sitemap: https://dsainfotech.com/sitemap.xml

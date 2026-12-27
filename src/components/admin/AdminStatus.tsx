@@ -85,3 +85,14 @@ export function AdminStatusLabel({ status }: { status: string }) {
 export function formatStatusLabel(status: string): string {
   return STATUS_META[status]?.label ?? status.replace(/_/g, ' ');
 }
+
+export function getStatusMeta(status: string) {
+  return (
+    STATUS_META[status] ?? {
+      label: status.replace(/_/g, ' '),
+      colorClass: 'text-slate-600 dark:text-slate-400',
+      Icon: Clock,
+    }
+  );
+}
+

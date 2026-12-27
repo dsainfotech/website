@@ -1,18 +1,36 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Briefcase,
+  CheckCircle2,
   Download,
   ExternalLink,
+  Eye,
   Mail,
+  PauseCircle,
+  Pencil,
   Phone,
+  PlayCircle,
   Plus,
   RefreshCw,
-  Search,
+  Star,
   Trash2,
+  UserCheck,
+  XCircle,
 } from 'lucide-react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { AdminDrawer } from '../../components/admin/AdminDrawer';
-import { AdminStatusLabel, formatStatusLabel } from '../../components/admin/AdminStatus';
+import {
+  AdminDataTable,
+  AdminDataTableColumn,
+  AdminDataTableFilter,
+} from '../../components/admin/AdminDataTable';
+import { AdminSelect, AdminSelectOption } from '../../components/admin/AdminSelect';
+import { AdminActionItem } from '../../components/admin/AdminActionMenu';
+import {
+  AdminStatusLabel,
+  formatStatusLabel,
+  getStatusMeta,
+} from '../../components/admin/AdminStatus';
 import { SEO } from '../../components/common/SEO';
 import {
   CareerApplicationRecord,
@@ -43,11 +61,16 @@ type CareerTab = 'applications' | 'roles';
 export default function AdminCareersPage() {
   const [tab, setTab] = useState<CareerTab>('applications');
   const [applications, setApplications] = useState<CareerApplicationRecord[]>([]);
+  const [filteredApps, setFilteredApps] = useState<CareerApplicationRecord[]>([]);
   const [roles, setRoles] = useState<OpenRoleRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ApplicationStatus>('all');
+  const [portfolioFilter, setPortfolioFilter] = useState<string>('all');
+  const [roleSearch, setRoleSearch] = useState('');
+  const [roleDeptFilter, setRoleDeptFilter] = useState<string>('all');
+  const [roleStatusFilter, setRoleStatusFilter] = useState<string>('all');
 
   // Application drawer state
   const [selectedApp, setSelectedApp] = useState<CareerApplicationRecord | null>(null);
@@ -57,7 +80,7 @@ export default function AdminCareersPage() {
   const [confirmDeleteApp, setConfirmDeleteApp] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  // Role modal/drawer state
+  // Role drawer state
   const [roleDrawerOpen, setRoleDrawerOpen] = useState(false);
   const [editingRoleId, setEditingRoleId] = useState<string | undefined>(undefined);
   const [roleTitle, setRoleTitle] = useState('');
@@ -69,7 +92,6 @@ export default function AdminCareersPage() {
   const [roleActive, setRoleActive] = useState(true);
   const [roleFeedback, setRoleFeedback] = useState<string | null>(null);
   const [seedingRoles, setSeedingRoles] = useState(false);
-  const [confirmDeleteRoleId, setConfirmDeleteRoleId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -92,27 +114,61 @@ export default function AdminCareersPage() {
     void load();
   }, [load]);
 
-  const filteredApps = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return applications.filter((item) => {
-      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
-      if (!q) return true;
-      return (
-        item.fullName.toLowerCase().includes(q) ||
-        item.email.toLowerCase().includes(q) ||
-        item.role.toLowerCase().includes(q) ||
-        item.refCode.toLowerCase().includes(q)
-      );
-    });
-  }, [applications, search, statusFilter]);
+  const statusSelectOptions = useMemo<AdminSelectOption<ApplicationStatus>[]>(
+    () =>
+      APPLICATION_STATUSES.map((st) => {
+        const meta = getStatusMeta(st);
+        return {
+          value: st,
+          label: meta.label,
+          icon: meta.Icon,
+          colorClass: meta.colorClass,
+        };
+      }),
+    []
+  );
 
-  const openApp = (record: CareerApplicationRecord) => {
+  const departmentSelectOptions = useMemo<AdminSelectOption<RoleDepartment>[]>(
+    () => ROLE_DEPARTMENTS.map((dept) => ({ value: dept, label: dept })),
+    []
+  );
+
+  const openApp = useCallback((record: CareerApplicationRecord) => {
     setSelectedApp(record);
     setDraftStatus(record.status);
     setDraftNotes(record.notes ?? '');
     setConfirmDeleteApp(false);
     setFeedback(null);
-  };
+  }, []);
+
+  const quickUpdateAppStatus = useCallback(
+    async (record: CareerApplicationRecord, nextStatus: ApplicationStatus) => {
+      setError(null);
+      try {
+        await updateCareerApplication(record.id, { status: nextStatus, notes: record.notes ?? '' });
+        setApplications((prev) =>
+          prev.map((row) => (row.id === record.id ? { ...row, status: nextStatus } : row))
+        );
+        setSelectedApp((prev) =>
+          prev && prev.id === record.id ? { ...prev, status: nextStatus } : prev
+        );
+      } catch (err) {
+        setError(getFriendlyFirestoreMessage(err));
+      }
+    },
+    []
+  );
+
+  const deleteAppById = useCallback(async (id: string) => {
+    setError(null);
+    try {
+      await deleteCareerApplication(id);
+      setApplications((prev) => prev.filter((row) => row.id !== id));
+      setSelectedApp((prev) => (prev && prev.id === id ? null : prev));
+    } catch (err) {
+      setError(getFriendlyFirestoreMessage(err));
+    }
+  }, []);
 
   const handleSaveApp = async () => {
     if (!selectedApp) return;
@@ -149,7 +205,7 @@ export default function AdminCareersPage() {
     }
   };
 
-  const openNewRoleDrawer = () => {
+  const openNewRoleDrawer = useCallback(() => {
     setEditingRoleId(undefined);
     setRoleTitle('');
     setRoleDepartment('Engineering');
@@ -160,9 +216,9 @@ export default function AdminCareersPage() {
     setRoleActive(true);
     setRoleFeedback(null);
     setRoleDrawerOpen(true);
-  };
+  }, []);
 
-  const openEditRoleDrawer = (role: OpenRoleRecord) => {
+  const openEditRoleDrawer = useCallback((role: OpenRoleRecord) => {
     setEditingRoleId(role.id);
     setRoleTitle(role.title);
     setRoleDepartment(role.department);
@@ -173,7 +229,7 @@ export default function AdminCareersPage() {
     setRoleActive(role.active);
     setRoleFeedback(null);
     setRoleDrawerOpen(true);
-  };
+  }, []);
 
   const handleSaveRole = async (e: FormEvent) => {
     e.preventDefault();
@@ -203,7 +259,7 @@ export default function AdminCareersPage() {
     }
   };
 
-  const handleToggleRole = async (role: OpenRoleRecord) => {
+  const handleToggleRole = useCallback(async (role: OpenRoleRecord) => {
     try {
       await toggleOpenRoleActive(role.id, !role.active);
       setRoles((prev) =>
@@ -212,17 +268,16 @@ export default function AdminCareersPage() {
     } catch (err) {
       setError(getFriendlyFirestoreMessage(err));
     }
-  };
+  }, []);
 
-  const handleDeleteRole = async (id: string) => {
+  const handleDeleteRole = useCallback(async (id: string) => {
     try {
       await deleteOpenRole(id);
       setRoles((prev) => prev.filter((item) => item.id !== id));
-      setConfirmDeleteRoleId(null);
     } catch (err) {
       setError(getFriendlyFirestoreMessage(err));
     }
-  };
+  }, []);
 
   const handleSeedDefaultRoles = async () => {
     setSeedingRoles(true);
@@ -253,6 +308,282 @@ export default function AdminCareersPage() {
       ])
     );
   };
+
+  const appColumns = useMemo<AdminDataTableColumn<CareerApplicationRecord>[]>(
+    () => [
+      {
+        key: 'candidate',
+        header: 'Candidate',
+        sortValue: (app) => app.fullName,
+        render: (app) => (
+          <div>
+            <p className="font-medium text-slate-950 dark:text-white">{app.fullName}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{app.email}</p>
+          </div>
+        ),
+      },
+      {
+        key: 'role',
+        header: 'Role',
+        sortValue: (app) => app.role,
+        render: (app) => <span className="text-slate-700 dark:text-slate-300">{app.role}</span>,
+      },
+      {
+        key: 'portfolio',
+        header: 'Portfolio',
+        hideBelow: 'md',
+        sortValue: (app) => (app.portfolioUrl ? 1 : 0),
+        render: (app) =>
+          app.portfolioUrl ? (
+            <a
+              href={app.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE]"
+            >
+              Link
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          ) : (
+            <span className="text-xs text-slate-400">—</span>
+          ),
+      },
+      {
+        key: 'status',
+        header: 'Stage',
+        sortValue: (app) => app.status,
+        render: (app) => <AdminStatusLabel status={app.status} />,
+      },
+      {
+        key: 'createdAt',
+        header: 'Applied',
+        align: 'right',
+        sortValue: (app) => app.createdAt,
+        render: (app) => (
+          <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            {formatShortDate(app.createdAt)}
+          </span>
+        ),
+      },
+    ],
+    []
+  );
+
+  const appFilters = useMemo<AdminDataTableFilter<CareerApplicationRecord>[]>(
+    () => [
+      {
+        key: 'status',
+        label: 'Filter applications by status',
+        type: 'tabs',
+        value: statusFilter,
+        onChange: (val) => setStatusFilter(val as 'all' | ApplicationStatus),
+        includeCounts: true,
+        options: [
+          { value: 'all', label: 'All' },
+          ...APPLICATION_STATUSES.map((st) => ({ value: st, label: formatStatusLabel(st) })),
+        ],
+        matchRow: (row, val) => row.status === val,
+      },
+      {
+        key: 'portfolio',
+        label: 'Filter by portfolio link',
+        type: 'select',
+        value: portfolioFilter,
+        onChange: setPortfolioFilter,
+        options: [
+          { value: 'all', label: 'All candidates' },
+          { value: 'has_link', label: 'With portfolio link' },
+          { value: 'no_link', label: 'No link attached' },
+        ],
+        matchRow: (row, val) =>
+          val === 'has_link' ? Boolean(row.portfolioUrl) : !row.portfolioUrl,
+      },
+    ],
+    [portfolioFilter, statusFilter]
+  );
+
+  const getAppActions = useCallback(
+    (app: CareerApplicationRecord): AdminActionItem[] => [
+      {
+        key: 'view',
+        label: 'Review application',
+        icon: Eye,
+        color: 'primary',
+        onClick: () => openApp(app),
+      },
+      {
+        key: 'email',
+        label: 'Email candidate',
+        icon: Mail,
+        color: 'info',
+        href: `mailto:${app.email}?subject=${encodeURIComponent(`Your application for ${app.role}`)}`,
+      },
+      {
+        key: 'portfolio',
+        label: 'Open portfolio',
+        icon: ExternalLink,
+        color: 'default',
+        href: app.portfolioUrl,
+        external: true,
+        hidden: !app.portfolioUrl,
+      },
+      {
+        key: 'shortlist',
+        label: 'Shortlist',
+        icon: Star,
+        color: 'warning',
+        separatorBefore: true,
+        hidden: app.status === 'shortlisted',
+        onClick: () => quickUpdateAppStatus(app, 'shortlisted'),
+      },
+      {
+        key: 'hire',
+        label: 'Mark Hired',
+        icon: UserCheck,
+        color: 'success',
+        hidden: app.status === 'hired',
+        onClick: () => quickUpdateAppStatus(app, 'hired'),
+      },
+      {
+        key: 'reject',
+        label: 'Mark Rejected',
+        icon: XCircle,
+        color: 'danger',
+        hidden: app.status === 'rejected',
+        onClick: () => quickUpdateAppStatus(app, 'rejected'),
+      },
+      {
+        key: 'delete',
+        label: 'Delete application',
+        confirmLabel: 'Confirm delete',
+        icon: Trash2,
+        color: 'danger',
+        separatorBefore: true,
+        onClick: () => deleteAppById(app.id),
+      },
+    ],
+    [deleteAppById, openApp, quickUpdateAppStatus]
+  );
+
+  const roleColumns = useMemo<AdminDataTableColumn<OpenRoleRecord>[]>(
+    () => [
+      {
+        key: 'title',
+        header: 'Role Title',
+        sortValue: (role) => role.title,
+        render: (role) => (
+          <div>
+            <p className="font-medium text-slate-950 dark:text-white">{role.title}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {role.type} · {role.experience}
+            </p>
+          </div>
+        ),
+      },
+      {
+        key: 'department',
+        header: 'Department',
+        sortValue: (role) => role.department,
+        render: (role) => (
+          <span className="text-slate-600 dark:text-slate-300">{role.department}</span>
+        ),
+      },
+      {
+        key: 'location',
+        header: 'Location',
+        sortValue: (role) => role.location,
+        hideBelow: 'md',
+        render: (role) => (
+          <span className="text-xs text-slate-600 dark:text-slate-400">{role.location}</span>
+        ),
+      },
+      {
+        key: 'active',
+        header: 'Status',
+        sortValue: (role) => (role.active ? 'Open' : 'Paused'),
+        render: (role) => (
+          <span
+            className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+              role.active
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            {role.active ? (
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <PauseCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            {role.active ? 'Open' : 'Paused'}
+          </span>
+        ),
+      },
+    ],
+    []
+  );
+
+  const roleFilters = useMemo<AdminDataTableFilter<OpenRoleRecord>[]>(
+    () => [
+      {
+        key: 'status',
+        label: 'Filter roles by visibility',
+        type: 'tabs',
+        value: roleStatusFilter,
+        onChange: setRoleStatusFilter,
+        includeCounts: true,
+        options: [
+          { value: 'all', label: 'All' },
+          { value: 'open', label: 'Open' },
+          { value: 'paused', label: 'Paused' },
+        ],
+        matchRow: (row, val) => (val === 'open' ? row.active : !row.active),
+      },
+      {
+        key: 'department',
+        label: 'Filter by department',
+        type: 'select',
+        value: roleDeptFilter,
+        onChange: setRoleDeptFilter,
+        includeCounts: true,
+        options: [
+          { value: 'all', label: 'All departments' },
+          ...ROLE_DEPARTMENTS.map((d) => ({ value: d, label: d })),
+        ],
+        matchRow: (row, val) => row.department === val,
+      },
+    ],
+    [roleDeptFilter, roleStatusFilter]
+  );
+
+  const getRoleActions = useCallback(
+    (role: OpenRoleRecord): AdminActionItem[] => [
+      {
+        key: 'edit',
+        label: 'Edit role',
+        icon: Pencil,
+        color: 'primary',
+        onClick: () => openEditRoleDrawer(role),
+      },
+      {
+        key: 'toggle',
+        label: role.active ? 'Pause listing' : 'Publish listing',
+        icon: role.active ? PauseCircle : PlayCircle,
+        color: role.active ? 'warning' : 'success',
+        onClick: () => handleToggleRole(role),
+      },
+      {
+        key: 'delete',
+        label: 'Delete role',
+        confirmLabel: 'Confirm delete',
+        icon: Trash2,
+        color: 'danger',
+        separatorBefore: true,
+        onClick: () => handleDeleteRole(role.id),
+      },
+    ],
+    [handleDeleteRole, handleToggleRole, openEditRoleDrawer]
+  );
 
   return (
     <AdminLayout
@@ -304,7 +635,7 @@ export default function AdminCareersPage() {
         <div
           role="tablist"
           aria-label="Careers section tabs"
-          className="flex items-center gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-[#0B1020] w-fit"
+          className="flex w-fit items-center gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-[#0B1020]"
         >
           <button
             type="button"
@@ -335,240 +666,93 @@ export default function AdminCareersPage() {
         </div>
       </div>
 
-      {error ? (
-        <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
-          {error}
-        </div>
-      ) : null}
-
       {tab === 'applications' ? (
-        <>
-          <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              role="tablist"
-              aria-label="Filter applications by status"
-              className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-[#0B1020] w-fit"
-            >
-              {(['all', ...APPLICATION_STATUSES] as const).map((status) => {
-                const count =
-                  status === 'all'
-                    ? applications.length
-                    : applications.filter((i) => i.status === status).length;
-                const active = statusFilter === status;
-                return (
-                  <button
-                    key={status}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setStatusFilter(status)}
-                    className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
-                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
-                    }`}
-                  >
-                    <span>{status === 'all' ? 'All' : formatStatusLabel(status)}</span>
-                    <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-70">
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="relative w-full lg:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search applicant or role..."
-                className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#0B1020] dark:text-slate-100"
-              />
-            </div>
-          </div>
-
-          <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]">
-            {loading ? (
-              <div className="divide-y divide-slate-200 dark:divide-white/10">
-                {[1, 2, 3, 4].map((n) => (
-                  <div key={n} className="flex h-12 items-center px-6">
-                    <div className="h-3.5 w-full max-w-lg animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-                  </div>
-                ))}
-              </div>
-            ) : filteredApps.length === 0 ? (
-              <div className="px-6 py-14 text-center">
-                <Briefcase className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-                <p className="mt-3 text-sm font-medium text-slate-900 dark:text-slate-100">
-                  No applications found
-                </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Candidate submissions from the Careers page will appear here.
-                </p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.02] dark:text-slate-400">
-                    <tr>
-                      <th className="px-5 py-3">Candidate</th>
-                      <th className="px-4 py-3">Role</th>
-                      <th className="px-4 py-3">Portfolio</th>
-                      <th className="px-4 py-3">Stage</th>
-                      <th className="px-5 py-3 text-right">Applied</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-white/10">
-                    {filteredApps.map((app) => (
-                      <tr
-                        key={app.id}
-                        onClick={() => openApp(app)}
-                        className="cursor-pointer transition-colors hover:bg-slate-50/90 dark:hover:bg-white/[0.03]"
-                      >
-                        <td className="px-5 py-3">
-                          <p className="font-medium text-slate-950 dark:text-white">{app.fullName}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">{app.email}</p>
-                        </td>
-                        <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{app.role}</td>
-                        <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
-                          {app.portfolioUrl ? 'Link attached' : '—'}
-                        </td>
-                        <td className="px-4 py-3">
-                          <AdminStatusLabel status={app.status} />
-                        </td>
-                        <td className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                          {formatShortDate(app.createdAt)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </>
+        <AdminDataTable
+          className="mt-6"
+          data={applications}
+          columns={appColumns}
+          getRowId={(app) => app.id}
+          loading={loading}
+          error={error}
+          minWidthClass="min-w-[720px]"
+          defaultSort={{ key: 'createdAt', direction: 'desc' }}
+          onRowClick={openApp}
+          onFilteredRowsChange={setFilteredApps}
+          search={{
+            value: search,
+            onChange: setSearch,
+            placeholder: 'Search applicant or role...',
+            filterFn: (item, q) =>
+              item.fullName.toLowerCase().includes(q) ||
+              item.email.toLowerCase().includes(q) ||
+              item.role.toLowerCase().includes(q) ||
+              item.refCode.toLowerCase().includes(q),
+          }}
+          filters={appFilters}
+          actions={getAppActions}
+          actionsMenuAriaLabel={(app) => `Actions for ${app.fullName}`}
+          emptyState={{
+            icon: Briefcase,
+            title: 'No applications found',
+            description:
+              applications.length === 0
+                ? 'Candidate submissions from the Careers page will appear here.'
+                : 'Try adjusting your search or filter.',
+          }}
+        />
       ) : (
-        <div className="mt-6">
-          {loading ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-[#0B1020]">
-              <div className="h-4 w-48 animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-            </div>
-          ) : roles.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center dark:border-white/10 dark:bg-[#0B1020]">
-              <Briefcase className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-              <p className="mt-3 text-sm font-medium text-slate-900 dark:text-slate-100">
-                No managed roles stored yet
-              </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                The public Careers page falls back to the 5 default roles in code. You can import them
-                here to toggle visibility or edit them directly.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => void handleSeedDefaultRoles()}
-                  disabled={seedingRoles}
-                  className="inline-flex min-h-[38px] items-center rounded-lg bg-[#4169FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
-                >
-                  {seedingRoles ? 'Importing...' : 'Import 5 default roles'}
-                </button>
-                <button
-                  type="button"
-                  onClick={openNewRoleDrawer}
-                  className="inline-flex min-h-[38px] items-center rounded-lg border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer"
-                >
-                  Create custom role
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.02] dark:text-slate-400">
-                    <tr>
-                      <th className="px-5 py-3">Role Title</th>
-                      <th className="px-4 py-3">Department</th>
-                      <th className="px-4 py-3">Location</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-5 py-3 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-white/10">
-                    {roles.map((role) => (
-                      <tr key={role.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.03]">
-                        <td className="px-5 py-3.5">
-                          <p className="font-medium text-slate-950 dark:text-white">{role.title}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {role.type} · {role.experience}
-                          </p>
-                        </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
-                          {role.department}
-                        </td>
-                        <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
-                          {role.location}
-                        </td>
-                        <td className="px-4 py-3">
-                          <button
-                            type="button"
-                            onClick={() => void handleToggleRole(role)}
-                            className={`text-xs font-medium cursor-pointer hover:underline ${
-                              role.active
-                                ? 'text-emerald-700 dark:text-emerald-400'
-                                : 'text-slate-500 dark:text-slate-400'
-                            }`}
-                          >
-                            {role.active ? 'Open' : 'Paused'}
-                          </button>
-                        </td>
-                        <td className="px-5 py-3 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-3">
-                            <button
-                              type="button"
-                              onClick={() => openEditRoleDrawer(role)}
-                              className="text-xs font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE] cursor-pointer"
-                            >
-                              Edit
-                            </button>
-                            {confirmDeleteRoleId === role.id ? (
-                              <span className="inline-flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => void handleDeleteRole(role.id)}
-                                  className="text-xs font-medium text-rose-600 hover:underline cursor-pointer"
-                                >
-                                  Confirm
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setConfirmDeleteRoleId(null)}
-                                  className="text-xs text-slate-500 hover:underline cursor-pointer"
-                                >
-                                  Cancel
-                                </button>
-                              </span>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => setConfirmDeleteRoleId(role.id)}
-                                className="text-xs font-medium text-rose-600 hover:underline dark:text-rose-400 cursor-pointer"
-                              >
-                                Delete
-                              </button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-        </div>
+        <AdminDataTable
+          className="mt-6"
+          data={roles}
+          columns={roleColumns}
+          getRowId={(role) => role.id}
+          loading={loading}
+          error={error}
+          minWidthClass="min-w-[720px]"
+          defaultSort={{ key: 'title', direction: 'asc' }}
+          onRowClick={openEditRoleDrawer}
+          search={{
+            value: roleSearch,
+            onChange: setRoleSearch,
+            placeholder: 'Search role, department, location...',
+            filterFn: (role, q) =>
+              role.title.toLowerCase().includes(q) ||
+              role.department.toLowerCase().includes(q) ||
+              role.location.toLowerCase().includes(q) ||
+              role.type.toLowerCase().includes(q),
+          }}
+          filters={roleFilters}
+          actions={getRoleActions}
+          actionsMenuAriaLabel={(role) => `Actions for ${role.title}`}
+          emptyState={{
+            icon: Briefcase,
+            title: roles.length === 0 ? 'No managed roles stored yet' : 'No roles match your view',
+            description:
+              roles.length === 0
+                ? 'The public Careers page falls back to the 5 default roles in code. You can import them here to toggle visibility or edit them directly.'
+                : 'Try clearing your search or selecting another filter.',
+            action:
+              roles.length === 0 ? (
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => void handleSeedDefaultRoles()}
+                    disabled={seedingRoles}
+                    className="inline-flex min-h-[38px] items-center rounded-lg bg-[#4169FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+                  >
+                    {seedingRoles ? 'Importing...' : 'Import 5 default roles'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openNewRoleDrawer}
+                    className="inline-flex min-h-[38px] items-center rounded-lg border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer"
+                  >
+                    Create custom role
+                  </button>
+                </div>
+              ) : undefined,
+          }}
+        />
       )}
 
       {/* Application Detail Drawer */}
@@ -629,18 +813,12 @@ export default function AdminCareersPage() {
                 <label htmlFor="app-status" className="text-xs font-medium text-slate-700 dark:text-slate-300">
                   Hiring Stage
                 </label>
-                <select
+                <AdminSelect
                   id="app-status"
                   value={draftStatus}
-                  onChange={(e) => setDraftStatus(e.target.value as ApplicationStatus)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
-                >
-                  {APPLICATION_STATUSES.map((st) => (
-                    <option key={st} value={st}>
-                      {formatStatusLabel(st)}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setDraftStatus}
+                  options={statusSelectOptions}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">
@@ -732,18 +910,12 @@ export default function AdminCareersPage() {
               <label htmlFor="role-dept" className="text-xs font-medium text-slate-700 dark:text-slate-300">
                 Department
               </label>
-              <select
+              <AdminSelect
                 id="role-dept"
                 value={roleDepartment}
-                onChange={(e) => setRoleDepartment(e.target.value as RoleDepartment)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
-              >
-                {ROLE_DEPARTMENTS.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
+                onChange={setRoleDepartment}
+                options={departmentSelectOptions}
+              />
             </div>
 
             <div className="flex flex-col gap-1.5">

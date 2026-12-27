@@ -1,4 +1,4 @@
-const SITE_URL = 'https://dsainfotech.dev';
+const SITE_URL = 'https://dsainfotech.com';
 const BRAND_NAME = 'DSA Infotech';
 const LEGAL_NAME = `${BRAND_NAME} LLC`;
 const EMAIL = 'hello@dsainfotech.dev';

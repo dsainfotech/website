@@ -1,17 +1,30 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  CheckCircle2,
   Download,
   ExternalLink,
+  Eye,
   Mail,
   MessageSquareText,
   Phone,
   RefreshCw,
-  Search,
+  Send,
   Trash2,
 } from 'lucide-react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { AdminDrawer } from '../../components/admin/AdminDrawer';
-import { AdminStatusLabel, formatStatusLabel } from '../../components/admin/AdminStatus';
+import {
+  AdminDataTable,
+  AdminDataTableColumn,
+  AdminDataTableFilter,
+} from '../../components/admin/AdminDataTable';
+import { AdminSelect, AdminSelectOption } from '../../components/admin/AdminSelect';
+import { AdminActionItem } from '../../components/admin/AdminActionMenu';
+import {
+  AdminStatusLabel,
+  formatStatusLabel,
+  getStatusMeta,
+} from '../../components/admin/AdminStatus';
 import { SEO } from '../../components/common/SEO';
 import {
   deleteEnquiry,
@@ -27,10 +40,13 @@ import { getFriendlyFirestoreMessage } from '../../lib/firebase';
 
 export default function AdminEnquiriesPage() {
   const [items, setItems] = useState<EnquiryRecord[]>([]);
+  const [filteredRows, setFilteredRows] = useState<EnquiryRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | EnquiryStatus>('all');
+  const [budgetFilter, setBudgetFilter] = useState<string>('all');
+  const [channelFilter, setChannelFilter] = useState<string>('all');
   const [selected, setSelected] = useState<EnquiryRecord | null>(null);
   const [draftStatus, setDraftStatus] = useState<EnquiryStatus>('new');
   const [draftNotes, setDraftNotes] = useState('');
@@ -55,28 +71,71 @@ export default function AdminEnquiriesPage() {
     void load();
   }, [load]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return items.filter((item) => {
-      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
-      if (!q) return true;
-      return (
-        item.fullName.toLowerCase().includes(q) ||
-        item.companyName.toLowerCase().includes(q) ||
-        item.email.toLowerCase().includes(q) ||
-        item.serviceRequired.toLowerCase().includes(q) ||
-        item.refCode.toLowerCase().includes(q)
-      );
-    });
-  }, [items, search, statusFilter]);
+  const statusSelectOptions = useMemo<AdminSelectOption<EnquiryStatus>[]>(
+    () =>
+      ENQUIRY_STATUSES.map((st) => {
+        const meta = getStatusMeta(st);
+        return {
+          value: st,
+          label: meta.label,
+          icon: meta.Icon,
+          colorClass: meta.colorClass,
+        };
+      }),
+    []
+  );
 
-  const openRecord = (record: EnquiryRecord) => {
+  const budgetOptions = useMemo<AdminSelectOption<string>[]>(() => {
+    const unique = Array.from(new Set(items.map((i) => i.budgetRange).filter(Boolean))).sort();
+    return [
+      { value: 'all', label: 'All budgets' },
+      ...unique.map((budget) => ({ value: budget, label: budget })),
+    ];
+  }, [items]);
+
+  const channelOptions = useMemo<AdminSelectOption<string>[]>(
+    () => [
+      { value: 'all', label: 'All channels' },
+      { value: 'Email', label: 'Email' },
+      { value: 'Phone', label: 'Phone' },
+      { value: 'Video Call', label: 'Video Call' },
+    ],
+    []
+  );
+
+  const openRecord = useCallback((record: EnquiryRecord) => {
     setSelected(record);
     setDraftStatus(record.status);
     setDraftNotes(record.notes ?? '');
     setConfirmDelete(false);
     setFeedback(null);
-  };
+  }, []);
+
+  const quickUpdateStatus = useCallback(async (record: EnquiryRecord, nextStatus: EnquiryStatus) => {
+    setError(null);
+    try {
+      await updateEnquiry(record.id, { status: nextStatus, notes: record.notes ?? '' });
+      setItems((prev) =>
+        prev.map((row) => (row.id === record.id ? { ...row, status: nextStatus } : row))
+      );
+      setSelected((prev) =>
+        prev && prev.id === record.id ? { ...prev, status: nextStatus } : prev
+      );
+    } catch (err) {
+      setError(getFriendlyFirestoreMessage(err));
+    }
+  }, []);
+
+  const deleteRecordById = useCallback(async (id: string) => {
+    setError(null);
+    try {
+      await deleteEnquiry(id);
+      setItems((prev) => prev.filter((row) => row.id !== id));
+      setSelected((prev) => (prev && prev.id === id ? null : prev));
+    } catch (err) {
+      setError(getFriendlyFirestoreMessage(err));
+    }
+  }, []);
 
   const handleSave = async () => {
     if (!selected) return;
@@ -114,10 +173,11 @@ export default function AdminEnquiriesPage() {
   };
 
   const handleExport = () => {
+    const source = filteredRows;
     exportToCsv(
       'dsa-infotech-enquiries.csv',
       ['Ref', 'Full Name', 'Company', 'Email', 'Phone', 'Service', 'Budget', 'Timeline', 'Channel', 'Status', 'Created'],
-      filtered.map((item) => [
+      source.map((item) => [
         item.refCode,
         item.fullName,
         item.companyName,
@@ -133,6 +193,161 @@ export default function AdminEnquiriesPage() {
     );
   };
 
+  const columns = useMemo<AdminDataTableColumn<EnquiryRecord>[]>(
+    () => [
+      {
+        key: 'client',
+        header: 'Client',
+        sortValue: (item) => item.fullName,
+        render: (item) => (
+          <div>
+            <p className="font-medium text-slate-950 dark:text-white">{item.fullName}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{item.companyName}</p>
+          </div>
+        ),
+      },
+      {
+        key: 'service',
+        header: 'Service',
+        sortValue: (item) => item.serviceRequired,
+        render: (item) => (
+          <span className="text-slate-700 dark:text-slate-300">{item.serviceRequired}</span>
+        ),
+      },
+      {
+        key: 'budget',
+        header: 'Budget',
+        sortValue: (item) => item.budgetRange,
+        hideBelow: 'md',
+        render: (item) => (
+          <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap">
+            {item.budgetRange}
+          </span>
+        ),
+      },
+      {
+        key: 'timeline',
+        header: 'Timeline',
+        sortValue: (item) => item.timeline,
+        hideBelow: 'lg',
+        render: (item) => (
+          <span className="text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
+            {item.timeline}
+          </span>
+        ),
+      },
+      {
+        key: 'status',
+        header: 'Status',
+        sortValue: (item) => item.status,
+        render: (item) => <AdminStatusLabel status={item.status} />,
+      },
+      {
+        key: 'createdAt',
+        header: 'Received',
+        align: 'right',
+        sortValue: (item) => item.createdAt,
+        render: (item) => (
+          <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            {formatShortDate(item.createdAt)}
+          </span>
+        ),
+      },
+    ],
+    []
+  );
+
+  const filters = useMemo<AdminDataTableFilter<EnquiryRecord>[]>(
+    () => [
+      {
+        key: 'status',
+        label: 'Filter enquiries by status',
+        type: 'tabs',
+        value: statusFilter,
+        onChange: (val) => setStatusFilter(val as 'all' | EnquiryStatus),
+        includeCounts: true,
+        options: [
+          { value: 'all', label: 'All' },
+          ...ENQUIRY_STATUSES.map((st) => ({ value: st, label: formatStatusLabel(st) })),
+        ],
+        matchRow: (row, val) => row.status === val,
+      },
+      {
+        key: 'budget',
+        label: 'Filter by budget',
+        type: 'select',
+        value: budgetFilter,
+        onChange: setBudgetFilter,
+        options: budgetOptions,
+        matchRow: (row, val) => row.budgetRange === val,
+      },
+      {
+        key: 'channel',
+        label: 'Filter by contact channel',
+        type: 'select',
+        value: channelFilter,
+        onChange: setChannelFilter,
+        options: channelOptions,
+        matchRow: (row, val) => row.preferredContact === val,
+      },
+    ],
+    [budgetFilter, budgetOptions, channelFilter, channelOptions, statusFilter]
+  );
+
+  const getRowActions = useCallback(
+    (item: EnquiryRecord): AdminActionItem[] => [
+      {
+        key: 'view',
+        label: 'View details',
+        icon: Eye,
+        color: 'primary',
+        onClick: () => openRecord(item),
+      },
+      {
+        key: 'email',
+        label: 'Email client',
+        icon: Mail,
+        color: 'info',
+        href: `mailto:${item.email}?subject=${encodeURIComponent(`Re: ${item.serviceRequired} enquiry (${item.refCode})`)}`,
+      },
+      {
+        key: 'call',
+        label: 'Call client',
+        icon: Phone,
+        color: 'default',
+        href: `tel:${item.phone.replace(/[^+\d]/g, '')}`,
+        hidden: !item.phone,
+      },
+      {
+        key: 'mark-quoted',
+        label: 'Mark as Quoted',
+        icon: Send,
+        color: 'warning',
+        separatorBefore: true,
+        hidden: item.status === 'quoted',
+        onClick: () => quickUpdateStatus(item, 'quoted'),
+      },
+      {
+        key: 'mark-won',
+        label: 'Mark as Won',
+        icon: CheckCircle2,
+        color: 'success',
+        hidden: item.status === 'won',
+        onClick: () => quickUpdateStatus(item, 'won'),
+      },
+      {
+        key: 'delete',
+        label: 'Delete enquiry',
+        confirmLabel: 'Confirm delete',
+        icon: Trash2,
+        color: 'danger',
+        separatorBefore: true,
+        onClick: () => deleteRecordById(item.id),
+      },
+    ],
+    [deleteRecordById, openRecord, quickUpdateStatus]
+  );
+
   return (
     <AdminLayout
       actions={
@@ -140,7 +355,7 @@ export default function AdminEnquiriesPage() {
           <button
             type="button"
             onClick={handleExport}
-            disabled={filtered.length === 0}
+            disabled={filteredRows.length === 0}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5" />
@@ -169,123 +384,40 @@ export default function AdminEnquiriesPage() {
         </p>
       </div>
 
-      {/* Filters */}
-      <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="tablist"
-          aria-label="Filter enquiries by status"
-          className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1 dark:bg-[#0B1020] w-fit"
-        >
-          {(['all', ...ENQUIRY_STATUSES] as const).map((status) => {
-            const count =
-              status === 'all' ? items.length : items.filter((i) => i.status === status).length;
-            const active = statusFilter === status;
-            return (
-              <button
-                key={status}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setStatusFilter(status)}
-                className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
-                    : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
-                }`}
-              >
-                <span>{status === 'all' ? 'All' : formatStatusLabel(status)}</span>
-                <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-70">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, company, service..."
-            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#0B1020] dark:text-slate-100"
-          />
-        </div>
-      </div>
-
-      {error ? (
-        <div className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
-          {error}
-        </div>
-      ) : null}
-
-      {/* Table */}
-      <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]">
-        {loading ? (
-          <div className="divide-y divide-slate-200 dark:divide-white/10">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <div key={n} className="flex h-12 items-center px-6">
-                <div className="h-3.5 w-full max-w-lg animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-              </div>
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="px-6 py-14 text-center">
-            <MessageSquareText className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-            <p className="mt-3 text-sm font-medium text-slate-900 dark:text-slate-100">
-              No enquiries match your view
-            </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {items.length === 0
-                ? 'When someone submits the Get a Quote form, their brief appears here.'
-                : 'Try clearing your search or selecting another status filter.'}
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[780px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.02] dark:text-slate-400">
-                <tr>
-                  <th className="px-5 py-3">Client</th>
-                  <th className="px-4 py-3">Service</th>
-                  <th className="px-4 py-3">Budget</th>
-                  <th className="px-4 py-3">Timeline</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-5 py-3 text-right">Received</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-white/10">
-                {filtered.map((item) => (
-                  <tr
-                    key={item.id}
-                    onClick={() => openRecord(item)}
-                    className="cursor-pointer transition-colors hover:bg-slate-50/90 dark:hover:bg-white/[0.03]"
-                  >
-                    <td className="px-5 py-3">
-                      <p className="font-medium text-slate-950 dark:text-white">{item.fullName}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">{item.companyName}</p>
-                    </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                      {item.serviceRequired}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                      {item.budgetRange}
-                    </td>
-                    <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
-                      {item.timeline}
-                    </td>
-                    <td className="px-4 py-3">
-                      <AdminStatusLabel status={item.status} />
-                    </td>
-                    <td className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      {formatShortDate(item.createdAt)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+      <AdminDataTable
+        className="mt-6"
+        data={items}
+        columns={columns}
+        getRowId={(item) => item.id}
+        loading={loading}
+        error={error}
+        minWidthClass="min-w-[780px]"
+        defaultSort={{ key: 'createdAt', direction: 'desc' }}
+        onRowClick={openRecord}
+        onFilteredRowsChange={setFilteredRows}
+        search={{
+          value: search,
+          onChange: setSearch,
+          placeholder: 'Search name, company, service...',
+          filterFn: (item, q) =>
+            item.fullName.toLowerCase().includes(q) ||
+            item.companyName.toLowerCase().includes(q) ||
+            item.email.toLowerCase().includes(q) ||
+            item.serviceRequired.toLowerCase().includes(q) ||
+            item.refCode.toLowerCase().includes(q),
+        }}
+        filters={filters}
+        actions={getRowActions}
+        actionsMenuAriaLabel={(item) => `Actions for ${item.fullName}`}
+        emptyState={{
+          icon: MessageSquareText,
+          title: 'No enquiries match your view',
+          description:
+            items.length === 0
+              ? 'When someone submits the Get a Quote form, their brief appears here.'
+              : 'Try clearing your search or selecting another filter.',
+        }}
+      />
 
       {/* Detail Drawer */}
       <AdminDrawer
@@ -353,18 +485,12 @@ export default function AdminEnquiriesPage() {
                 <label htmlFor="enquiry-status" className="text-xs font-medium text-slate-700 dark:text-slate-300">
                   Pipeline Status
                 </label>
-                <select
+                <AdminSelect
                   id="enquiry-status"
                   value={draftStatus}
-                  onChange={(e) => setDraftStatus(e.target.value as EnquiryStatus)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
-                >
-                  {ENQUIRY_STATUSES.map((st) => (
-                    <option key={st} value={st}>
-                      {formatStatusLabel(st)}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setDraftStatus}
+                  options={statusSelectOptions}
+                />
               </div>
 
               <div className="flex flex-col gap-1.5">

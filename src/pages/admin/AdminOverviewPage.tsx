@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Briefcase,
+  Eye,
   Inbox,
   Mail,
   MessageSquareText,
@@ -18,6 +19,12 @@ import {
   YAxis,
 } from 'recharts';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+import {
+  AdminDataTable,
+  AdminDataTableColumn,
+  AdminDataTableFilter,
+} from '../../components/admin/AdminDataTable';
+import { AdminActionItem } from '../../components/admin/AdminActionMenu';
 import { AdminStatusLabel } from '../../components/admin/AdminStatus';
 import { SEO } from '../../components/common/SEO';
 import {
@@ -48,6 +55,8 @@ export default function AdminOverviewPage() {
   const [applications, setApplications] = useState<CareerApplicationRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [kindFilter, setKindFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -105,7 +114,7 @@ export default function AdminOverviewPage() {
     [enquiries, contacts, applications]
   );
 
-  const recentFeed = useMemo<FeedItem[]>(() => {
+  const combinedFeed = useMemo<FeedItem[]>(() => {
     const combined: FeedItem[] = [
       ...enquiries.map((e) => ({
         id: `enq-${e.id}`,
@@ -136,9 +145,7 @@ export default function AdminOverviewPage() {
       })),
     ];
 
-    return combined
-      .sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0))
-      .slice(0, 8);
+    return combined.sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
   }, [enquiries, contacts, applications]);
 
   const totalSubmissions = enquiries.length + contacts.length + applications.length;
@@ -173,6 +180,127 @@ export default function AdminOverviewPage() {
       icon: Briefcase,
     },
   ];
+
+  const feedColumns = useMemo<AdminDataTableColumn<FeedItem>[]>(
+    () => [
+      {
+        key: 'name',
+        header: 'Sender',
+        sortValue: (item) => item.name,
+        render: (item) => (
+          <Link
+            to={item.to}
+            className="font-medium text-slate-900 hover:text-[#4169FF] dark:text-slate-100 dark:hover:text-[#22D3EE] whitespace-nowrap"
+          >
+            {item.name}
+          </Link>
+        ),
+      },
+      {
+        key: 'kind',
+        header: 'Type',
+        sortValue: (item) => item.kind,
+        render: (item) => (
+          <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            {item.kind}
+          </span>
+        ),
+      },
+      {
+        key: 'detail',
+        header: 'Summary',
+        sortValue: (item) => item.detail,
+        hideBelow: 'sm',
+        render: (item) => (
+          <span className="block max-w-xs truncate text-slate-600 dark:text-slate-300">
+            {item.detail}
+          </span>
+        ),
+      },
+      {
+        key: 'status',
+        header: 'Status',
+        sortValue: (item) => item.status,
+        render: (item) => <AdminStatusLabel status={item.status} />,
+      },
+      {
+        key: 'date',
+        header: 'Date',
+        align: 'right',
+        sortValue: (item) => item.date,
+        render: (item) => (
+          <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            {formatShortDate(item.date)}
+          </span>
+        ),
+      },
+    ],
+    []
+  );
+
+  const feedFilters = useMemo<AdminDataTableFilter<FeedItem>[]>(
+    () => [
+      {
+        key: 'kind',
+        label: 'Filter by type',
+        type: 'select',
+        value: kindFilter,
+        onChange: setKindFilter,
+        includeCounts: true,
+        options: [
+          { value: 'all', label: 'All types' },
+          { value: 'Enquiry', label: 'Enquiries', icon: MessageSquareText },
+          { value: 'Contact', label: 'Contacts', icon: Mail },
+          { value: 'Application', label: 'Applications', icon: Briefcase },
+        ],
+        matchRow: (row, val) => row.kind === val,
+      },
+      {
+        key: 'status',
+        label: 'Filter by stage',
+        type: 'select',
+        value: statusFilter,
+        onChange: setStatusFilter,
+        options: [
+          { value: 'all', label: 'All statuses' },
+          { value: 'new', label: 'New' },
+          { value: 'active', label: 'In Progress / Reviewing' },
+          { value: 'closed', label: 'Closed / Done' },
+        ],
+        matchRow: (row, val) => {
+          if (val === 'new') return row.status === 'new';
+          if (val === 'active') {
+            return ['reviewing', 'in_progress', 'quoted', 'shortlisted'].includes(row.status);
+          }
+          if (val === 'closed') {
+            return ['won', 'replied', 'hired', 'rejected', 'archived'].includes(row.status);
+          }
+          return true;
+        },
+      },
+    ],
+    [kindFilter, statusFilter]
+  );
+
+  const getFeedActions = useCallback(
+    (item: FeedItem): AdminActionItem[] => [
+      {
+        key: 'open',
+        label: `Open in ${item.kind === 'Enquiry' ? 'Enquiries' : item.kind === 'Contact' ? 'Contacts' : 'Careers'}`,
+        icon: Eye,
+        color: 'primary',
+        to: item.to,
+      },
+      {
+        key: 'queue',
+        label: 'View all submissions',
+        icon: ArrowRight,
+        color: 'default',
+        to: item.to,
+      },
+    ],
+    []
+  );
 
   return (
     <AdminLayout
@@ -233,7 +361,7 @@ export default function AdminOverviewPage() {
         ))}
       </div>
 
-      {/* Main Split: Chart + Recent Activity */}
+      {/* Main Split: Chart + Site Catalog */}
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-white/10 dark:bg-[#0B1020]">
           <div className="flex items-center justify-between gap-4">
@@ -342,75 +470,36 @@ export default function AdminOverviewPage() {
         </div>
       </div>
 
-      {/* Recent Activity Table */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-white/10">
-          <h2 className="font-display text-base font-semibold text-slate-950 dark:text-white">
-            Recent Submissions
-          </h2>
-          <span className="text-xs text-slate-500 dark:text-slate-400">Latest 8 across all queues</span>
-        </div>
-
-        {loading ? (
-          <div className="divide-y divide-slate-200 dark:divide-white/10">
-            {[1, 2, 3, 4].map((row) => (
-              <div key={row} className="flex h-12 items-center px-6">
-                <div className="h-3.5 w-full max-w-md animate-pulse rounded bg-slate-200 dark:bg-white/10" />
-              </div>
-            ))}
-          </div>
-        ) : recentFeed.length === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <Inbox className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-            <p className="mt-3 text-sm font-medium text-slate-900 dark:text-slate-100">
-              No submissions yet
-            </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Submissions from the Contact, Get a Quote, and Careers forms will appear here automatically.
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.02] dark:text-slate-400">
-                <tr>
-                  <th className="px-6 py-3">Sender</th>
-                  <th className="px-4 py-3">Type</th>
-                  <th className="px-4 py-3">Summary</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-6 py-3 text-right">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-white/10">
-                {recentFeed.map((item) => (
-                  <tr
-                    key={item.id}
-                    className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.03]"
-                  >
-                    <td className="px-6 py-3 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
-                      <Link to={item.to} className="hover:text-[#4169FF] dark:hover:text-[#22D3EE]">
-                        {item.name}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      {item.kind}
-                    </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300 max-w-xs truncate">
-                      {item.detail}
-                    </td>
-                    <td className="px-4 py-3">
-                      <AdminStatusLabel status={item.status} />
-                    </td>
-                    <td className="px-6 py-3 text-right font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      {formatShortDate(item.date)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+      {/* Recent Submissions DataTable */}
+      <AdminDataTable
+        className="mt-6"
+        title="Recent Submissions"
+        subtitle="Combined queue across enquiries, contact messages, and career applications"
+        data={combinedFeed}
+        columns={feedColumns}
+        getRowId={(item) => item.id}
+        loading={loading}
+        loadingRows={4}
+        minWidthClass="min-w-[640px]"
+        defaultSort={{ key: 'date', direction: 'desc' }}
+        pagination={{ defaultPageSize: 8, pageSizeOptions: [5, 8, 15, 25] }}
+        search={{
+          placeholder: 'Search sender or summary...',
+          filterFn: (item, q) =>
+            item.name.toLowerCase().includes(q) ||
+            item.detail.toLowerCase().includes(q) ||
+            item.kind.toLowerCase().includes(q),
+        }}
+        filters={feedFilters}
+        actions={getFeedActions}
+        actionsMenuAriaLabel={(item) => `Actions for ${item.name}`}
+        emptyState={{
+          icon: Inbox,
+          title: 'No submissions yet',
+          description:
+            'Submissions from the Contact, Get a Quote, and Careers forms will appear here automatically.',
+        }}
+      />
     </AdminLayout>
   );
 }

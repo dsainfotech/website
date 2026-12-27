@@ -50,8 +50,10 @@ export default function ServiceDetailsPage() {
       '@type': 'Service',
       name: service.title,
       serviceType: service.category,
+      category: service.category,
       description: service.summary,
       url: `${SITE_URL}/services/${service.slug}`,
+      inLanguage: 'en',
       provider: {
         '@type': 'Organization',
         '@id': SITE_CONFIG.schemaIds.organization,
@@ -88,6 +90,12 @@ export default function ServiceDetailsPage() {
         title={service.title}
         description={service.summary}
         canonicalPath={`/services/${service.slug}`}
+        keywords={[
+          service.title,
+          service.category,
+          SITE_CONFIG.name,
+          SITE_CONFIG.shortLocation,
+        ]}
         schema={schema}
       />
 
