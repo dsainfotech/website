@@ -4,14 +4,36 @@ import { z } from 'zod';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useSubmitContactMutation } from '../../services/contactApi';
 import { SITE_CONFIG } from '../../data';
+import { VALIDATION_LIMITS } from '../../config/validation';
 import { Button } from '../ui/Button';
 
 const contactSchema = z.object({
-  name: z.string().trim().min(2, 'Please enter your full name'),
-  email: z.string().trim().email('Please enter a valid work email'),
-  phone: z.string().trim().optional(),
-  subject: z.string().trim().min(3, 'Please include a short subject'),
-  message: z.string().trim().min(15, 'Tell us a bit more about your inquiry (15+ characters)'),
+  name: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.fullName.min, 'Please enter your full name')
+    .max(VALIDATION_LIMITS.fullName.max, `Name must be ${VALIDATION_LIMITS.fullName.max} characters or fewer`),
+  email: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.email.min, 'Please enter a valid work email')
+    .max(VALIDATION_LIMITS.email.max, `Email must be ${VALIDATION_LIMITS.email.max} characters or fewer`)
+    .regex(VALIDATION_LIMITS.email.pattern, 'Please enter a valid work email'),
+  phone: z
+    .string()
+    .trim()
+    .max(VALIDATION_LIMITS.phone.max, `Phone must be ${VALIDATION_LIMITS.phone.max} characters or fewer`)
+    .optional(),
+  subject: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.subject.min, 'Please include a short subject')
+    .max(VALIDATION_LIMITS.subject.max, `Subject must be ${VALIDATION_LIMITS.subject.max} characters or fewer`),
+  message: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.message.minContact, 'Tell us a bit more about your inquiry (15+ characters)')
+    .max(VALIDATION_LIMITS.message.max, `Message must be ${VALIDATION_LIMITS.message.max} characters or fewer`),
 });
 
 type ContactValues = z.infer<typeof contactSchema>;
@@ -78,6 +100,7 @@ export function ContactForm() {
           <input
             id="contact-name"
             type="text"
+            maxLength={VALIDATION_LIMITS.fullName.max}
             placeholder="Alex Rivera"
             aria-invalid={Boolean(errors.name)}
             {...register('name')}
@@ -95,6 +118,7 @@ export function ContactForm() {
           <input
             id="contact-email"
             type="email"
+            maxLength={VALIDATION_LIMITS.email.max}
             placeholder="alex@company.com"
             aria-invalid={Boolean(errors.email)}
             {...register('email')}
@@ -114,10 +138,15 @@ export function ContactForm() {
           <input
             id="contact-phone"
             type="tel"
+            maxLength={VALIDATION_LIMITS.phone.max}
             placeholder={SITE_CONFIG.phonePlaceholder}
+            aria-invalid={Boolean(errors.phone)}
             {...register('phone')}
             className={inputClass}
           />
+          {errors.phone ? (
+            <p className="text-xs text-rose-600 dark:text-rose-400">{errors.phone.message}</p>
+          ) : null}
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -127,6 +156,7 @@ export function ContactForm() {
           <input
             id="contact-subject"
             type="text"
+            maxLength={VALIDATION_LIMITS.subject.max}
             placeholder="Custom SaaS platform inquiry"
             aria-invalid={Boolean(errors.subject)}
             {...register('subject')}
@@ -145,6 +175,7 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           rows={5}
+          maxLength={VALIDATION_LIMITS.message.max}
           placeholder="Outline your goals, current challenges, or target launch window..."
           aria-invalid={Boolean(errors.message)}
           {...register('message')}
@@ -157,7 +188,9 @@ export function ContactForm() {
 
       {error ? (
         <p className="text-sm text-rose-600 dark:text-rose-400">
-          Something went wrong submitting your message. Please try again.
+          {typeof error === 'object' && error !== null && 'error' in error && typeof error.error === 'string'
+            ? error.error
+            : 'Something went wrong submitting your message. Please try again.'}
         </p>
       ) : null}
 

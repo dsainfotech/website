@@ -5,36 +5,70 @@ import { z } from 'zod';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useSubmitCareerApplicationMutation } from '../../services/contactApi';
 import { CAREER_ROLES, SITE_CONFIG } from '../../data';
+import { VALIDATION_LIMITS } from '../../config/validation';
 import { Button } from '../ui/Button';
 
 const applicationSchema = z.object({
-  fullName: z.string().trim().min(2, 'Please enter your full name'),
-  email: z.string().trim().email('Please enter a valid email address'),
-  phone: z.string().trim().optional(),
-  role: z.string().trim().min(2, 'Please select a role or open application'),
+  fullName: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.fullName.min, 'Please enter your full name')
+    .max(VALIDATION_LIMITS.fullName.max, `Full name must be ${VALIDATION_LIMITS.fullName.max} characters or fewer`),
+  email: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.email.min, 'Please enter a valid email address')
+    .max(VALIDATION_LIMITS.email.max, `Email must be ${VALIDATION_LIMITS.email.max} characters or fewer`)
+    .regex(VALIDATION_LIMITS.email.pattern, 'Please enter a valid email address'),
+  phone: z
+    .string()
+    .trim()
+    .max(VALIDATION_LIMITS.phone.max, `Phone must be ${VALIDATION_LIMITS.phone.max} characters or fewer`)
+    .optional(),
+  role: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.role.min, 'Please select a role or open application')
+    .max(VALIDATION_LIMITS.role.max, `Role must be ${VALIDATION_LIMITS.role.max} characters or fewer`),
   portfolioUrl: z
     .string()
     .trim()
+    .max(VALIDATION_LIMITS.portfolioUrl.max, `URL must be ${VALIDATION_LIMITS.portfolioUrl.max} characters or fewer`)
     .refine(
-      (val) => !val || /^https?:\/\//i.test(val),
-      'Include https:// in your portfolio, GitHub, or LinkedIn link'
+      (val) => !val || /^https?:\/\/.+/i.test(val),
+      'Include a full link starting with https:// or http://'
     )
     .optional(),
   message: z
     .string()
     .trim()
-    .min(20, 'Share a short note on what you have built (20+ characters)'),
+    .min(VALIDATION_LIMITS.message.minLong, 'Share a short note on what you have built (20+ characters)')
+    .max(VALIDATION_LIMITS.message.max, `Message must be ${VALIDATION_LIMITS.message.max} characters or fewer`),
 });
 
 type ApplicationValues = z.infer<typeof applicationSchema>;
 
 interface CareerApplicationFormProps {
   selectedRole: string;
+  roles?: { id: string; title: string }[];
 }
 
-export function CareerApplicationForm({ selectedRole }: CareerApplicationFormProps) {
+export function CareerApplicationForm({ selectedRole, roles = CAREER_ROLES }: CareerApplicationFormProps) {
   const [submitCareerApplication, { isLoading, isSuccess, data, error, reset: resetMutation }] =
     useSubmitCareerApplicationMutation();
+
+  const roleOptions = Array.from(
+    new Map(
+      [
+        ...roles.map((r) => [r.title, r.id] as const),
+        ...(selectedRole &&
+        selectedRole !== SITE_CONFIG.legal.openApplicationLabel &&
+        !roles.some((r) => r.title === selectedRole)
+          ? ([[selectedRole, 'selected-role']] as const)
+          : []),
+      ]
+    ).entries()
+  ).map(([title, id]) => ({ id, title }));
 
   const {
     register,
@@ -56,16 +90,26 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
   }, [selectedRole, setValue]);
 
   const onSubmit = async (values: ApplicationValues) => {
+    const normalizedPortfolio = values.portfolioUrl
+      ? values.portfolioUrl.replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase())
+      : undefined;
     const res = await submitCareerApplication({
       fullName: values.fullName,
       email: values.email,
       phone: values.phone || undefined,
       role: values.role,
-      portfolioUrl: values.portfolioUrl || undefined,
+      portfolioUrl: normalizedPortfolio,
       message: values.message,
     });
     if ('data' in res) {
-      reset({ role: SITE_CONFIG.legal.openApplicationLabel });
+      reset({
+        fullName: '',
+        email: '',
+        phone: '',
+        role: SITE_CONFIG.legal.openApplicationLabel,
+        portfolioUrl: '',
+        message: '',
+      });
     }
   };
 
@@ -111,6 +155,7 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
           <input
             id="career-name"
             type="text"
+            maxLength={VALIDATION_LIMITS.fullName.max}
             placeholder="Your full name"
             aria-invalid={Boolean(errors.fullName)}
             {...register('fullName')}
@@ -128,6 +173,7 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
           <input
             id="career-email"
             type="email"
+            maxLength={VALIDATION_LIMITS.email.max}
             placeholder="you@example.com"
             aria-invalid={Boolean(errors.email)}
             {...register('email')}
@@ -153,7 +199,7 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
             <option value={SITE_CONFIG.legal.openApplicationLabel}>
               {SITE_CONFIG.legal.openApplicationLabel}
             </option>
-            {CAREER_ROLES.map((r) => (
+            {roleOptions.map((r) => (
               <option key={r.id} value={r.title}>
                 {r.title}
               </option>
@@ -171,10 +217,15 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
           <input
             id="career-phone"
             type="tel"
+            maxLength={VALIDATION_LIMITS.phone.max}
             placeholder={SITE_CONFIG.phonePlaceholder}
+            aria-invalid={Boolean(errors.phone)}
             {...register('phone')}
             className={inputClass}
           />
+          {errors.phone ? (
+            <p className="text-xs text-rose-600 dark:text-rose-400">{errors.phone.message}</p>
+          ) : null}
         </div>
       </div>
 
@@ -185,6 +236,7 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
         <input
           id="career-portfolio"
           type="url"
+          maxLength={VALIDATION_LIMITS.portfolioUrl.max}
           placeholder="https://github.com/yourhandle"
           aria-invalid={Boolean(errors.portfolioUrl)}
           {...register('portfolioUrl')}
@@ -202,6 +254,7 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
         <textarea
           id="career-message"
           rows={5}
+          maxLength={VALIDATION_LIMITS.message.max}
           placeholder="Tell us about a project you are proud of, your preferred stack or craft, and when you could start..."
           aria-invalid={Boolean(errors.message)}
           {...register('message')}
@@ -214,7 +267,9 @@ export function CareerApplicationForm({ selectedRole }: CareerApplicationFormPro
 
       {error ? (
         <p className="text-sm text-rose-600 dark:text-rose-400">
-          Unable to submit right now. Please try again or email us directly.
+          {typeof error === 'object' && error !== null && 'error' in error && typeof error.error === 'string'
+            ? error.error
+            : 'Unable to submit right now. Please try again or email us directly.'}
         </p>
       ) : null}
 

@@ -32,7 +32,7 @@ export const contactApi = baseApi.injectEndpoints({
           return {
             error: {
               status: 'CUSTOM_ERROR',
-              error: getFriendlyFirestoreMessage(error),
+              error: getFriendlyFirestoreMessage(error, 'public'),
             },
           };
         }
@@ -56,7 +56,7 @@ export const contactApi = baseApi.injectEndpoints({
           return {
             error: {
               status: 'CUSTOM_ERROR',
-              error: getFriendlyFirestoreMessage(error),
+              error: getFriendlyFirestoreMessage(error, 'public'),
             },
           };
         }
@@ -80,7 +80,7 @@ export const contactApi = baseApi.injectEndpoints({
           return {
             error: {
               status: 'CUSTOM_ERROR',
-              error: getFriendlyFirestoreMessage(error),
+              error: getFriendlyFirestoreMessage(error, 'public'),
             },
           };
         }

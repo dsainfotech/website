@@ -4,18 +4,52 @@ import { z } from 'zod';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useSubmitQuoteMutation } from '../../services/contactApi';
 import { SERVICES_DATA, SITE_CONFIG } from '../../data';
+import { VALIDATION_LIMITS } from '../../config/validation';
 import { Button } from '../ui/Button';
 
 const quoteSchema = z.object({
-  fullName: z.string().trim().min(2, 'Full name is required'),
-  email: z.string().trim().email('Enter a valid email address'),
-  phone: z.string().trim().min(7, 'Enter a valid phone number'),
-  companyName: z.string().trim().min(2, 'Company or project name is required'),
-  serviceRequired: z.string().min(1, 'Select a primary service'),
-  budgetRange: z.string().min(1, 'Select an estimated budget range'),
-  timeline: z.string().min(1, 'Select your target timeline'),
+  fullName: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.fullName.min, 'Full name is required')
+    .max(VALIDATION_LIMITS.fullName.max, `Full name must be ${VALIDATION_LIMITS.fullName.max} characters or fewer`),
+  email: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.email.min, 'Enter a valid email address')
+    .max(VALIDATION_LIMITS.email.max, `Email must be ${VALIDATION_LIMITS.email.max} characters or fewer`)
+    .regex(VALIDATION_LIMITS.email.pattern, 'Enter a valid email address'),
+  phone: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.phone.minRequired, 'Enter a valid phone number')
+    .max(VALIDATION_LIMITS.phone.max, `Phone must be ${VALIDATION_LIMITS.phone.max} characters or fewer`),
+  companyName: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.companyName.min, 'Company or project name is required')
+    .max(VALIDATION_LIMITS.companyName.max, `Company name must be ${VALIDATION_LIMITS.companyName.max} characters or fewer`),
+  serviceRequired: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.serviceRequired.min, 'Select a primary service')
+    .max(VALIDATION_LIMITS.serviceRequired.max, 'Selected service is too long'),
+  budgetRange: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.budgetRange.min, 'Select an estimated budget range')
+    .max(VALIDATION_LIMITS.budgetRange.max, 'Selected budget range is too long'),
+  timeline: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.timeline.min, 'Select your target timeline')
+    .max(VALIDATION_LIMITS.timeline.max, 'Selected timeline is too long'),
   preferredContact: z.enum(['Email', 'Phone', 'Video Call']),
-  description: z.string().trim().min(20, 'Please share at least a brief project summary (20+ characters)'),
+  description: z
+    .string()
+    .trim()
+    .min(VALIDATION_LIMITS.message.minLong, 'Please share at least a brief project summary (20+ characters)')
+    .max(VALIDATION_LIMITS.message.max, `Project summary must be ${VALIDATION_LIMITS.message.max} characters or fewer`),
 });
 
 type QuoteValues = z.infer<typeof quoteSchema>;
@@ -40,7 +74,17 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
   const onSubmit = async (values: QuoteValues) => {
     const res = await submitQuote(values);
     if ('data' in res) {
-      reset({ preferredContact: 'Video Call', serviceRequired: '' });
+      reset({
+        fullName: '',
+        email: '',
+        phone: '',
+        companyName: '',
+        serviceRequired: '',
+        budgetRange: '',
+        timeline: '',
+        preferredContact: 'Video Call',
+        description: '',
+      });
     }
   };
 
@@ -84,6 +128,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
           <input
             id="quote-fullName"
             type="text"
+            maxLength={VALIDATION_LIMITS.fullName.max}
             placeholder="Jordan Lee"
             aria-invalid={Boolean(errors.fullName)}
             {...register('fullName')}
@@ -101,6 +146,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
           <input
             id="quote-email"
             type="email"
+            maxLength={VALIDATION_LIMITS.email.max}
             placeholder="jordan@company.com"
             aria-invalid={Boolean(errors.email)}
             {...register('email')}
@@ -120,6 +166,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
           <input
             id="quote-phone"
             type="tel"
+            maxLength={VALIDATION_LIMITS.phone.max}
             placeholder={SITE_CONFIG.phonePlaceholder}
             aria-invalid={Boolean(errors.phone)}
             {...register('phone')}
@@ -137,6 +184,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
           <input
             id="quote-company"
             type="text"
+            maxLength={VALIDATION_LIMITS.companyName.max}
             placeholder="Company or Organization"
             aria-invalid={Boolean(errors.companyName)}
             {...register('companyName')}
@@ -245,6 +293,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
         <textarea
           id="quote-description"
           rows={5}
+          maxLength={VALIDATION_LIMITS.message.max}
           placeholder="Describe what you are building, key features, existing systems to integrate, and the business outcome you want to achieve..."
           aria-invalid={Boolean(errors.description)}
           {...register('description')}
@@ -257,7 +306,9 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
 
       {error ? (
         <p className="text-sm text-rose-600 dark:text-rose-400">
-          Submission could not be completed. Please review your fields and try again.
+          {typeof error === 'object' && error !== null && 'error' in error && typeof error.error === 'string'
+            ? error.error
+            : 'Submission could not be completed. Please review your fields and try again.'}
         </p>
       ) : null}
 

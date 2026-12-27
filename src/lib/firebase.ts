@@ -63,12 +63,18 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-export function getFriendlyFirestoreMessage(error: unknown): string {
+export function getFriendlyFirestoreMessage(
+  error: unknown,
+  scope: 'admin' | 'public' = 'admin'
+): string {
   const raw = error instanceof Error ? error.message : String(error);
   if (raw.includes('Quota exceeded')) {
     return 'Daily database quota exceeded. Quota resets at midnight Pacific time.';
   }
   if (raw.includes('permission-denied') || raw.includes('Missing or insufficient permissions')) {
+    if (scope === 'public') {
+      return 'Unable to save your submission right now. Please review your fields and try again.';
+    }
     return 'Access denied. Please sign in with an authorized administrator account.';
   }
   if (raw.includes('the client is offline')) {

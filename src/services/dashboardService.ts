@@ -183,7 +183,10 @@ export async function createCareerApplicationSubmission(payload: CareerApplicati
     docData.phone = clamp(payload.phone, VALIDATION_LIMITS.phone.max);
   }
   if (payload.portfolioUrl && payload.portfolioUrl.trim().length > 0) {
-    docData.portfolioUrl = clamp(payload.portfolioUrl, VALIDATION_LIMITS.portfolioUrl.max);
+    const normalizedUrl = payload.portfolioUrl
+      .trim()
+      .replace(/^https?:\/\//i, (scheme) => scheme.toLowerCase());
+    docData.portfolioUrl = clamp(normalizedUrl, VALIDATION_LIMITS.portfolioUrl.max);
   }
 
   try {
@@ -411,6 +414,7 @@ export async function fetchActiveOpenRolesPublic(): Promise<OpenRoleRecord[]> {
 export async function saveOpenRole(
   input: {
     id?: string;
+    isNew?: boolean;
     title: string;
     department: RoleDepartment;
     type: string;
@@ -421,9 +425,10 @@ export async function saveOpenRole(
   }
 ): Promise<string> {
   const id = input.id || generateDocId('role');
+  const shouldCreate = Boolean(input.isNew || !input.id);
   const path = `open_roles/${id}`;
   try {
-    if (input.id) {
+    if (!shouldCreate) {
       await updateDoc(doc(db, 'open_roles', id), {
         title: clamp(input.title, VALIDATION_LIMITS.roleTitle.max),
         department: input.department,
@@ -449,7 +454,7 @@ export async function saveOpenRole(
     }
     return id;
   } catch (error) {
-    handleFirestoreError(error, input.id ? OperationType.UPDATE : OperationType.CREATE, path);
+    handleFirestoreError(error, shouldCreate ? OperationType.CREATE : OperationType.UPDATE, path);
   }
 }
 
@@ -478,6 +483,7 @@ export async function seedDefaultRolesFromSite() {
   for (const role of CAREER_ROLES) {
     await saveOpenRole({
       id: role.id,
+      isNew: true,
       title: role.title,
       department: role.department,
       type: role.type,

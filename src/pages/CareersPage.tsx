@@ -538,7 +538,7 @@ export default function CareersPage() {
 
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#0B1020]">
-              <CareerApplicationForm selectedRole={selectedRole} />
+              <CareerApplicationForm selectedRole={selectedRole} roles={allRoles} />
             </div>
           </div>
         </div>

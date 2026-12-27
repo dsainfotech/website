@@ -52,6 +52,7 @@ import {
   ApplicationStatus,
   ROLE_DEPARTMENTS,
   RoleDepartment,
+  VALIDATION_LIMITS,
 } from '../../config/validation';
 import { getFriendlyFirestoreMessage } from '../../lib/firebase';
 import { SITE_CONFIG } from '../../data';
@@ -233,21 +234,59 @@ export default function AdminCareersPage() {
 
   const handleSaveRole = async (e: FormEvent) => {
     e.preventDefault();
-    if (roleTitle.trim().length < 2 || roleSummary.trim().length < 10) {
-      setRoleFeedback('Please provide a role title and a summary (10+ characters).');
+    const cleanTitle = roleTitle.trim();
+    const cleanType = roleType.trim();
+    const cleanLocation = roleLocation.trim();
+    const cleanExperience = roleExperience.trim();
+    const cleanSummary = roleSummary.trim();
+
+    if (
+      cleanTitle.length < VALIDATION_LIMITS.roleTitle.min ||
+      cleanTitle.length > VALIDATION_LIMITS.roleTitle.max
+    ) {
+      setRoleFeedback(`Role title must be ${VALIDATION_LIMITS.roleTitle.min}–${VALIDATION_LIMITS.roleTitle.max} characters.`);
       return;
     }
+    if (
+      cleanType.length < VALIDATION_LIMITS.roleType.min ||
+      cleanType.length > VALIDATION_LIMITS.roleType.max
+    ) {
+      setRoleFeedback(`Employment type must be ${VALIDATION_LIMITS.roleType.min}–${VALIDATION_LIMITS.roleType.max} characters.`);
+      return;
+    }
+    if (
+      cleanLocation.length < VALIDATION_LIMITS.roleLocation.min ||
+      cleanLocation.length > VALIDATION_LIMITS.roleLocation.max
+    ) {
+      setRoleFeedback(`Location must be ${VALIDATION_LIMITS.roleLocation.min}–${VALIDATION_LIMITS.roleLocation.max} characters.`);
+      return;
+    }
+    if (
+      cleanExperience.length < VALIDATION_LIMITS.roleExperience.min ||
+      cleanExperience.length > VALIDATION_LIMITS.roleExperience.max
+    ) {
+      setRoleFeedback(`Experience must be ${VALIDATION_LIMITS.roleExperience.min}–${VALIDATION_LIMITS.roleExperience.max} characters.`);
+      return;
+    }
+    if (
+      cleanSummary.length < VALIDATION_LIMITS.roleSummary.min ||
+      cleanSummary.length > VALIDATION_LIMITS.roleSummary.max
+    ) {
+      setRoleFeedback(`Role summary must be ${VALIDATION_LIMITS.roleSummary.min}–${VALIDATION_LIMITS.roleSummary.max} characters.`);
+      return;
+    }
+
     setSaving(true);
     setRoleFeedback(null);
     try {
       await saveOpenRole({
         id: editingRoleId,
-        title: roleTitle,
+        title: cleanTitle,
         department: roleDepartment,
-        type: roleType,
-        location: roleLocation,
-        experience: roleExperience,
-        summary: roleSummary,
+        type: cleanType,
+        location: cleanLocation,
+        experience: cleanExperience,
+        summary: cleanSummary,
         active: roleActive,
       });
       await load();

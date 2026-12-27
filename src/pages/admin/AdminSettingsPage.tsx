@@ -15,7 +15,7 @@ import {
   formatShortDate,
   removeAdminUser,
 } from '../../services/dashboardService';
-import { BOOTSTRAPPED_ADMIN_EMAIL } from '../../config/validation';
+import { BOOTSTRAPPED_ADMIN_EMAIL, VALIDATION_LIMITS } from '../../config/validation';
 import { getFriendlyFirestoreMessage } from '../../lib/firebase';
 import { SITE_CONFIG } from '../../data';
 
@@ -50,11 +50,39 @@ export default function AdminSettingsPage() {
 
   const handleAdd = async (e: FormEvent) => {
     e.preventDefault();
+    const cleanUid = uid.trim();
+    const cleanEmail = email.trim();
+    const cleanDisplayName = displayName.trim();
+
+    if (
+      cleanDisplayName.length < VALIDATION_LIMITS.displayName.min ||
+      cleanDisplayName.length > VALIDATION_LIMITS.displayName.max
+    ) {
+      setError(`Full name must be between ${VALIDATION_LIMITS.displayName.min} and ${VALIDATION_LIMITS.displayName.max} characters.`);
+      return;
+    }
+    if (
+      cleanEmail.length < VALIDATION_LIMITS.email.min ||
+      cleanEmail.length > VALIDATION_LIMITS.email.max ||
+      !VALIDATION_LIMITS.email.pattern.test(cleanEmail)
+    ) {
+      setError('Please enter a valid verified email address.');
+      return;
+    }
+    if (
+      cleanUid.length < VALIDATION_LIMITS.adminUid.min ||
+      cleanUid.length > VALIDATION_LIMITS.adminUid.max ||
+      !VALIDATION_LIMITS.adminUid.pattern.test(cleanUid)
+    ) {
+      setError('Firebase Auth UID must be 1–128 characters using letters, numbers, underscores, or hyphens only.');
+      return;
+    }
+
     setSaving(true);
     setError(null);
     setMessage(null);
     try {
-      await addAdminUser({ uid, email, displayName });
+      await addAdminUser({ uid: cleanUid, email: cleanEmail, displayName: cleanDisplayName });
       setUid('');
       setEmail('');
       setDisplayName('');
@@ -232,6 +260,7 @@ export default function AdminSettingsPage() {
                 <input
                   type="text"
                   required
+                  maxLength={VALIDATION_LIMITS.displayName.max}
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Full name"
@@ -240,6 +269,7 @@ export default function AdminSettingsPage() {
                 <input
                   type="email"
                   required
+                  maxLength={VALIDATION_LIMITS.email.max}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Verified email address"
@@ -249,6 +279,7 @@ export default function AdminSettingsPage() {
               <input
                 type="text"
                 required
+                maxLength={VALIDATION_LIMITS.adminUid.max}
                 value={uid}
                 onChange={(e) => setUid(e.target.value)}
                 placeholder="Firebase Auth UID"
