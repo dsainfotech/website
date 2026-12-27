@@ -12,7 +12,11 @@ import {
   X,
 } from 'lucide-react';
 import { AdminSelect, AdminSelectOption } from './AdminSelect';
-import { AdminActionItem, AdminInlineActionButtons } from './AdminActionMenu';
+import {
+  AdminActionItem,
+  AdminActionMenu,
+  AdminInlineActionButtons,
+} from './AdminActionMenu';
 
 export type SortDirection = 'asc' | 'desc';
 
@@ -129,7 +133,7 @@ export function AdminDataTable<T>({
   search,
   filters = [],
   actions,
-  inlineActionLimit = 2,
+  inlineActionLimit = 0,
   actionsHeader = 'Actions',
   actionsMenuAriaLabel,
   onRowClick,
@@ -556,13 +560,22 @@ export function AdminDataTable<T>({
                           className={`${cellPaddingX} ${cellPaddingY} text-right whitespace-nowrap`}
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <AdminInlineActionButtons
-                            items={rowActions}
-                            maxInline={inlineActionLimit}
-                            menuAriaLabel={
-                              actionsMenuAriaLabel ? actionsMenuAriaLabel(row) : 'Row actions'
-                            }
-                          />
+                          {inlineActionLimit > 0 ? (
+                            <AdminInlineActionButtons
+                              items={rowActions}
+                              maxInline={inlineActionLimit}
+                              menuAriaLabel={
+                                actionsMenuAriaLabel ? actionsMenuAriaLabel(row) : 'Row actions'
+                              }
+                            />
+                          ) : (
+                            <AdminActionMenu
+                              items={rowActions}
+                              ariaLabel={
+                                actionsMenuAriaLabel ? actionsMenuAriaLabel(row) : 'Row actions'
+                              }
+                            />
+                          )}
                         </td>
                       ) : null}
                     </tr>
