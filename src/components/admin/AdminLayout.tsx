@@ -139,17 +139,39 @@ export function AdminLayout({ children, actions }: AdminLayoutProps) {
       </nav>
 
       <div className={`border-t border-slate-200 dark:border-white/10 ${isCollapsed ? 'p-3' : 'p-4'}`}>
-        <Link
-          to="/"
-          title={isCollapsed ? 'View live website' : undefined}
-          aria-label={isCollapsed ? 'View live website' : undefined}
-          className={`flex min-h-[38px] items-center rounded-lg py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white ${
-            isCollapsed ? 'justify-center px-0' : 'justify-between px-3'
-          }`}
-        >
-          {isCollapsed ? null : <span>View live website</span>}
-          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        </Link>
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => setCollapsed((prev) => !prev)}
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-expanded={!isCollapsed}
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            className={`hidden w-full min-h-[38px] items-center rounded-lg py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 lg:flex dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white cursor-pointer ${
+              isCollapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+            }`}
+          >
+            {isCollapsed ? (
+              <PanelLeftOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <>
+                <PanelLeftClose className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Collapse sidebar</span>
+              </>
+            )}
+          </button>
+
+          <Link
+            to="/"
+            title={isCollapsed ? 'View live website' : undefined}
+            aria-label={isCollapsed ? 'View live website' : undefined}
+            className={`flex min-h-[38px] items-center rounded-lg py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white ${
+              isCollapsed ? 'justify-center px-0' : 'gap-2.5 px-3'
+            }`}
+          >
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {isCollapsed ? null : <span>View live website</span>}
+          </Link>
+        </div>
 
         <div
           className={`mt-3 flex items-center border-t border-slate-100 pt-3 dark:border-white/8 ${
@@ -223,22 +245,6 @@ export function AdminLayout({ children, actions }: AdminLayoutProps) {
               <Menu className="h-4 w-4" />
             </button>
 
-            {/* Desktop Sidebar Collapse Toggle */}
-            <button
-              type="button"
-              onClick={() => setCollapsed((prev) => !prev)}
-              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              aria-expanded={!collapsed}
-              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 lg:flex dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer"
-            >
-              {collapsed ? (
-                <PanelLeftOpen className="h-4 w-4" />
-              ) : (
-                <PanelLeftClose className="h-4 w-4" />
-              )}
-            </button>
-
             <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
               <Link
                 to="/admin"
@@ -267,7 +273,7 @@ export function AdminLayout({ children, actions }: AdminLayoutProps) {
         </header>
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto max-w-[1280px]">{children}</div>
+          <div className="w-full">{children}</div>
         </main>
       </div>
     </div>
