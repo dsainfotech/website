@@ -15,6 +15,12 @@ import type { IndustryItem, ProjectItem, ServiceItem } from '../../types';
 type CatalogTab = 'projects' | 'services' | 'industries';
 
 export default function AdminCatalogPage() {
+  const projects = PROJECTS_DATA;
+  const projectsLoading = false;
+  const services = SERVICES_DATA;
+  const servicesLoading = false;
+  const industries = INDUSTRIES_DATA;
+  const industriesLoading = false;
   const [tab, setTab] = useState<CatalogTab>('projects');
   const [projectCategory, setProjectCategory] = useState('all');
   const [projectFeatured, setProjectFeatured] = useState('all');
@@ -79,7 +85,7 @@ export default function AdminCatalogPage() {
   );
 
   const projectFilters = useMemo<AdminDataTableFilter<ProjectItem>[]>(() => {
-    const categories = Array.from(new Set(PROJECTS_DATA.map((p) => p.category))).sort();
+    const categories = Array.from(new Set(projects.map((p) => p.category))).sort();
     return [
       {
         key: 'category',
@@ -108,7 +114,7 @@ export default function AdminCatalogPage() {
         matchRow: (row, val) => (val === 'yes' ? Boolean(row.featured) : !row.featured),
       },
     ];
-  }, [projectCategory, projectFeatured]);
+  }, [projects, projectCategory, projectFeatured]);
 
   const getProjectActions = useCallback(
     (p: ProjectItem): AdminActionItem[] => [
@@ -180,7 +186,7 @@ export default function AdminCatalogPage() {
   );
 
   const serviceFilters = useMemo<AdminDataTableFilter<ServiceItem>[]>(() => {
-    const categories = Array.from(new Set(SERVICES_DATA.map((s) => s.category))).sort();
+    const categories = Array.from(new Set(services.map((s) => s.category))).sort();
     return [
       {
         key: 'category',
@@ -317,7 +323,7 @@ export default function AdminCatalogPage() {
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
-            Projects ({PROJECTS_DATA.length})
+            Projects ({projects.length})
           </button>
           <button
             type="button"
@@ -330,7 +336,7 @@ export default function AdminCatalogPage() {
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
-            Services ({SERVICES_DATA.length})
+            Services ({services.length})
           </button>
           <button
             type="button"
@@ -343,7 +349,7 @@ export default function AdminCatalogPage() {
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
-            Industries ({INDUSTRIES_DATA.length})
+            Industries ({industries.length})
           </button>
         </div>
       </div>
@@ -357,7 +363,8 @@ export default function AdminCatalogPage() {
       {tab === 'projects' ? (
         <AdminDataTable
           className="mt-6"
-          data={PROJECTS_DATA}
+          data={projects}
+          loading={projectsLoading}
           columns={projectColumns}
           getRowId={(p) => p.id}
           minWidthClass="min-w-[700px]"
@@ -381,7 +388,8 @@ export default function AdminCatalogPage() {
       ) : tab === 'services' ? (
         <AdminDataTable
           className="mt-6"
-          data={SERVICES_DATA}
+          data={services}
+          loading={servicesLoading}
           columns={serviceColumns}
           getRowId={(s) => s.slug}
           minWidthClass="min-w-[660px]"
@@ -404,7 +412,8 @@ export default function AdminCatalogPage() {
       ) : (
         <AdminDataTable
           className="mt-6"
-          data={INDUSTRIES_DATA}
+          data={industries}
+          loading={industriesLoading}
           columns={industryColumns}
           getRowId={(i) => i.id}
           minWidthClass="min-w-[620px]"

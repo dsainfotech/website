@@ -8,13 +8,13 @@ import { LinkButton } from '../components/ui/Button';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
 import { TechIcon } from '../components/common/TechIcon';
-import { useGetServiceBySlugQuery } from '../services/servicesApi';
-import { SITE_CONFIG, getRelatedServices } from '../data';
+import { SITE_CONFIG, getRelatedServices, getServiceBySlug } from '../data';
 import { getLucideIcon } from '../utils/iconMap';
 
 export default function ServiceDetailsPage() {
   const { slug = '' } = useParams();
-  const { data: service, isLoading } = useGetServiceBySlugQuery(slug);
+  const service = getServiceBySlug(slug);
+  const isLoading = false;
 
   if (isLoading) {
     return (

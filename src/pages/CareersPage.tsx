@@ -35,7 +35,7 @@ import {
   getMailtoHref,
 } from '../data';
 import type { CareerBenefit, CareerDepartment, CareerRole } from '../data';
-import { fetchActiveOpenRolesPublic } from '../services/dashboardService';
+import { useFetchActiveOpenRolesPublicQuery } from '../services/dashboardService';
 
 const BENEFIT_ICONS: Record<CareerBenefit['iconKey'], typeof Laptop> = {
   hybrid: Compass,
@@ -51,33 +51,26 @@ export default function CareersPage() {
   const [expandedRoleId, setExpandedRoleId] = useState<string | null>(CAREER_ROLES[0]?.id ?? null);
   const [openFaqId, setOpenFaqId] = useState<string | null>(CAREER_FAQS[0]?.id ?? null);
   const [selectedRole, setSelectedRole] = useState<string>(SITE_CONFIG.legal.openApplicationLabel);
-  const [liveRoles, setLiveRoles] = useState<CareerRole[]>([]);
+  const { data: liveRoleRecords = [] } = useFetchActiveOpenRolesPublicQuery();
 
-  useEffect(() => {
-    let active = true;
-    void fetchActiveOpenRolesPublic().then((records) => {
-      if (!active || records.length === 0) return;
-      setLiveRoles(
-        records.map((r) => {
-          const matching = CAREER_ROLES.find((base) => base.id === r.id);
-          return {
-            id: r.id,
-            title: r.title,
-            department: r.department,
-            type: r.type,
-            location: r.location,
-            experience: r.experience,
-            summary: r.summary,
-            responsibilities: matching?.responsibilities ?? [],
-            requirements: matching?.requirements ?? [],
-          };
-        })
-      );
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const liveRoles = useMemo<CareerRole[]>(
+    () =>
+      liveRoleRecords.map((r) => {
+        const matching = CAREER_ROLES.find((base) => base.id === r.id);
+        return {
+          id: r.id,
+          title: r.title,
+          department: r.department,
+          type: r.type,
+          location: r.location,
+          experience: r.experience,
+          summary: r.summary,
+          responsibilities: matching?.responsibilities ?? [],
+          requirements: matching?.requirements ?? [],
+        };
+      }),
+    [liveRoleRecords],
+  );
 
   const allRoles = useMemo(() => {
     if (liveRoles.length === 0) return CAREER_ROLES;

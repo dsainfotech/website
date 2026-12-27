@@ -6,6 +6,7 @@ import { INDUSTRIES_DATA, SITE_CONFIG, SITE_METRICS } from '../data';
 import { getLucideIcon } from '../utils/iconMap';
 
 export default function IndustriesPage() {
+  const industries = INDUSTRIES_DATA;
   return (
     <PageTransition>
       <SEO
@@ -43,7 +44,7 @@ export default function IndustriesPage() {
           </div>
 
           <StaggerContainer className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {INDUSTRIES_DATA.map((industry) => {
+            {industries.map((industry) => {
               const Icon = getLucideIcon(industry.iconName);
               return (
                 <StaggerItem key={industry.id}>

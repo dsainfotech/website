@@ -7,12 +7,12 @@ import { ProjectCard } from '../components/cards/ProjectCard';
 import { ProjectVisual } from '../components/cards/ProjectVisual';
 import { TechIcon } from '../components/common/TechIcon';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
-import { useGetProjectBySlugQuery } from '../services/portfolioApi';
-import { SITE_CONFIG, getOtherProjects } from '../data';
+import { SITE_CONFIG, getOtherProjects, getProjectBySlug } from '../data';
 
 export default function PortfolioDetailsPage() {
   const { slug = '' } = useParams();
-  const { data: project, isLoading } = useGetProjectBySlugQuery(slug);
+  const project = getProjectBySlug(slug);
+  const isLoading = false;
 
   if (isLoading) {
     return (

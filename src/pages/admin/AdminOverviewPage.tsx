@@ -28,15 +28,12 @@ import { AdminActionItem } from '../../components/admin/AdminActionMenu';
 import { AdminStatusLabel } from '../../components/admin/AdminStatus';
 import { SEO } from '../../components/common/SEO';
 import {
-  CareerApplicationRecord,
-  ContactRecord,
-  EnquiryRecord,
-  fetchCareerApplications,
-  fetchContacts,
-  fetchEnquiries,
   formatShortDate,
+  useFetchCareerApplicationsQuery,
+  useFetchContactsQuery,
+  useFetchEnquiriesQuery,
 } from '../../services/dashboardService';
-import { getFriendlyFirestoreMessage } from '../../lib/firebase';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 import { SITE_METRICS } from '../../data';
 
 type FeedItem = {
@@ -45,41 +42,41 @@ type FeedItem = {
   name: string;
   detail: string;
   status: string;
-  date: Date | null;
+  date: string | null;
   to: string;
 };
 
 export default function AdminOverviewPage() {
-  const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
-  const [contacts, setContacts] = useState<ContactRecord[]>([]);
-  const [applications, setApplications] = useState<CareerApplicationRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data: enquiries = [],
+    isFetching: enquiriesLoading,
+    error: enquiriesError,
+    refetch: refetchEnquiries,
+  } = useFetchEnquiriesQuery(50);
+  const {
+    data: contacts = [],
+    isFetching: contactsLoading,
+    error: contactsError,
+    refetch: refetchContacts,
+  } = useFetchContactsQuery(50);
+  const {
+    data: applications = [],
+    isFetching: appsLoading,
+    error: appsError,
+    refetch: refetchApps,
+  } = useFetchCareerApplicationsQuery(50);
   const [kindFilter, setKindFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [enq, cnt, app] = await Promise.all([
-        fetchEnquiries(50),
-        fetchContacts(50),
-        fetchCareerApplications(50),
-      ]);
-      setEnquiries(enq);
-      setContacts(cnt);
-      setApplications(app);
-    } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const loading = enquiriesLoading || contactsLoading || appsLoading;
+  const rawError = enquiriesError || contactsError || appsError;
+  const error = rawError ? getFriendlyApiErrorMessage(rawError) : null;
 
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
+  const loadData = useCallback(() => {
+    void refetchEnquiries();
+    void refetchContacts();
+    void refetchApps();
+  }, [refetchEnquiries, refetchContacts, refetchApps]);
 
   const newCount = useMemo(() => {
     return (
@@ -145,7 +142,11 @@ export default function AdminOverviewPage() {
       })),
     ];
 
-    return combined.sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
+    return combined.sort(
+      (a, b) =>
+        (b.date ? new Date(b.date).getTime() : 0) -
+        (a.date ? new Date(a.date).getTime() : 0),
+    );
   }, [enquiries, contacts, applications]);
 
   const totalSubmissions = enquiries.length + contacts.length + applications.length;

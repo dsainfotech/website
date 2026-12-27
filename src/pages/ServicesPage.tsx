@@ -3,11 +3,11 @@ import { buildBreadcrumbSchema, SEO, SITE_URL } from '../components/common/SEO';
 import { PageTransition, StaggerContainer, StaggerItem } from '../components/animations/MotionPrimitives';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
-import { SERVICE_CATEGORIES, SITE_CONFIG, SITE_METRICS } from '../data';
-import { useGetServicesQuery } from '../services/servicesApi';
+import { SERVICE_CATEGORIES, SERVICES_DATA, SITE_CONFIG, SITE_METRICS } from '../data';
 
 export default function ServicesPage() {
-  const { data: services = [], isLoading } = useGetServicesQuery();
+  const services = SERVICES_DATA;
+  const isLoading = false;
   const [filter, setFilter] = useState<string>('All');
 
   const filtered =

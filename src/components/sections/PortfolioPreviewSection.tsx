@@ -3,8 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { setActivePortfolioCategory } from '../../app/uiSlice';
-import { PROJECT_CATEGORIES, SITE_METRICS } from '../../data';
-import { useGetProjectsQuery } from '../../services/portfolioApi';
+import { PROJECT_CATEGORIES, SITE_METRICS, getProjectsByCategory } from '../../data';
 import { SectionHeading } from '../common/SectionHeading';
 import { ProjectCard } from '../cards/ProjectCard';
 import { ProjectVisual } from '../cards/ProjectVisual';
@@ -14,7 +13,8 @@ import { EASE_SETTLE } from '../animations/MotionPrimitives';
 export function PortfolioPreviewSection() {
   const dispatch = useAppDispatch();
   const category = useAppSelector((state) => state.ui.activePortfolioCategory);
-  const { data: projects = [], isLoading } = useGetProjectsQuery(category);
+  const projects = getProjectsByCategory(category);
+  const isLoading = false;
 
   const featuredList = category === 'All' ? projects.filter((p) => p.featured) : projects;
   const leadProject = category === 'All' ? featuredList[0] : undefined;

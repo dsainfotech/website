@@ -1,5 +1,5 @@
-import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { Copy, Mail, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import { FormEvent, useCallback, useMemo, useState } from 'react';
+import { Mail, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import {
   AdminDataTable,
@@ -9,56 +9,44 @@ import { AdminActionItem } from '../../components/admin/AdminActionMenu';
 import { SEO } from '../../components/common/SEO';
 import { useAuth } from '../../contexts/AuthContext';
 import {
-  addAdminUser,
   AdminUserRecord,
-  fetchAdmins,
   formatShortDate,
-  removeAdminUser,
+  useAddAdminUserMutation,
+  useFetchAdminsQuery,
+  useRemoveAdminUserMutation,
 } from '../../services/dashboardService';
-import { BOOTSTRAPPED_ADMIN_EMAIL, VALIDATION_LIMITS } from '../../config/validation';
-import { getFriendlyFirestoreMessage } from '../../lib/firebase';
+import { VALIDATION_LIMITS } from '../../config/validation';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 import { SITE_CONFIG } from '../../data';
 
 export default function AdminSettingsPage() {
   const { user, isBootstrappedAdmin } = useAuth();
-  const [admins, setAdmins] = useState<AdminUserRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [uid, setUid] = useState('');
+  const { data: admins = [], isLoading: loading, error: fetchError } = useFetchAdminsQuery();
+  const [addAdminUser] = useAddAdminUserMutation();
+  const [removeAdminUser] = useRemoveAdminUserMutation();
   const [email, setEmail] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [password, setPassword] = useState('');
+  const [role, setRole] = useState<'admin' | 'editor'>('admin');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [mutationError, setMutationError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const list = await fetchAdmins();
-      setAdmins(list);
-    } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+  const error = mutationError || (fetchError ? getFriendlyApiErrorMessage(fetchError) : null);
+  const setError = setMutationError;
 
   const handleAdd = async (e: FormEvent) => {
     e.preventDefault();
-    const cleanUid = uid.trim();
     const cleanEmail = email.trim();
     const cleanDisplayName = displayName.trim();
 
     if (
-      cleanDisplayName.length < VALIDATION_LIMITS.displayName.min ||
+      cleanDisplayName.length < 2 ||
       cleanDisplayName.length > VALIDATION_LIMITS.displayName.max
     ) {
-      setError(`Full name must be between ${VALIDATION_LIMITS.displayName.min} and ${VALIDATION_LIMITS.displayName.max} characters.`);
+      setError(
+        `Full name must be between 2 and ${VALIDATION_LIMITS.displayName.max} characters.`,
+      );
       return;
     }
     if (
@@ -66,15 +54,11 @@ export default function AdminSettingsPage() {
       cleanEmail.length > VALIDATION_LIMITS.email.max ||
       !VALIDATION_LIMITS.email.pattern.test(cleanEmail)
     ) {
-      setError('Please enter a valid verified email address.');
+      setError('Please enter a valid email address.');
       return;
     }
-    if (
-      cleanUid.length < VALIDATION_LIMITS.adminUid.min ||
-      cleanUid.length > VALIDATION_LIMITS.adminUid.max ||
-      !VALIDATION_LIMITS.adminUid.pattern.test(cleanUid)
-    ) {
-      setError('Firebase Auth UID must be 1–128 characters using letters, numbers, underscores, or hyphens only.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long.');
       return;
     }
 
@@ -82,58 +66,46 @@ export default function AdminSettingsPage() {
     setError(null);
     setMessage(null);
     try {
-      await addAdminUser({ uid: cleanUid, email: cleanEmail, displayName: cleanDisplayName });
-      setUid('');
+      await addAdminUser({
+        email: cleanEmail,
+        displayName: cleanDisplayName,
+        password,
+        role,
+      }).unwrap();
       setEmail('');
       setDisplayName('');
-      setMessage('Administrator added successfully.');
-      await load();
+      setPassword('');
+      setRole('admin');
+      setMessage('Team member added successfully.');
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     } finally {
       setSaving(false);
     }
   };
 
-  const handleRemove = useCallback(async (targetUid: string) => {
+  const handleRemove = useCallback(async (targetId: string) => {
     setError(null);
     try {
-      await removeAdminUser(targetUid);
-      setAdmins((prev) => prev.filter((a) => a.uid !== targetUid));
+      await removeAdminUser(targetId).unwrap();
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     }
-  }, []);
-
-  const copyValue = useCallback(async (value: string, successText?: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      if (successText) {
-        setMessage(successText);
-        setTimeout(() => setMessage(null), 2000);
-      }
-    } catch {
-      // ignore clipboard errors
-    }
-  }, []);
-
-  const copyMyUid = async () => {
-    if (!user?.uid) return;
-    await copyValue(user.uid);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
+  }, [removeAdminUser]);
 
   const adminColumns = useMemo<AdminDataTableColumn<AdminUserRecord>[]>(
     () => [
       {
         key: 'name',
-        header: 'Administrator',
+        header: 'Team Member',
         sortValue: (admin) => admin.displayName,
         render: (admin) => (
           <div className="min-w-0">
             <p className="font-medium text-slate-900 dark:text-slate-100 truncate">
-              {admin.displayName}
+              {admin.displayName}{' '}
+              <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                {admin.role}
+              </span>
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {admin.email}
@@ -153,18 +125,11 @@ export default function AdminSettingsPage() {
         ),
       },
     ],
-    []
+    [],
   );
 
   const getAdminActions = useCallback(
     (admin: AdminUserRecord): AdminActionItem[] => [
-      {
-        key: 'copy-uid',
-        label: 'Copy UID',
-        icon: Copy,
-        color: 'default',
-        onClick: () => copyValue(admin.uid, `Copied UID for ${admin.displayName}.`),
-      },
       {
         key: 'email',
         label: 'Send email',
@@ -179,16 +144,21 @@ export default function AdminSettingsPage() {
         icon: Trash2,
         color: 'danger',
         separatorBefore: true,
-        hidden: !isBootstrappedAdmin || admin.uid === user?.uid,
-        onClick: () => handleRemove(admin.uid),
+        hidden: !isBootstrappedAdmin || admin.id === user?.id,
+        onClick: () => handleRemove(admin.id),
       },
     ],
-    [copyValue, handleRemove, isBootstrappedAdmin, user?.uid]
+    [handleRemove, isBootstrappedAdmin, user?.id],
   );
 
   return (
     <AdminLayout>
-      <SEO title="Settings – Admin" description="Manage dashboard team access and site configuration." canonicalPath="/admin/settings" noIndex />
+      <SEO
+        title="Settings – Admin"
+        description="Manage dashboard team access and site configuration."
+        canonicalPath="/admin/settings"
+        noIndex
+      />
 
       <div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -204,14 +174,17 @@ export default function AdminSettingsPage() {
         <div className="space-y-6 lg:col-span-7">
           <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0B1020]">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-[#4169FF] dark:text-[#22D3EE]" aria-hidden="true" />
+              <ShieldCheck
+                className="h-4 w-4 text-[#4169FF] dark:text-[#22D3EE]"
+                aria-hidden="true"
+              />
               <h2 className="font-display text-base font-semibold text-slate-950 dark:text-white">
-                Authorized Administrators
+                Authorized Team Members
               </h2>
             </div>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Primary owner ({BOOTSTRAPPED_ADMIN_EMAIL}) always retains verified access. Add team
-              members by their Firebase Auth UID below.
+              Accounts are stored in Cloudflare D1 with bcrypt-hashed passwords and role-based
+              access control.
             </p>
 
             {error ? (
@@ -229,7 +202,7 @@ export default function AdminSettingsPage() {
               className="mt-5"
               data={admins}
               columns={adminColumns}
-              getRowId={(admin) => admin.uid}
+              getRowId={(admin) => admin.id}
               loading={loading}
               loadingRows={3}
               compact
@@ -237,26 +210,28 @@ export default function AdminSettingsPage() {
               pagination={{ defaultPageSize: 5, pageSizeOptions: [5, 10, 20] }}
               defaultSort={{ key: 'name', direction: 'asc' }}
               search={{
-                placeholder: 'Search admins...',
+                placeholder: 'Search team...',
                 filterFn: (a, q) =>
                   a.displayName.toLowerCase().includes(q) ||
-                  a.email.toLowerCase().includes(q) ||
-                  a.uid.toLowerCase().includes(q),
+                  a.email.toLowerCase().includes(q),
               }}
               actions={getAdminActions}
               actionsMenuAriaLabel={(admin) => `Actions for ${admin.displayName}`}
               emptyState={{
                 icon: ShieldCheck,
-                title: 'No additional team administrators added yet',
-                description: 'Add a colleague below using their Firebase Auth UID.',
+                title: 'No team members found',
+                description: 'Add a colleague below with an email and password.',
               }}
             />
 
-            <form onSubmit={(e) => void handleAdd(e)} className="mt-5 space-y-3 border-t border-slate-200 pt-5 dark:border-white/10">
+            <form
+              onSubmit={(e) => void handleAdd(e)}
+              className="mt-5 space-y-3 border-t border-slate-200 pt-5 dark:border-white/10"
+            >
               <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
-                Add administrator
+                Add team member
               </p>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   type="text"
                   required
@@ -272,27 +247,37 @@ export default function AdminSettingsPage() {
                   maxLength={VALIDATION_LIMITS.email.max}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Verified email address"
+                  placeholder="Email address"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                />
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password (min 8 chars)"
                   className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 />
               </div>
-              <input
-                type="text"
-                required
-                maxLength={VALIDATION_LIMITS.adminUid.max}
-                value={uid}
-                onChange={(e) => setUid(e.target.value)}
-                placeholder="Firebase Auth UID"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
-              />
-              <button
-                type="submit"
-                disabled={saving}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#4169FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                {saving ? 'Adding...' : 'Grant admin access'}
-              </button>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as 'admin' | 'editor')}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                >
+                  <option value="admin">Administrator</option>
+                  <option value="editor">Editor</option>
+                </select>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#4169FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  {saving ? 'Adding...' : 'Grant access'}
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -307,23 +292,13 @@ export default function AdminSettingsPage() {
               <div>
                 <dt className="text-xs text-slate-500 dark:text-slate-400">Signed in as</dt>
                 <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100 break-all">
-                  {user?.email}
+                  {user?.displayName} ({user?.email})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500 dark:text-slate-400">User ID (UID)</dt>
-                <dd className="mt-1 flex items-center gap-2">
-                  <span className="font-mono text-xs text-slate-700 dark:text-slate-300 truncate">
-                    {user?.uid}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => void copyMyUid()}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE] shrink-0 cursor-pointer"
-                  >
-                    <Copy className="h-3 w-3" />
-                    {copied ? 'Copied' : 'Copy'}
-                  </button>
+                <dt className="text-xs text-slate-500 dark:text-slate-400">Role</dt>
+                <dd className="mt-0.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                  {user?.roleLabel} ({user?.role})
                 </dd>
               </div>
             </dl>

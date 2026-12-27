@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useSubmitCareerApplicationMutation } from '../../services/contactApi';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 import { CAREER_ROLES, SITE_CONFIG } from '../../data';
 import { VALIDATION_LIMITS } from '../../config/validation';
 import { Button } from '../ui/Button';
@@ -267,9 +268,7 @@ export function CareerApplicationForm({ selectedRole, roles = CAREER_ROLES }: Ca
 
       {error ? (
         <p className="text-sm text-rose-600 dark:text-rose-400">
-          {typeof error === 'object' && error !== null && 'error' in error && typeof error.error === 'string'
-            ? error.error
-            : 'Unable to submit right now. Please try again or email us directly.'}
+          {getFriendlyApiErrorMessage(error, 'public')}
         </p>
       ) : null}
 

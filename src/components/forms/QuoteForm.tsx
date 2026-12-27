@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useSubmitQuoteMutation } from '../../services/contactApi';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 import { SERVICES_DATA, SITE_CONFIG } from '../../data';
 import { VALIDATION_LIMITS } from '../../config/validation';
 import { Button } from '../ui/Button';
@@ -306,9 +307,7 @@ export function QuoteForm({ initialService }: { initialService?: string }) {
 
       {error ? (
         <p className="text-sm text-rose-600 dark:text-rose-400">
-          {typeof error === 'object' && error !== null && 'error' in error && typeof error.error === 'string'
-            ? error.error
-            : 'Submission could not be completed. Please review your fields and try again.'}
+          {getFriendlyApiErrorMessage(error, 'public')}
         </p>
       ) : null}
 

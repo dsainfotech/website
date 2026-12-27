@@ -1,15 +1,25 @@
-import { ReactNode } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, LogOut, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Lock, LogOut, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { BrandMark } from '../common/BrandMark';
 import { SITE_CONFIG } from '../../data';
 
 export function AdminAuthGate({ children }: { children: ReactNode }) {
-  const { user, authReady, isAdmin, adminCheckLoading, authError, signInWithGoogle, signOutUser } =
-    useAuth();
+  const {
+    user,
+    authReady,
+    isAdmin,
+    adminCheckLoading,
+    authError,
+    signInWithCredentials,
+    signOutUser,
+  } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(true);
 
-  if (!authReady || adminCheckLoading) {
+  if (!authReady) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F7F9FC] dark:bg-[#080D1A]">
         <div
@@ -21,6 +31,12 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
   }
 
   if (!user) {
+    const handleSubmit = (e: FormEvent) => {
+      e.preventDefault();
+      if (!email.trim() || !password) return;
+      void signInWithCredentials(email.trim(), password, rememberMe);
+    };
+
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F9FC] px-5 py-12 dark:bg-[#080D1A]">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-[#0B1020]">
@@ -33,7 +49,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
             Admin Workspace
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Sign in with your authorized Google account to review project enquiries, contact
+            Sign in with your administrator credentials to manage project enquiries, contact
             messages, and career applications.
           </p>
 
@@ -43,19 +59,64 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
             </p>
           ) : null}
 
-          <button
-            type="button"
-            onClick={() => void signInWithGoogle()}
-            className="mt-6 flex min-h-[44px] w-full items-center justify-center gap-3 rounded-lg bg-[#4169FF] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#3358E6] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1020]"
-          >
-            <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M21.35 11.1h-9.18v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <div>
+              <label
+                htmlFor="admin-email"
+                className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+              >
+                Email Address
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="imayubalam@gmail.com"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-white dark:placeholder:text-slate-500"
               />
-            </svg>
-            <span>Continue with Google</span>
-          </button>
+            </div>
+
+            <div>
+              <label
+                htmlFor="admin-password"
+                className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+              >
+                Password
+              </label>
+              <input
+                id="admin-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-white dark:placeholder:text-slate-500"
+              />
+            </div>
+
+            <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="h-3.5 w-3.5 rounded border-slate-300 text-[#4169FF] focus:ring-[#4169FF]"
+              />
+              <span>Keep me signed in for 30 days</span>
+            </label>
+
+            <button
+              type="submit"
+              disabled={adminCheckLoading}
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#4169FF] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1020]"
+            >
+              <Lock className="h-4 w-4" aria-hidden="true" />
+              <span>{adminCheckLoading ? 'Signing in...' : 'Sign in'}</span>
+            </button>
+          </form>
 
           <div className="mt-6 border-t border-slate-200 pt-5 dark:border-white/10">
             <Link
@@ -83,7 +144,8 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
             Admin access required
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            You are signed in as <span className="font-medium text-slate-900 dark:text-slate-100">{user.email}</span>,
+            You are signed in as{' '}
+            <span className="font-medium text-slate-900 dark:text-slate-100">{user.email}</span>,
             which is not currently authorized to view enquiries, contact submissions, or applicant
             records.
           </p>

@@ -34,18 +34,18 @@ import {
 import { SEO } from '../../components/common/SEO';
 import {
   CareerApplicationRecord,
-  deleteCareerApplication,
-  deleteOpenRole,
   exportToCsv,
-  fetchCareerApplications,
-  fetchOpenRolesAdmin,
   formatDateTime,
   formatShortDate,
   OpenRoleRecord,
-  saveOpenRole,
-  seedDefaultRolesFromSite,
-  toggleOpenRoleActive,
-  updateCareerApplication,
+  useDeleteCareerApplicationMutation,
+  useDeleteOpenRoleMutation,
+  useFetchCareerApplicationsQuery,
+  useFetchOpenRolesAdminQuery,
+  useSaveOpenRoleMutation,
+  useSeedDefaultRolesMutation,
+  useToggleOpenRoleActiveMutation,
+  useUpdateCareerApplicationMutation,
 } from '../../services/dashboardService';
 import {
   APPLICATION_STATUSES,
@@ -54,18 +54,38 @@ import {
   RoleDepartment,
   VALIDATION_LIMITS,
 } from '../../config/validation';
-import { getFriendlyFirestoreMessage } from '../../lib/firebase';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 import { SITE_CONFIG } from '../../data';
 
 type CareerTab = 'applications' | 'roles';
 
 export default function AdminCareersPage() {
+  const {
+    data: applications = [],
+    isFetching: appsLoading,
+    error: appsError,
+    refetch: refetchApps,
+  } = useFetchCareerApplicationsQuery(100);
+  const {
+    data: roles = [],
+    isFetching: rolesLoading,
+    error: rolesError,
+    refetch: refetchRoles,
+  } = useFetchOpenRolesAdminQuery(50);
+  const [updateCareerApplication] = useUpdateCareerApplicationMutation();
+  const [deleteCareerApplication] = useDeleteCareerApplicationMutation();
+  const [saveOpenRole] = useSaveOpenRoleMutation();
+  const [toggleOpenRoleActive] = useToggleOpenRoleActiveMutation();
+  const [deleteOpenRole] = useDeleteOpenRoleMutation();
+  const [seedDefaultRolesFromSite] = useSeedDefaultRolesMutation();
+
   const [tab, setTab] = useState<CareerTab>('applications');
-  const [applications, setApplications] = useState<CareerApplicationRecord[]>([]);
   const [filteredApps, setFilteredApps] = useState<CareerApplicationRecord[]>([]);
-  const [roles, setRoles] = useState<OpenRoleRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [mutationError, setMutationError] = useState<string | null>(null);
+  const loading = appsLoading || rolesLoading;
+  const rawError = mutationError || appsError || rolesError;
+  const error = typeof rawError === 'string' ? rawError : rawError ? getFriendlyApiErrorMessage(rawError) : null;
+  const setError = setMutationError;
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ApplicationStatus>('all');
   const [portfolioFilter, setPortfolioFilter] = useState<string>('all');
@@ -94,26 +114,11 @@ export default function AdminCareersPage() {
   const [roleFeedback, setRoleFeedback] = useState<string | null>(null);
   const [seedingRoles, setSeedingRoles] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(() => {
     setError(null);
-    try {
-      const [apps, roleList] = await Promise.all([
-        fetchCareerApplications(100),
-        fetchOpenRolesAdmin(50),
-      ]);
-      setApplications(apps);
-      setRoles(roleList);
-    } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+    void refetchApps();
+    void refetchRoles();
+  }, [refetchApps, refetchRoles]);
 
   const statusSelectOptions = useMemo<AdminSelectOption<ApplicationStatus>[]>(
     () =>
@@ -146,46 +151,37 @@ export default function AdminCareersPage() {
     async (record: CareerApplicationRecord, nextStatus: ApplicationStatus) => {
       setError(null);
       try {
-        await updateCareerApplication(record.id, { status: nextStatus, notes: record.notes ?? '' });
-        setApplications((prev) =>
-          prev.map((row) => (row.id === record.id ? { ...row, status: nextStatus } : row))
-        );
+        await updateCareerApplication({ id: record.id, status: nextStatus, notes: record.notes ?? '' }).unwrap();
         setSelectedApp((prev) =>
           prev && prev.id === record.id ? { ...prev, status: nextStatus } : prev
         );
       } catch (err) {
-        setError(getFriendlyFirestoreMessage(err));
+        setError(getFriendlyApiErrorMessage(err));
       }
     },
-    []
+    [updateCareerApplication]
   );
 
   const deleteAppById = useCallback(async (id: string) => {
     setError(null);
     try {
-      await deleteCareerApplication(id);
-      setApplications((prev) => prev.filter((row) => row.id !== id));
+      await deleteCareerApplication(id).unwrap();
       setSelectedApp((prev) => (prev && prev.id === id ? null : prev));
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     }
-  }, []);
+  }, [deleteCareerApplication]);
 
   const handleSaveApp = async () => {
     if (!selectedApp) return;
     setSaving(true);
     setFeedback(null);
     try {
-      await updateCareerApplication(selectedApp.id, { status: draftStatus, notes: draftNotes });
-      setApplications((prev) =>
-        prev.map((row) =>
-          row.id === selectedApp.id ? { ...row, status: draftStatus, notes: draftNotes } : row
-        )
-      );
+      await updateCareerApplication({ id: selectedApp.id, status: draftStatus, notes: draftNotes }).unwrap();
       setSelectedApp((prev) => (prev ? { ...prev, status: draftStatus, notes: draftNotes } : null));
       setFeedback('Changes saved.');
     } catch (err) {
-      setFeedback(getFriendlyFirestoreMessage(err));
+      setFeedback(getFriendlyApiErrorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -195,12 +191,11 @@ export default function AdminCareersPage() {
     if (!selectedApp) return;
     setSaving(true);
     try {
-      await deleteCareerApplication(selectedApp.id);
-      setApplications((prev) => prev.filter((row) => row.id !== selectedApp.id));
+      await deleteCareerApplication(selectedApp.id).unwrap();
       setSelectedApp(null);
       setConfirmDeleteApp(false);
     } catch (err) {
-      setFeedback(getFriendlyFirestoreMessage(err));
+      setFeedback(getFriendlyApiErrorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -288,11 +283,10 @@ export default function AdminCareersPage() {
         experience: cleanExperience,
         summary: cleanSummary,
         active: roleActive,
-      });
-      await load();
+      }).unwrap();
       setRoleDrawerOpen(false);
     } catch (err) {
-      setRoleFeedback(getFriendlyFirestoreMessage(err));
+      setRoleFeedback(getFriendlyApiErrorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -300,32 +294,27 @@ export default function AdminCareersPage() {
 
   const handleToggleRole = useCallback(async (role: OpenRoleRecord) => {
     try {
-      await toggleOpenRoleActive(role.id, !role.active);
-      setRoles((prev) =>
-        prev.map((item) => (item.id === role.id ? { ...item, active: !role.active } : item))
-      );
+      await toggleOpenRoleActive({ id: role.id, active: !role.active }).unwrap();
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     }
-  }, []);
+  }, [toggleOpenRoleActive]);
 
   const handleDeleteRole = useCallback(async (id: string) => {
     try {
-      await deleteOpenRole(id);
-      setRoles((prev) => prev.filter((item) => item.id !== id));
+      await deleteOpenRole(id).unwrap();
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     }
-  }, []);
+  }, [deleteOpenRole]);
 
   const handleSeedDefaultRoles = async () => {
     setSeedingRoles(true);
     setError(null);
     try {
-      await seedDefaultRolesFromSite();
-      await load();
+      await seedDefaultRolesFromSite().unwrap();
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     } finally {
       setSeedingRoles(false);
     }
@@ -343,7 +332,7 @@ export default function AdminCareersPage() {
         a.role,
         a.portfolioUrl ?? '',
         a.status,
-        a.createdAt ? a.createdAt.toISOString() : '',
+        a.createdAt ?? '',
       ])
     );
   };

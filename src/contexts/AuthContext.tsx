@@ -1,85 +1,152 @@
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { auth, db, googleProvider } from '../lib/firebase';
-import { BOOTSTRAPPED_ADMIN_EMAIL } from '../config/validation';
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
+import { store } from '../app/store';
+import { baseApi } from '../services/baseApi';
+import {
+  apiRequest,
+  getAuthToken,
+  getFriendlyApiErrorMessage,
+  setAuthToken,
+} from '../lib/apiClient';
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  displayName: string;
+  role: 'admin' | 'editor';
+  roleLabel: string;
+}
 
 interface AuthContextValue {
-  user: User | null;
+  user: AuthUser | null;
   authReady: boolean;
   isAdmin: boolean;
   isBootstrappedAdmin: boolean;
   adminCheckLoading: boolean;
   authError: string | null;
-  signInWithGoogle: () => Promise<void>;
+  signInWithCredentials: (
+    email: string,
+    password: string,
+    rememberMe?: boolean,
+  ) => Promise<void>;
   signOutUser: () => Promise<void>;
   clearAuthError: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function normalizeUser(raw: {
+  id: string;
+  email: string;
+  displayName: string;
+  role: 'admin' | 'editor';
+  roleLabel: string;
+}): AuthUser {
+  return raw;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [isBootstrappedAdmin, setIsBootstrappedAdmin] = useState(false);
   const [adminCheckLoading, setAdminCheckLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
-      setUser(nextUser);
-
-      if (!nextUser) {
-        setIsAdmin(false);
-        setIsBootstrappedAdmin(false);
-        setAdminCheckLoading(false);
-        setAuthReady(true);
+    let active = true;
+    const restoreSession = async () => {
+      const token = getAuthToken();
+      if (!token) {
+        if (active) {
+          setUser(null);
+          setAuthReady(true);
+        }
         return;
       }
 
-      const verifiedEmail = nextUser.emailVerified && nextUser.email === BOOTSTRAPPED_ADMIN_EMAIL;
-      if (verifiedEmail) {
-        setIsBootstrappedAdmin(true);
-        setIsAdmin(true);
-        setAdminCheckLoading(false);
-        setAuthReady(true);
-        return;
-      }
-
-      setIsBootstrappedAdmin(false);
       setAdminCheckLoading(true);
       try {
-        const adminSnap = await getDoc(doc(db, 'admins', nextUser.uid));
-        setIsAdmin(adminSnap.exists());
+        const res = await apiRequest<{
+          user: {
+            id: string;
+            email: string;
+            displayName: string;
+            role: 'admin' | 'editor';
+            roleLabel: string;
+          };
+        }>('/api/auth/me');
+        if (active) {
+          setUser(normalizeUser(res.user));
+        }
       } catch {
-        setIsAdmin(false);
+        setAuthToken(null);
+        if (active) {
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setAdminCheckLoading(false);
+          setAuthReady(true);
+        }
+      }
+    };
+
+    void restoreSession();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const signInWithCredentials = useCallback(
+    async (email: string, password: string, rememberMe = true) => {
+      setAuthError(null);
+      setAdminCheckLoading(true);
+      try {
+        const res = await apiRequest<{
+          user: {
+            id: string;
+            email: string;
+            displayName: string;
+            role: 'admin' | 'editor';
+            roleLabel: string;
+          };
+          token: string;
+        }>('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password, rememberMe }),
+        });
+        setAuthToken(res.token);
+        store.dispatch(baseApi.util.resetApiState());
+        setUser(normalizeUser(res.user));
+      } catch (error) {
+        setAuthError(getFriendlyApiErrorMessage(error, 'admin'));
       } finally {
         setAdminCheckLoading(false);
         setAuthReady(true);
       }
-    });
+    },
+    [],
+  );
 
-    return unsubscribe;
-  }, []);
-
-  const signInWithGoogle = async () => {
+  const signOutUser = useCallback(async () => {
     setAuthError(null);
     try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (error) {
-      const code = (error as { code?: string })?.code ?? '';
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-        return;
-      }
-      setAuthError('Could not complete Google Sign-In. Please allow popups and try again.');
+      await apiRequest('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // ignore network errors during logout
+    } finally {
+      setAuthToken(null);
+      store.dispatch(baseApi.util.resetApiState());
+      setUser(null);
     }
-  };
+  }, []);
 
-  const signOutUser = async () => {
-    setAuthError(null);
-    await signOut(auth);
-  };
+  const isAdmin = Boolean(user && (user.role === 'admin' || user.role === 'editor'));
 
   return (
     <AuthContext.Provider
@@ -87,10 +154,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         authReady,
         isAdmin,
-        isBootstrappedAdmin,
+        isBootstrappedAdmin: user?.role === 'admin',
         adminCheckLoading,
         authError,
-        signInWithGoogle,
+        signInWithCredentials,
         signOutUser,
         clearAuthError: () => setAuthError(null),
       }}

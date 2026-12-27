@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useSubmitContactMutation } from '../../services/contactApi';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 import { SITE_CONFIG } from '../../data';
 import { VALIDATION_LIMITS } from '../../config/validation';
 import { Button } from '../ui/Button';
@@ -188,9 +189,7 @@ export function ContactForm() {
 
       {error ? (
         <p className="text-sm text-rose-600 dark:text-rose-400">
-          {typeof error === 'object' && error !== null && 'error' in error && typeof error.error === 'string'
-            ? error.error
-            : 'Something went wrong submitting your message. Please try again.'}
+          {getFriendlyApiErrorMessage(error, 'public')}
         </p>
       ) : null}
 

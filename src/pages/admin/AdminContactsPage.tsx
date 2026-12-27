@@ -28,21 +28,29 @@ import {
 import { SEO } from '../../components/common/SEO';
 import {
   ContactRecord,
-  deleteContact,
   exportToCsv,
-  fetchContacts,
   formatDateTime,
   formatShortDate,
-  updateContact,
+  useDeleteContactMutation,
+  useFetchContactsQuery,
+  useUpdateContactMutation,
 } from '../../services/dashboardService';
 import { CONTACT_STATUSES, ContactStatus } from '../../config/validation';
-import { getFriendlyFirestoreMessage } from '../../lib/firebase';
+import { getFriendlyApiErrorMessage } from '../../lib/apiClient';
 
 export default function AdminContactsPage() {
-  const [items, setItems] = useState<ContactRecord[]>([]);
+  const {
+    data: items = [],
+    isFetching: loading,
+    error: fetchError,
+    refetch: load,
+  } = useFetchContactsQuery(100);
+  const [updateContact] = useUpdateContactMutation();
+  const [deleteContact] = useDeleteContactMutation();
   const [filteredRows, setFilteredRows] = useState<ContactRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [mutationError, setMutationError] = useState<string | null>(null);
+  const error = mutationError || (fetchError ? getFriendlyApiErrorMessage(fetchError) : null);
+  const setError = setMutationError;
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ContactStatus>('all');
   const [selected, setSelected] = useState<ContactRecord | null>(null);
@@ -51,23 +59,6 @@ export default function AdminContactsPage() {
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await fetchContacts(100);
-      setItems(data);
-    } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   const statusSelectOptions = useMemo<AdminSelectOption<ContactStatus>[]>(
     () =>
@@ -94,44 +85,35 @@ export default function AdminContactsPage() {
   const quickUpdateStatus = useCallback(async (record: ContactRecord, nextStatus: ContactStatus) => {
     setError(null);
     try {
-      await updateContact(record.id, { status: nextStatus, notes: record.notes ?? '' });
-      setItems((prev) =>
-        prev.map((row) => (row.id === record.id ? { ...row, status: nextStatus } : row))
-      );
+      await updateContact({ id: record.id, status: nextStatus, notes: record.notes ?? '' }).unwrap();
       setSelected((prev) =>
         prev && prev.id === record.id ? { ...prev, status: nextStatus } : prev
       );
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     }
-  }, []);
+  }, [updateContact]);
 
   const deleteRecordById = useCallback(async (id: string) => {
     setError(null);
     try {
-      await deleteContact(id);
-      setItems((prev) => prev.filter((row) => row.id !== id));
+      await deleteContact(id).unwrap();
       setSelected((prev) => (prev && prev.id === id ? null : prev));
     } catch (err) {
-      setError(getFriendlyFirestoreMessage(err));
+      setError(getFriendlyApiErrorMessage(err));
     }
-  }, []);
+  }, [deleteContact]);
 
   const handleSave = async () => {
     if (!selected) return;
     setSaving(true);
     setFeedback(null);
     try {
-      await updateContact(selected.id, { status: draftStatus, notes: draftNotes });
-      setItems((prev) =>
-        prev.map((row) =>
-          row.id === selected.id ? { ...row, status: draftStatus, notes: draftNotes } : row
-        )
-      );
+      await updateContact({ id: selected.id, status: draftStatus, notes: draftNotes }).unwrap();
       setSelected((prev) => (prev ? { ...prev, status: draftStatus, notes: draftNotes } : null));
       setFeedback('Changes saved.');
     } catch (err) {
-      setFeedback(getFriendlyFirestoreMessage(err));
+      setFeedback(getFriendlyApiErrorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -141,12 +123,11 @@ export default function AdminContactsPage() {
     if (!selected) return;
     setSaving(true);
     try {
-      await deleteContact(selected.id);
-      setItems((prev) => prev.filter((row) => row.id !== selected.id));
+      await deleteContact(selected.id).unwrap();
       setSelected(null);
       setConfirmDelete(false);
     } catch (err) {
-      setFeedback(getFriendlyFirestoreMessage(err));
+      setFeedback(getFriendlyApiErrorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -164,7 +145,7 @@ export default function AdminContactsPage() {
         item.subject,
         item.status,
         item.message,
-        item.createdAt ? item.createdAt.toISOString() : '',
+        item.createdAt ?? '',
       ])
     );
   };

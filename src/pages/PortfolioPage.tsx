@@ -5,14 +5,14 @@ import { ProjectCard } from '../components/cards/ProjectCard';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { setActivePortfolioCategory } from '../app/uiSlice';
-import { PROJECTS_DATA, PROJECT_CATEGORIES, SITE_CONFIG, SITE_METRICS } from '../data';
-import { useGetProjectsQuery } from '../services/portfolioApi';
+import { PROJECTS_DATA, PROJECT_CATEGORIES, SITE_CONFIG, SITE_METRICS, getProjectsByCategory } from '../data';
 import { ProjectCategory } from '../types';
 
 export default function PortfolioPage() {
   const dispatch = useAppDispatch();
   const category = useAppSelector((state) => state.ui.activePortfolioCategory);
-  const { data: projects = [], isLoading } = useGetProjectsQuery(category);
+  const projects = getProjectsByCategory(category);
+  const isLoading = false;
 
   return (
     <PageTransition>
