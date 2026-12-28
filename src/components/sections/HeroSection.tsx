@@ -38,7 +38,7 @@ export function HeroSection() {
               initial={{ opacity: 1, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: EASE_SETTLE }}
-              className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE] tracking-tight"
+              className="text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] tracking-tight"
             >
               {COMPANY_INFO.tagline}
             </motion.p>
@@ -81,7 +81,7 @@ export function HeroSection() {
             </motion.div>
 
             <div className="mt-10 border-t border-slate-200 pt-5 dark:border-white/10">
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 {SITE_CONFIG.heroAudienceLine}
               </p>
             </div>
@@ -104,6 +104,8 @@ export function HeroSection() {
                 containerClassName="h-full w-full"
                 className="h-full w-full object-cover"
                 priority
+                width={1200}
+                height={670}
               />
               <div
                 aria-hidden="true"

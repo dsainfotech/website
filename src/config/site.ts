@@ -1,3 +1,5 @@
+import heroEngineeringVisual from '../assets/images/hero_engineering_visual.webp';
+
 const SITE_URL = 'https://dsainfotech.com';
 const BRAND_NAME = 'DSA Infotech';
 const LEGAL_NAME = `${BRAND_NAME} LLC`;
@@ -52,7 +54,7 @@ export const SITE_CONFIG = {
     appleTouchIcon: '/apple-touch-icon.png',
     manifest: '/site.webmanifest',
     ogImage: '/og-image.jpg',
-    heroImage: '/src/assets/images/hero_engineering_visual_1798206888486.jpg',
+    heroImage: heroEngineeringVisual,
   },
 
   // Social Profiles

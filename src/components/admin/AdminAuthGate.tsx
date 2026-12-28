@@ -23,6 +23,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F7F9FC] dark:bg-[#080D1A]">
         <div
+          role="status"
           className="h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-[#4169FF] dark:border-white/15 dark:border-t-[#22D3EE]"
           aria-label="Verifying access"
         />

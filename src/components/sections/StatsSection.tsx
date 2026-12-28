@@ -26,7 +26,7 @@ export function StatsSection() {
                 <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
                   {stat.label}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   {stat.note}
                 </p>
               </div>

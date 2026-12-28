@@ -20,7 +20,7 @@ export function SectionHeading({
       } flex flex-col gap-3 max-w-2xl ${className}`}
     >
       {kicker ? (
-        <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE] tracking-tight">
+        <p className="text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] tracking-tight">
           {kicker}
         </p>
       ) : null}

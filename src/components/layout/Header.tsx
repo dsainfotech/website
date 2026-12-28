@@ -86,9 +86,9 @@ export function Header() {
             aria-haspopup="true"
             onMouseEnter={() => dispatch(setMegaMenuOpen(true))}
             onClick={() => dispatch(setMegaMenuOpen(!megaMenuOpen))}
-            className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md ${
+            className={`inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md ${
               isServicesActive || megaMenuOpen
-                ? 'text-[#4169FF] dark:text-[#22D3EE]'
+                ? 'text-[#2F54EB] dark:text-[#22D3EE]'
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
             }`}
           >
@@ -105,9 +105,9 @@ export function Header() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md ${
+                `relative inline-flex min-h-[32px] items-center py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md ${
                   isActive
-                    ? 'text-[#4169FF] dark:text-[#22D3EE] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-current'
+                    ? 'text-[#2F54EB] dark:text-[#22D3EE] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-current'
                     : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
                 }`
               }
@@ -173,7 +173,7 @@ export function Header() {
                                 onClick={() => dispatch(setMegaMenuOpen(false))}
                                 className="group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                               >
-                                <Icon className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE]" />
+                                <Icon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-[#2F54EB] dark:group-hover:text-[#22D3EE]" />
                                 <span className="truncate">{service.title}</span>
                               </Link>
                             </li>
@@ -197,7 +197,7 @@ export function Header() {
                   </Link>
                   <Link
                     to="/get-a-quote"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE]"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] underline underline-offset-2 dark:text-[#22D3EE]"
                   >
                     Start a project inquiry
                     <ArrowRight className="h-4 w-4" />

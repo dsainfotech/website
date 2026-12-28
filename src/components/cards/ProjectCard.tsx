@@ -23,7 +23,7 @@ export function ProjectCard({
 
       <div className={`flex flex-1 flex-col justify-between ${compact ? 'p-4 sm:p-5' : 'p-6'}`}>
         <div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+          <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
             <span>{project.category}</span>
             <span aria-hidden="true" className="mx-1.5">·</span>
             <span>{project.location}</span>
@@ -44,7 +44,7 @@ export function ProjectCard({
             {project.shortDescription}
           </p>
           {!compact && project.technologies.length > 0 ? (
-            <p className="mt-3.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+            <p className="mt-3.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
               {project.technologies.slice(0, 3).join(' · ')}
             </p>
           ) : null}
@@ -55,7 +55,7 @@ export function ProjectCard({
             compact ? 'mt-3.5 pt-3' : 'mt-5 pt-4'
           }`}
         >
-          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
+          <p className="text-xs font-mono text-slate-600 dark:text-slate-400 truncate">
             {project.domain}
           </p>
           <span

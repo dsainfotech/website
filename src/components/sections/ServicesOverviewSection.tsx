@@ -45,7 +45,7 @@ export function ServicesOverviewSection() {
           />
           <Link
             to="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4169FF] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
           >
             View all {SITE_METRICS.serviceCount} services
             <ArrowRight className="h-4 w-4" />
@@ -79,7 +79,7 @@ export function ServicesOverviewSection() {
             })}
           </div>
 
-          <p className="hidden lg:block shrink-0 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+          <p className="hidden lg:block shrink-0 text-xs text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
             {`Showing ${visibleServices.length} of ${totalInScope}`}
           </p>
         </div>
@@ -117,7 +117,7 @@ export function ServicesOverviewSection() {
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors group-hover:border-[#4169FF]/40 group-hover:text-[#4169FF] dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300 dark:group-hover:border-[#22D3EE]/40 dark:group-hover:text-[#22D3EE]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-[11px] tabular-nums text-slate-400 dark:text-slate-500">
+                    <span className="font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -138,7 +138,7 @@ export function ServicesOverviewSection() {
                     </p>
 
                     {service.capabilities.length > 0 ? (
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                      <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
                         {service.capabilities.slice(0, 3).join(' · ')}
                       </p>
                     ) : null}
@@ -154,7 +154,7 @@ export function ServicesOverviewSection() {
             {hasOverflow ? (
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1.5 font-medium text-[#4169FF] dark:text-[#22D3EE] hover:underline"
+                className="inline-flex min-h-[28px] items-center gap-1.5 font-medium text-[#2F54EB] dark:text-[#22D3EE] underline underline-offset-2"
               >
                 Explore all {matchedServices.length} {selected} services
                 <ArrowRight className="h-3.5 w-3.5" />

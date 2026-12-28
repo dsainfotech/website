@@ -9,6 +9,8 @@ interface SafeImageProps {
   fallbackTitle?: string;
   accent?: 'electric' | 'cyan' | 'violet' | 'slate';
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 const ACCENT_STYLES: Record<NonNullable<SafeImageProps['accent']>, string> = {
@@ -30,6 +32,8 @@ export function SafeImage({
   fallbackTitle,
   accent = 'electric',
   priority = false,
+  width,
+  height,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -71,6 +75,8 @@ export function SafeImage({
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
+        width={width}
+        height={height}
         onError={() => setFailed(true)}
         className={className}
       />

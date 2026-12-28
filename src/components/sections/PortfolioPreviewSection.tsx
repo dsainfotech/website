@@ -43,7 +43,7 @@ export function PortfolioPreviewSection() {
           />
           <Link
             to="/portfolio"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4169FF] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
           >
             View all {SITE_METRICS.projectCount} projects
             <ArrowRight className="h-4 w-4" />
@@ -77,7 +77,7 @@ export function PortfolioPreviewSection() {
             })}
           </div>
 
-          <p className="hidden lg:block shrink-0 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+          <p className="hidden lg:block shrink-0 text-xs text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
             {`Showing ${(leadProject ? 1 : 0) + gridProjects.length} of ${
               isAll ? SITE_METRICS.projectCount : featuredList.length
             }`}
@@ -105,7 +105,7 @@ export function PortfolioPreviewSection() {
               </div>
               <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:px-7 lg:py-6">
                 <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
                     <span>{isAll ? 'Featured Case Study' : leadProject.category}</span>
                     {isAll ? (
                       <>
@@ -136,7 +136,7 @@ export function PortfolioPreviewSection() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-4 border-t border-slate-100 pt-3.5 dark:border-white/10">
-                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 truncate">
+                  <span className="font-mono text-xs text-slate-600 dark:text-slate-400 truncate">
                     {leadProject.domain}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-slate-950 dark:text-white whitespace-nowrap shrink-0 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors">
@@ -160,7 +160,7 @@ export function PortfolioPreviewSection() {
             <div className="flex justify-end pt-1">
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4169FF] dark:text-[#22D3EE] hover:underline whitespace-nowrap"
+                className="inline-flex min-h-[28px] items-center gap-1.5 text-xs font-medium text-[#2F54EB] dark:text-[#22D3EE] underline underline-offset-2 whitespace-nowrap"
               >
                 Explore all {featuredList.length} {category} projects
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -27,7 +27,7 @@ export function TechStackSection() {
           />
           <Link
             to="/solutions"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4169FF] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
           >
             Explore business solutions
             <ArrowRight className="h-4 w-4" />
@@ -44,7 +44,7 @@ export function TechStackSection() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300">
                       <CategoryIcon className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                    <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
                       {group.number}
                     </span>
                   </div>

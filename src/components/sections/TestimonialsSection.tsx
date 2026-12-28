@@ -56,20 +56,24 @@ export function TestimonialsSection() {
               className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end"
             >
               <div className="lg:col-span-8">
-                <div className="flex items-center gap-1 text-amber-500" aria-label={`${current.rating} out of 5 stars`}>
+                <div
+                  role="img"
+                  className="flex items-center gap-1 text-amber-500"
+                  aria-label={`${current.rating} out of 5 stars`}
+                >
                   {Array.from({ length: current.rating }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-current" />
+                    <Star key={idx} aria-hidden="true" className="h-4 w-4 fill-current" />
                   ))}
                 </div>
                 <blockquote className="mt-5 font-display text-lg sm:text-xl lg:text-2xl font-medium leading-relaxed sm:leading-snug tracking-tight text-slate-900 dark:text-slate-50">
                   “{current.review}”
                 </blockquote>
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
                   <span>{current.outcome}</span>
                   {current.projectSlug ? (
                     <Link
                       to={`/portfolio/${current.projectSlug}`}
-                      className="inline-flex items-center gap-1 font-medium text-[#4169FF] dark:text-[#22D3EE] hover:underline"
+                      className="inline-flex min-h-[28px] items-center gap-1 font-medium text-[#2F54EB] dark:text-[#22D3EE] underline underline-offset-2"
                     >
                       <span>View {current.company} case study</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -89,7 +93,7 @@ export function TestimonialsSection() {
                   <p className="text-sm text-slate-600 dark:text-slate-400">
                     {current.role ? `${current.role} · ${current.company}` : current.company}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
                     {current.location}
                   </p>
                 </div>

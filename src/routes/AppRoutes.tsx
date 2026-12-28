@@ -30,6 +30,7 @@ function RouteLoader() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
       <div
+        role="status"
         className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-[#4169FF] dark:border-white/15 dark:border-t-[#22D3EE]"
         aria-label="Loading page"
       />
