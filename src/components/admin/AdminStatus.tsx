@@ -16,7 +16,7 @@ const STATUS_META: Record<
 > = {
   new: {
     label: 'New',
-    colorClass: 'text-[#4169FF] dark:text-[#22D3EE]',
+    colorClass: 'text-[#2948D6] dark:text-[#67E8F9]',
     Icon: Inbox,
   },
   reviewing: {

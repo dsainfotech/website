@@ -27,7 +27,7 @@ export function TechStackSection() {
           />
           <Link
             to="/solutions"
-            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] dark:text-[#67E8F9] hover:underline whitespace-nowrap shrink-0"
           >
             Explore business solutions
             <ArrowRight className="h-4 w-4" />

@@ -30,7 +30,7 @@ export function ProcessSection() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300">
                       <PhaseIcon className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#2F54EB] dark:text-[#22D3EE]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
                       Phase {step.number}
                     </span>
                   </div>

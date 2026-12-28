@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Globe } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { buildBreadcrumbSchema, SEO, SITE_URL } from '../components/common/SEO';
 import { PageTransition } from '../components/animations/MotionPrimitives';
 import { ContactForm } from '../components/forms/ContactForm';
@@ -31,7 +31,7 @@ export default function ContactPage() {
       <section className="py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Contact
             </p>
             <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
@@ -54,7 +54,7 @@ export default function ContactPage() {
                 </h2>
                 <ul className="mt-6 space-y-5 text-sm text-slate-700 dark:text-slate-300">
                   <li className="flex items-start gap-3">
-                    <Mail className="h-5 w-5 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                    <Mail className="h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
                       <p className="font-medium text-slate-900 dark:text-white">Email</p>
                       <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline">
@@ -63,7 +63,7 @@ export default function ContactPage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Phone className="h-5 w-5 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                    <Phone className="h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
                       <p className="font-medium text-slate-900 dark:text-white">Phone</p>
                       <a href={getTelHref(COMPANY_INFO.phone)} className="tabular-nums hover:underline">
@@ -72,17 +72,10 @@ export default function ContactPage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <MapPin className="h-5 w-5 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                    <MapPin className="h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
                       <p className="font-medium text-slate-900 dark:text-white">Office</p>
                       <p>{COMPANY_INFO.address}</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Globe className="h-5 w-5 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
-                    <div>
-                      <p className="font-medium text-slate-900 dark:text-white">Coverage</p>
-                      <p>{COMPANY_INFO.availability}</p>
                     </div>
                   </li>
                 </ul>
@@ -94,7 +87,7 @@ export default function ContactPage() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-slate-700 hover:text-[#4169FF] dark:text-slate-300 dark:hover:text-[#22D3EE] transition-colors"
+                      className="inline-flex items-center gap-2 text-slate-700 hover:text-[#2948D6] dark:text-slate-300 dark:hover:text-[#67E8F9] transition-colors"
                     >
                       <SocialIcon label={s.label} className="h-4 w-4 shrink-0" />
                       <span>{s.label}</span>

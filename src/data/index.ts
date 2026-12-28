@@ -1,6 +1,5 @@
 import { PROJECTS_DATA } from './projects';
 import { SERVICES_DATA } from './services';
-import { INDUSTRIES_DATA } from './industries';
 import { CAREER_ROLES } from './careers';
 
 // Single Source of Truth barrel for website configuration, entities, and derived counts
@@ -15,8 +14,12 @@ export {
   ENGAGEMENT_MODELS,
   SOLUTIONS_DATA,
   STATS_DATA,
+  STUDIO_FACTS,
+  STUDIO_STANDARDS,
+  TEAM_SQUADS,
   TECH_STACK_GROUPS,
 } from './company';
+export type { TeamRoleGroup } from './company';
 
 export {
   PROJECT_CATEGORIES,
@@ -36,7 +39,8 @@ export {
   getServicesByCategory,
 } from './services';
 
-export { INDUSTRIES_DATA } from './industries';
+export { DOMAINS_FOR_SALE } from './domains';
+export type { DomainForSale } from './domains';
 export { GENERAL_FAQS } from './faqs';
 export { TESTIMONIALS_DATA } from './testimonials';
 
@@ -61,6 +65,5 @@ export type {
 export const SITE_METRICS = {
   projectCount: PROJECTS_DATA.length,
   serviceCount: SERVICES_DATA.length,
-  industryCount: INDUSTRIES_DATA.length,
   openRoleCount: CAREER_ROLES.length,
 } as const;

@@ -8,7 +8,6 @@ const AboutPage = lazy(() => import('../pages/AboutPage'));
 const ServicesPage = lazy(() => import('../pages/ServicesPage'));
 const ServiceDetailsPage = lazy(() => import('../pages/ServiceDetailsPage'));
 const SolutionsPage = lazy(() => import('../pages/SolutionsPage'));
-const IndustriesPage = lazy(() => import('../pages/IndustriesPage'));
 const PortfolioPage = lazy(() => import('../pages/PortfolioPage'));
 const PortfolioDetailsPage = lazy(() => import('../pages/PortfolioDetailsPage'));
 const ContactPage = lazy(() => import('../pages/ContactPage'));
@@ -31,7 +30,7 @@ function RouteLoader() {
     <div className="flex min-h-[60vh] items-center justify-center">
       <div
         role="status"
-        className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-[#4169FF] dark:border-white/15 dark:border-t-[#22D3EE]"
+        className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-[#4F79FF] dark:border-white/15 dark:border-t-[#67E8F9]"
         aria-label="Loading page"
       />
     </div>
@@ -66,7 +65,7 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, BoundaryStat
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="rounded-lg bg-[#4169FF] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3358E6] cursor-pointer"
+            className="rounded-lg bg-[#2948D6] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1F3BB8] cursor-pointer"
           >
             Reload Page
           </button>
@@ -144,7 +143,6 @@ export function AppRoutes() {
                   <Route path={routes.services} element={<ServicesPage />} />
                   <Route path={`${routes.services}/:slug`} element={<ServiceDetailsPage />} />
                   <Route path={routes.solutions} element={<SolutionsPage />} />
-                  <Route path={routes.industries} element={<IndustriesPage />} />
                   <Route path={routes.portfolio} element={<PortfolioPage />} />
                   <Route path={`${routes.portfolio}/:slug`} element={<PortfolioDetailsPage />} />
                   <Route path={routes.contact} element={<ContactPage />} />

@@ -13,11 +13,11 @@ interface SharedProps {
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    'bg-[#4169FF] text-white hover:bg-[#3358E6] shadow-sm shadow-[#4169FF]/20 focus-visible:ring-[#4169FF]',
+    'bg-[#2948D6] text-white hover:bg-[#1F3BB8] shadow-sm shadow-[#4F79FF]/20 focus-visible:ring-[#4F79FF]',
   secondary:
-    'bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 dark:bg-white/[0.04] dark:text-slate-100 dark:border-white/15 dark:hover:bg-white/[0.08] focus-visible:ring-[#4169FF]',
+    'bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 dark:bg-white/[0.04] dark:text-slate-100 dark:border-white/15 dark:hover:bg-white/[0.08] focus-visible:ring-[#4F79FF]',
   ghost:
-    'text-slate-700 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] focus-visible:ring-[#4169FF]',
+    'text-slate-700 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06] focus-visible:ring-[#4F79FF]',
 };
 
 const SIZE_CLASSES: Record<Size, string> = {

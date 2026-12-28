@@ -30,7 +30,7 @@ export function ProjectCard({
           </p>
 
           <h3
-            className={`font-display font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors ${
+            className={`font-display font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors ${
               compact ? 'mt-1.5 text-base sm:text-lg leading-snug line-clamp-1' : 'mt-2.5 text-xl'
             }`}
           >
@@ -59,7 +59,7 @@ export function ProjectCard({
             {project.domain}
           </p>
           <span
-            className={`inline-flex items-center gap-1 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors ${
+            className={`inline-flex items-center gap-1 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors ${
               compact ? 'text-xs' : 'text-sm'
             }`}
           >

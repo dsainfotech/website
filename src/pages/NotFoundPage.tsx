@@ -10,7 +10,7 @@ export default function NotFoundPage() {
         description={`The requested page could not be found. Browse ${SITE_CONFIG.name} services, live portfolio projects, or return home.`}
         noIndex
       />
-      <p className="font-mono text-sm text-[#4169FF] dark:text-[#22D3EE]">404</p>
+      <p className="font-mono text-sm text-[#2948D6] dark:text-[#67E8F9]">404</p>
       <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">
         This page doesn&apos;t exist.
       </h1>

@@ -60,16 +60,16 @@ export const ACTION_COLOR_STYLES: Record<
       'text-slate-500 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.08] dark:hover:text-white',
   },
   primary: {
-    row: 'text-[#3358E6] hover:bg-[#4169FF]/10 focus-visible:bg-[#4169FF]/10 dark:text-[#7FA0FF] dark:hover:bg-[#4169FF]/20 dark:focus-visible:bg-[#4169FF]/20',
-    icon: 'text-[#4169FF] dark:text-[#7FA0FF]',
+    row: 'text-[#2948D6] hover:bg-[#4F79FF]/10 focus-visible:bg-[#4F79FF]/10 dark:text-[#7FA0FF] dark:hover:bg-[#4F79FF]/20 dark:focus-visible:bg-[#4F79FF]/20',
+    icon: 'text-[#2948D6] dark:text-[#7FA0FF]',
     inline:
-      'text-[#4169FF] hover:bg-[#4169FF]/10 dark:text-[#7FA0FF] dark:hover:bg-[#4169FF]/20',
+      'text-[#2948D6] hover:bg-[#4F79FF]/10 dark:text-[#7FA0FF] dark:hover:bg-[#4F79FF]/20',
   },
   info: {
-    row: 'text-cyan-700 hover:bg-cyan-50 focus-visible:bg-cyan-50 dark:text-[#22D3EE] dark:hover:bg-cyan-500/15 dark:focus-visible:bg-cyan-500/15',
-    icon: 'text-cyan-600 dark:text-[#22D3EE]',
+    row: 'text-cyan-700 hover:bg-cyan-50 focus-visible:bg-cyan-50 dark:text-[#67E8F9] dark:hover:bg-cyan-500/15 dark:focus-visible:bg-cyan-500/15',
+    icon: 'text-cyan-600 dark:text-[#67E8F9]',
     inline:
-      'text-cyan-600 hover:bg-cyan-50 dark:text-[#22D3EE] dark:hover:bg-cyan-500/15',
+      'text-cyan-600 hover:bg-cyan-50 dark:text-[#67E8F9] dark:hover:bg-cyan-500/15',
   },
   success: {
     row: 'text-emerald-700 hover:bg-emerald-50 focus-visible:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-500/15 dark:focus-visible:bg-emerald-500/15',
@@ -269,7 +269,7 @@ export function AdminActionMenu({
         className={
           triggerVariant === 'button'
             ? `inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:border-white/12 dark:bg-[#0B1020] dark:text-slate-200 dark:hover:bg-white/[0.06] cursor-pointer whitespace-nowrap ${
-                open ? 'border-[#4169FF] ring-2 ring-[#4169FF]/20 dark:border-[#4169FF]' : ''
+                open ? 'border-[#4F79FF] ring-2 ring-[#4F79FF]/20 dark:border-[#4F79FF]' : ''
               } ${triggerClassName}`
             : `inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-slate-500 transition-colors hover:border-slate-200 hover:bg-slate-100 hover:text-slate-950 disabled:opacity-45 dark:text-slate-400 dark:hover:border-white/12 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer ${
                 open ? 'border-slate-200 bg-slate-100 text-slate-950 dark:border-white/15 dark:bg-white/[0.1] dark:text-white' : ''
@@ -409,7 +409,7 @@ function InlineActionWithTooltip({ item }: { item: AdminActionItem }) {
   const hideTooltip = () => setPos(null);
 
   const tone = ACTION_COLOR_STYLES[item.color ?? 'default'];
-  const btnClass = `inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]/40 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer ${tone.inline}`;
+  const btnClass = `inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]/40 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer ${tone.inline}`;
   const iconNode = renderIcon(item.icon, 'h-4 w-4 shrink-0');
 
   const tooltipPortal =

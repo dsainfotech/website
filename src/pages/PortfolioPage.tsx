@@ -12,7 +12,6 @@ export default function PortfolioPage() {
   const dispatch = useAppDispatch();
   const category = useAppSelector((state) => state.ui.activePortfolioCategory);
   const projects = getProjectsByCategory(category);
-  const isLoading = false;
 
   return (
     <PageTransition>
@@ -50,7 +49,7 @@ export default function PortfolioPage() {
       <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Portfolio
             </p>
             <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
@@ -81,7 +80,7 @@ export default function PortfolioPage() {
                   onClick={() => dispatch(setActivePortfolioCategory(cat as ProjectCategory))}
                   className={`min-h-[36px] rounded-md px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -94,25 +93,17 @@ export default function PortfolioPage() {
             })}
           </div>
 
-          {isLoading ? (
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {[1, 2, 3].map((k) => (
-                <div key={k} className="h-[380px] rounded-xl bg-slate-100 dark:bg-[#0B1020]" />
-              ))}
-            </div>
-          ) : (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: EASE_SETTLE }}
-              className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </motion.div>
-          )}
+          <motion.div
+            key={category}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE_SETTLE }}
+            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </motion.div>
         </div>
       </section>
 

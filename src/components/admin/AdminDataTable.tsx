@@ -304,7 +304,7 @@ export function AdminDataTable<T>({
                       onClick={() => filter.onChange(opt.value)}
                       className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                          ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                           : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                       }`}
                     >
@@ -366,7 +366,7 @@ export function AdminDataTable<T>({
                     value={searchValue}
                     onChange={(e) => setSearchValue(e.target.value)}
                     placeholder={search.placeholder ?? 'Search records...'}
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-slate-100"
+                    className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#4F79FF] focus:outline-none focus:ring-2 focus:ring-[#4F79FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-slate-100"
                   />
                   {searchValue ? (
                     <button
@@ -495,9 +495,9 @@ export function AdminDataTable<T>({
                             <span>{col.header}</span>
                             {isSorted ? (
                               sortDir === 'asc' ? (
-                                <ArrowUp className="h-3 w-3 text-[#4169FF] dark:text-[#22D3EE]" aria-hidden="true" />
+                                <ArrowUp className="h-3 w-3 text-[#2948D6] dark:text-[#67E8F9]" aria-hidden="true" />
                               ) : (
-                                <ArrowDown className="h-3 w-3 text-[#4169FF] dark:text-[#22D3EE]" aria-hidden="true" />
+                                <ArrowDown className="h-3 w-3 text-[#2948D6] dark:text-[#67E8F9]" aria-hidden="true" />
                               )
                             ) : (
                               <ArrowUpDown className="h-3 w-3 opacity-40" aria-hidden="true" />
@@ -649,7 +649,7 @@ export function AdminDataTable<T>({
                       aria-current={entry === safePage ? 'page' : undefined}
                       className={`inline-flex h-8 min-w-[32px] items-center justify-center rounded-lg px-2 font-mono text-xs font-medium tabular-nums transition-colors cursor-pointer ${
                         entry === safePage
-                          ? 'bg-[#4169FF] text-white'
+                          ? 'bg-[#2948D6] text-white'
                           : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/12 dark:bg-[#080D1A] dark:text-slate-300 dark:hover:bg-white/[0.06]'
                       }`}
                     >

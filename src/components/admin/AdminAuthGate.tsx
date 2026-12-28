@@ -24,7 +24,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen items-center justify-center bg-[#F7F9FC] dark:bg-[#080D1A]">
         <div
           role="status"
-          className="h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-[#4169FF] dark:border-white/15 dark:border-t-[#22D3EE]"
+          className="h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-[#4F79FF] dark:border-white/15 dark:border-t-[#67E8F9]"
           aria-label="Verifying access"
         />
       </div>
@@ -76,7 +76,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="imayubalam@gmail.com"
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-white dark:placeholder:text-slate-500"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4F79FF] focus:outline-none focus:ring-2 focus:ring-[#4F79FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
 
@@ -95,7 +95,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-white dark:placeholder:text-slate-500"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4F79FF] focus:outline-none focus:ring-2 focus:ring-[#4F79FF]/20 dark:border-white/12 dark:bg-[#080D1A] dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
 
@@ -104,7 +104,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-[#4169FF] focus:ring-[#4169FF]"
+                className="h-3.5 w-3.5 rounded border-slate-300 text-[#2948D6] focus:ring-[#4F79FF]"
               />
               <span>Keep me signed in for 30 days</span>
             </label>
@@ -112,7 +112,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
             <button
               type="submit"
               disabled={adminCheckLoading}
-              className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#4169FF] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1020]"
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#2948D6] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1F3BB8] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1020]"
             >
               <Lock className="h-4 w-4" aria-hidden="true" />
               <span>{adminCheckLoading ? 'Signing in...' : 'Sign in'}</span>
@@ -155,7 +155,7 @@ export function AdminAuthGate({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => void signOutUser()}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#4169FF] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#3358E6] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#2948D6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1F3BB8] cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
               Sign out

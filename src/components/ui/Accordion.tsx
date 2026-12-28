@@ -24,14 +24,14 @@ export function Accordion({ items }: { items: AccordionEntry[] }) {
               aria-controls={`panel-${item.id}`}
               id={`trigger-${item.id}`}
               onClick={() => setOpenId(isOpen ? null : item.id)}
-              className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#4169FF] dark:hover:text-[#22D3EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] cursor-pointer"
+              className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-[#2948D6] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
             >
               <span className="font-display text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
                 {item.question}
               </span>
               <ChevronDown
                 className={`h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180 text-[#4169FF] dark:text-[#22D3EE]' : ''
+                  isOpen ? 'rotate-180 text-[#2948D6] dark:text-[#67E8F9]' : ''
                 }`}
                 aria-hidden="true"
               />

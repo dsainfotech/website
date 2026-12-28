@@ -127,7 +127,7 @@ export function AdminLayout({ children, actions }: AdminLayoutProps) {
                 isCollapsed ? 'justify-center px-0' : 'gap-3 px-3'
               } ${
                 isActive
-                  ? 'bg-[#EEF2FF] text-[#4169FF] dark:bg-[#4169FF]/15 dark:text-[#22D3EE]'
+                  ? 'bg-[#EEF2FF] text-[#2948D6] dark:bg-[#4F79FF]/15 dark:text-[#67E8F9]'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white'
               }`
             }

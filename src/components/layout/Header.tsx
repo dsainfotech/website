@@ -76,7 +76,7 @@ export function Header() {
         {/* Zone 1: Brand Wordmark */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 font-display text-[17px] font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md"
+          className="inline-flex items-center gap-2.5 font-display text-[17px] font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md"
         >
           <BrandMark className="h-6 w-6 shrink-0" />
           <span>{COMPANY_INFO.name}</span>
@@ -90,9 +90,9 @@ export function Header() {
             aria-haspopup="true"
             onMouseEnter={() => dispatch(setMegaMenuOpen(true))}
             onClick={() => dispatch(setMegaMenuOpen(!megaMenuOpen))}
-            className={`inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md ${
+            className={`inline-flex min-h-[36px] items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md ${
               isServicesActive || megaMenuOpen
-                ? 'text-[#2F54EB] dark:text-[#22D3EE]'
+                ? 'text-[#2948D6] dark:text-[#67E8F9]'
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
             }`}
           >
@@ -109,9 +109,9 @@ export function Header() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `relative inline-flex min-h-[32px] items-center py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md ${
+                `relative inline-flex min-h-[32px] items-center py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md ${
                   isActive
-                    ? 'text-[#2F54EB] dark:text-[#22D3EE] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-current'
+                    ? 'text-[#2948D6] dark:text-[#67E8F9] after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-current'
                     : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
                 }`
               }
@@ -127,7 +127,7 @@ export function Header() {
             type="button"
             onClick={() => dispatch(toggleTheme())}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -141,7 +141,7 @@ export function Header() {
             onClick={() => dispatch(setMobileMenuOpen(!mobileMenuOpen))}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden dark:border-white/12 dark:text-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden dark:border-white/12 dark:text-slate-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -177,7 +177,7 @@ export function Header() {
                                 onClick={() => dispatch(setMegaMenuOpen(false))}
                                 className="group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                               >
-                                <Icon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-[#2F54EB] dark:group-hover:text-[#22D3EE]" />
+                                <Icon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9]" />
                                 <span className="truncate">{service.title}</span>
                               </Link>
                             </li>
@@ -195,13 +195,13 @@ export function Header() {
                 <div className="flex items-center gap-5">
                   <Link
                     to="/services"
-                    className="text-sm font-medium text-slate-800 hover:text-[#4169FF] dark:text-slate-200 dark:hover:text-[#22D3EE]"
+                    className="text-sm font-medium text-slate-800 hover:text-[#2948D6] dark:text-slate-200 dark:hover:text-[#67E8F9]"
                   >
                     View all {SITE_METRICS.serviceCount} services
                   </Link>
                   <Link
                     to="/get-a-quote"
-                    className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] underline underline-offset-2 dark:text-[#22D3EE]"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] underline underline-offset-2 dark:text-[#67E8F9]"
                   >
                     Start a project inquiry
                     <ArrowRight className="h-4 w-4" />
@@ -235,7 +235,7 @@ export function Header() {
                     <Link
                       to="/"
                       onClick={closeMobileMenu}
-                      className="inline-flex items-center gap-2.5 font-display text-[17px] font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md"
+                      className="inline-flex items-center gap-2.5 font-display text-[17px] font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md"
                     >
                       <BrandMark className="h-6 w-6 shrink-0" />
                       <span>{COMPANY_INFO.name}</span>
@@ -246,7 +246,7 @@ export function Header() {
                         type="button"
                         onClick={() => dispatch(toggleTheme())}
                         aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]"
                       >
                         {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
                       </button>
@@ -256,7 +256,7 @@ export function Header() {
                         onClick={closeMobileMenu}
                         aria-label="Close navigation menu"
                         autoFocus
-                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-900 transition-colors hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.12] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-900 transition-colors hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.12] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]"
                       >
                         <X className="h-5 w-5" />
                       </button>
@@ -273,7 +273,7 @@ export function Header() {
                         className={({ isActive }) =>
                           `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
                             isActive
-                              ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                              ? 'bg-[#EEF2FF] text-[#2948D6] dark:bg-white/[0.08] dark:text-[#67E8F9]'
                               : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
                           }`
                         }
@@ -286,7 +286,7 @@ export function Header() {
                         className={({ isActive }) =>
                           `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
                             isActive
-                              ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                              ? 'bg-[#EEF2FF] text-[#2948D6] dark:bg-white/[0.08] dark:text-[#67E8F9]'
                               : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
                           }`
                         }
@@ -304,7 +304,7 @@ export function Header() {
                           className={({ isActive }) =>
                             `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
                               isActive
-                                ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                                ? 'bg-[#EEF2FF] text-[#2948D6] dark:bg-white/[0.08] dark:text-[#67E8F9]'
                                 : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
                             }`
                           }
@@ -318,7 +318,7 @@ export function Header() {
                         className={({ isActive }) =>
                           `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
                             isActive
-                              ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                              ? 'bg-[#EEF2FF] text-[#2948D6] dark:bg-white/[0.08] dark:text-[#67E8F9]'
                               : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
                           }`
                         }

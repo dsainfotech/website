@@ -25,7 +25,7 @@ export function FaqSection() {
               Have another question?{' '}
               <Link
                 to="/contact"
-                className="inline-flex min-h-[28px] items-center font-medium text-[#2F54EB] underline underline-offset-2 dark:text-[#22D3EE]"
+                className="inline-flex min-h-[28px] items-center font-medium text-[#2948D6] underline underline-offset-2 dark:text-[#67E8F9]"
               >
                 Send us a message
               </Link>
@@ -39,7 +39,7 @@ export function FaqSection() {
                 <button
                   type="button"
                   onClick={() => setShowAll((prev) => !prev)}
-                  className="inline-flex min-h-[36px] items-center text-sm font-medium text-[#2F54EB] underline underline-offset-2 dark:text-[#22D3EE] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded"
+                  className="inline-flex min-h-[36px] items-center text-sm font-medium text-[#2948D6] underline underline-offset-2 dark:text-[#67E8F9] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded"
                 >
                   {showAll
                     ? 'Show fewer questions'

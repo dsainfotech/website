@@ -27,7 +27,7 @@ export function HeroSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_20%,rgba(65,105,255,0.09),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_80%_20%,rgba(65,105,255,0.16),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_20%,rgba(79,121,255,0.09),transparent_70%)] dark:bg-[radial-gradient(ellipse_60%_50%_at_80%_20%,rgba(79,121,255,0.16),transparent_70%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
@@ -38,7 +38,7 @@ export function HeroSection() {
               initial={{ opacity: 1, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: EASE_SETTLE }}
-              className="text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] tracking-tight"
+              className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9] tracking-tight"
             >
               {COMPANY_INFO.tagline}
             </motion.p>
@@ -113,7 +113,7 @@ export function HeroSection() {
               />
               <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 p-6 sm:p-7">
                 <div>
-                  <p className="text-xs font-medium text-[#22D3EE]">Full-Lifecycle Delivery</p>
+                  <p className="text-xs font-medium text-[#67E8F9]">Full-Lifecycle Delivery</p>
                   <p className="mt-1 font-display text-base sm:text-lg font-semibold text-white">
                     Strategy, Design, Engineering &amp; Cloud
                   </p>

@@ -302,8 +302,8 @@ export function AdminSelect<T extends string = string>({
   const borderClasses = error
     ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20 dark:border-rose-500/60'
     : open
-      ? 'border-[#4169FF] ring-2 ring-[#4169FF]/20 dark:border-[#4169FF]'
-      : 'border-slate-200 hover:border-slate-300 focus:border-[#4169FF] focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/12 dark:hover:border-white/25';
+      ? 'border-[#4F79FF] ring-2 ring-[#4F79FF]/20 dark:border-[#4F79FF]'
+      : 'border-slate-200 hover:border-slate-300 focus:border-[#4F79FF] focus:ring-2 focus:ring-[#4F79FF]/20 dark:border-white/12 dark:hover:border-white/25';
 
   return (
     <div className={`relative ${fullWidth ? 'w-full' : 'inline-flex'} ${className}`}>
@@ -366,7 +366,7 @@ export function AdminSelect<T extends string = string>({
           ) : null}
           <ChevronDown
             className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${
-              open ? 'rotate-180 text-[#4169FF] dark:text-[#22D3EE]' : ''
+              open ? 'rotate-180 text-[#2948D6] dark:text-[#67E8F9]' : ''
             }`}
             aria-hidden="true"
           />
@@ -404,7 +404,7 @@ export function AdminSelect<T extends string = string>({
                       }}
                       onKeyDown={handleKeyDown}
                       placeholder={searchPlaceholder}
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#080D1A] dark:text-slate-100"
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#4F79FF] focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#080D1A] dark:text-slate-100"
                     />
                   </div>
                 </div>
@@ -431,7 +431,7 @@ export function AdminSelect<T extends string = string>({
                         onClick={() => commitOption(opt)}
                         className={`flex w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
                           isSelected
-                            ? 'bg-[#4169FF]/10 text-[#3358E6] dark:bg-[#4169FF]/20 dark:text-[#7FA0FF]'
+                            ? 'bg-[#4F79FF]/10 text-[#2948D6] dark:bg-[#4F79FF]/20 dark:text-[#7FA0FF]'
                             : isActive
                               ? 'bg-slate-100 text-slate-950 dark:bg-white/[0.06] dark:text-white'
                               : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.06]'
@@ -444,7 +444,7 @@ export function AdminSelect<T extends string = string>({
                                 `h-3.5 w-3.5 shrink-0 ${
                                   opt.colorClass ??
                                   (isSelected
-                                    ? 'text-[#4169FF] dark:text-[#22D3EE]'
+                                    ? 'text-[#2948D6] dark:text-[#67E8F9]'
                                     : 'text-slate-400 dark:text-slate-400')
                                 }`
                               )
@@ -472,7 +472,7 @@ export function AdminSelect<T extends string = string>({
                             </span>
                           ) : null}
                           {isSelected ? (
-                            <Check className="h-3.5 w-3.5 text-[#4169FF] dark:text-[#22D3EE]" aria-hidden="true" />
+                            <Check className="h-3.5 w-3.5 text-[#2948D6] dark:text-[#67E8F9]" aria-hidden="true" />
                           ) : null}
                         </span>
                       </button>

@@ -46,7 +46,7 @@ export default function SolutionsPage() {
       <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Business Solutions
             </p>
             <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
@@ -71,7 +71,7 @@ export default function SolutionsPage() {
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
-                      <p className="font-mono text-xs tabular-nums text-[#4169FF] dark:text-[#22D3EE]">
+                      <p className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
                         0{idx + 1} · {solution.audience}
                       </p>
                     </div>
@@ -97,7 +97,7 @@ export default function SolutionsPage() {
                       <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
                         {solution.outcomes.map((outcome) => (
                           <li key={outcome} className="flex items-start gap-2.5">
-                            <Check className="h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE] mt-0.5" />
+                            <Check className="h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9] mt-0.5" />
                             <span>{outcome}</span>
                           </li>
                         ))}
@@ -113,7 +113,7 @@ export default function SolutionsPage() {
                           <Link
                             key={s.slug}
                             to={`/services/${s.slug}`}
-                            className="text-[#4169FF] dark:text-[#22D3EE] hover:underline"
+                            className="text-[#2948D6] dark:text-[#67E8F9] hover:underline"
                           >
                             {s.title}
                           </Link>

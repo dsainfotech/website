@@ -3,12 +3,13 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { setActivePortfolioCategory } from '../../app/uiSlice';
-import { PROJECT_CATEGORIES, SITE_METRICS, getProjectsByCategory } from '../../data';
+import { PROJECT_CATEGORIES, SITE_CONFIG, SITE_METRICS, getProjectsByCategory } from '../../data';
 import { SectionHeading } from '../common/SectionHeading';
-import { ProjectCard } from '../cards/ProjectCard';
 import { ProjectVisual } from '../cards/ProjectVisual';
 import { ProjectCategory } from '../../types';
 import { EASE_SETTLE } from '../animations/MotionPrimitives';
+
+const MAX_HOME_PROJECTS = SITE_CONFIG.limits.homeFeaturedProjects;
 
 export function PortfolioPreviewSection() {
   const dispatch = useAppDispatch();
@@ -16,21 +17,15 @@ export function PortfolioPreviewSection() {
   const projects = getProjectsByCategory(category);
 
   const isAll = category === 'All';
-  const featuredList = isAll ? projects.filter((p) => p.featured) : projects;
+  const matchedList = isAll ? projects.filter((p) => p.featured) : projects;
+  const visibleProjects = matchedList.slice(0, MAX_HOME_PROJECTS);
+  const totalInScope = isAll ? SITE_METRICS.projectCount : matchedList.length;
+  const hasOverflow = !isAll && matchedList.length > MAX_HOME_PROJECTS;
 
-  // Keep the homepage tight: 1 compact spotlight + 3 cards on "All",
-  // spotlight for single-match categories, or up to 3 balanced cards otherwise.
-  const leadProject =
-    isAll || featuredList.length === 1 ? featuredList[0] : undefined;
-  const gridProjects = isAll
-    ? featuredList.slice(1, 4)
-    : featuredList.length === 1
-      ? []
-      : featuredList.slice(0, 3);
-  const hasOverflow = !isAll && featuredList.length > 3;
-
-  const gridColsClass =
-    gridProjects.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
+  const isOdd = visibleProjects.length % 2 === 1;
+  const lastRowStartDesktop = isOdd
+    ? visibleProjects.length - 1
+    : Math.max(0, visibleProjects.length - 2);
 
   return (
     <section className="border-b border-slate-200 py-12 sm:py-16 lg:py-20 dark:border-white/10">
@@ -43,7 +38,7 @@ export function PortfolioPreviewSection() {
           />
           <Link
             to="/portfolio"
-            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2F54EB] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] dark:text-[#67E8F9] hover:underline whitespace-nowrap shrink-0"
           >
             View all {SITE_METRICS.projectCount} projects
             <ArrowRight className="h-4 w-4" />
@@ -65,9 +60,9 @@ export function PortfolioPreviewSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => dispatch(setActivePortfolioCategory(cat as ProjectCategory))}
-                  className={`min-h-[34px] shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] ${
+                  className={`min-h-[34px] shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] ${
                     active
-                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -78,96 +73,82 @@ export function PortfolioPreviewSection() {
           </div>
 
           <p className="hidden lg:block shrink-0 text-xs text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
-            {`Showing ${(leadProject ? 1 : 0) + gridProjects.length} of ${
-              isAll ? SITE_METRICS.projectCount : featuredList.length
-            }`}
+            {`Showing ${visibleProjects.length} of ${totalInScope}`}
           </p>
         </div>
 
         <motion.div
           key={category}
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: EASE_SETTLE }}
-          className="mt-6 space-y-5"
+          transition={{ duration: 0.2, ease: EASE_SETTLE }}
+          className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]"
         >
-          {leadProject ? (
-            <Link
-              to={`/portfolio/${leadProject.slug}`}
-              className="group grid grid-cols-1 items-stretch overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50/50 lg:grid-cols-12 dark:border-white/10 dark:bg-[#0B1020] dark:hover:border-white/25 dark:hover:bg-[#0E1529]"
-            >
-              <div className="overflow-hidden lg:col-span-5">
-                <ProjectVisual
-                  project={leadProject}
-                  compact
-                  className="aspect-[16/9] w-full lg:aspect-auto lg:h-full lg:min-h-[220px] lg:max-h-[268px] transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                />
-              </div>
-              <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:px-7 lg:py-6">
-                <div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
-                    <span>{isAll ? 'Featured Case Study' : leadProject.category}</span>
-                    {isAll ? (
-                      <>
-                        <span aria-hidden="true" className="mx-1.5">·</span>
-                        <span>{leadProject.category}</span>
-                      </>
-                    ) : null}
-                    <span aria-hidden="true" className="mx-1.5">·</span>
-                    <span>{leadProject.location}</span>
-                  </p>
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {visibleProjects.map((project, idx) => {
+              const isLastMobile = idx === visibleProjects.length - 1;
+              const isLastRowDesktop = idx >= lastRowStartDesktop;
+              const isLeftCol = idx % 2 === 0;
+              const spanFullOdd = isOdd && isLastMobile;
 
-                  <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors">
-                    {leadProject.title}
-                  </h3>
+              return (
+                <Link
+                  key={project.id}
+                  to={`/portfolio/${project.slug}`}
+                  className={`group flex items-center gap-4 p-4 sm:px-5 sm:py-4 transition-colors duration-150 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] border-slate-200 dark:border-white/10 ${
+                    isLastMobile ? '' : 'border-b'
+                  } ${
+                    isLastRowDesktop ? 'md:border-b-0' : 'md:border-b'
+                  } ${
+                    isLeftCol && !spanFullOdd ? 'md:border-r' : ''
+                  } ${
+                    spanFullOdd ? 'md:col-span-2' : ''
+                  }`}
+                >
+                  <ProjectVisual
+                    project={project}
+                    compact
+                    className="h-14 w-20 sm:h-16 sm:w-24 shrink-0 rounded-lg border border-slate-200/80 dark:border-white/10"
+                  />
 
-                  <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2">
-                    {leadProject.shortDescription}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-display text-[15px] sm:text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors truncate">
+                        {project.title}
+                      </h3>
+                      <ArrowUpRight
+                        className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9]"
+                        aria-hidden="true"
+                      />
+                    </div>
 
-                  {leadProject.highlights.length > 0 ? (
-                    <p className="mt-3 text-xs font-medium text-slate-700 dark:text-slate-300 line-clamp-1">
-                      {leadProject.highlights
-                        .slice(0, 2)
-                        .map((item) => item.title)
-                        .join(' · ')}
+                    <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-400 line-clamp-1">
+                      {project.shortDescription}
                     </p>
-                  ) : null}
-                </div>
 
-                <div className="mt-4 flex items-center justify-between gap-4 border-t border-slate-100 pt-3.5 dark:border-white/10">
-                  <span className="font-mono text-xs text-slate-600 dark:text-slate-400 truncate">
-                    {leadProject.domain}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-slate-950 dark:text-white whitespace-nowrap shrink-0 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors">
-                    Read case study
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ) : null}
-
-          {gridProjects.length > 0 ? (
-            <div className={`grid grid-cols-1 gap-4 sm:gap-5 ${gridColsClass}`}>
-              {gridProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} compact />
-              ))}
-            </div>
-          ) : null}
-
-          {hasOverflow ? (
-            <div className="flex justify-end pt-1">
-              <Link
-                to="/portfolio"
-                className="inline-flex min-h-[28px] items-center gap-1.5 text-xs font-medium text-[#2F54EB] dark:text-[#22D3EE] underline underline-offset-2 whitespace-nowrap"
-              >
-                Explore all {featuredList.length} {category} projects
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          ) : null}
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 truncate">
+                      <span>{project.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono truncate">{project.domain}</span>
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </motion.div>
+
+        {hasOverflow ? (
+          <div className="mt-4 flex justify-end">
+            <Link
+              to="/portfolio"
+              className="inline-flex min-h-[28px] items-center gap-1.5 text-xs font-medium text-[#2948D6] dark:text-[#67E8F9] underline underline-offset-2 whitespace-nowrap"
+            >
+              Explore all {matchedList.length} {category} projects
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -40,6 +42,9 @@ const contactSchema = z.object({
 type ContactValues = z.infer<typeof contactSchema>;
 
 export function ContactForm() {
+  const [searchParams] = useSearchParams();
+  const initialSubject = searchParams.get('subject') ?? '';
+  const initialMessage = searchParams.get('message') ?? '';
   const [submitContact, { isLoading, isSuccess, data, error, reset: resetMutation }] =
     useSubmitContactMutation();
 
@@ -47,10 +52,20 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
+    defaultValues: {
+      subject: initialSubject,
+      message: initialMessage,
+    },
   });
+
+  useEffect(() => {
+    if (initialSubject) setValue('subject', initialSubject);
+    if (initialMessage) setValue('message', initialMessage);
+  }, [initialSubject, initialMessage, setValue]);
 
   const onSubmit = async (values: ContactValues) => {
     const res = await submitContact(values);
@@ -89,7 +104,7 @@ export function ContactForm() {
   }
 
   const inputClass =
-    'w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base sm:text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#4169FF] focus:outline-none focus:ring-2 focus:ring-[#4169FF]/20 dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100 dark:placeholder:text-slate-500';
+    'w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base sm:text-[15px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-[#4F79FF] focus:outline-none focus:ring-2 focus:ring-[#4F79FF]/20 dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100 dark:placeholder:text-slate-500';
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">

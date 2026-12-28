@@ -15,9 +15,9 @@ interface SafeImageProps {
 
 const ACCENT_STYLES: Record<NonNullable<SafeImageProps['accent']>, string> = {
   electric:
-    'from-[#0B1020] via-[#172554] to-[#4169FF]/40 dark:from-[#0B1020] dark:via-[#14224A] dark:to-[#4169FF]/35',
+    'from-[#0B1020] via-[#172554] to-[#4F79FF]/40 dark:from-[#0B1020] dark:via-[#14224A] dark:to-[#4F79FF]/35',
   cyan:
-    'from-[#0B1020] via-[#0F2942] to-[#22D3EE]/30 dark:from-[#0B1020] dark:via-[#0E2438] dark:to-[#22D3EE]/30',
+    'from-[#0B1020] via-[#0F2942] to-[#67E8F9]/30 dark:from-[#0B1020] dark:via-[#0E2438] dark:to-[#67E8F9]/30',
   violet:
     'from-[#0B1020] via-[#1E1B4B] to-[#8B5CF6]/35 dark:from-[#0B1020] dark:via-[#1D1742] dark:to-[#8B5CF6]/35',
   slate:

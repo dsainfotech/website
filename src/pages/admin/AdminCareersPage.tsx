@@ -368,7 +368,7 @@ export default function AdminCareersPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#2948D6] hover:underline dark:text-[#67E8F9]"
             >
               Link
               <ExternalLink className="h-3 w-3" />
@@ -631,7 +631,7 @@ export default function AdminCareersPage() {
             <button
               type="button"
               onClick={openNewRoleDrawer}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#4169FF] px-3 text-xs font-medium text-white transition-colors hover:bg-[#3358E6] cursor-pointer whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#2948D6] px-3 text-xs font-medium text-white transition-colors hover:bg-[#1F3BB8] cursor-pointer whitespace-nowrap"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add role</span>
@@ -672,7 +672,7 @@ export default function AdminCareersPage() {
             onClick={() => setTab('applications')}
             className={`min-h-[34px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
               tab === 'applications'
-                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
@@ -685,7 +685,7 @@ export default function AdminCareersPage() {
             onClick={() => setTab('roles')}
             className={`min-h-[34px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
               tab === 'roles'
-                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
@@ -766,7 +766,7 @@ export default function AdminCareersPage() {
                     type="button"
                     onClick={() => void handleSeedDefaultRoles()}
                     disabled={seedingRoles}
-                    className="inline-flex min-h-[38px] items-center rounded-lg bg-[#4169FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex min-h-[38px] items-center rounded-lg bg-[#2948D6] px-4 py-2 text-xs font-medium text-white hover:bg-[#1F3BB8] disabled:opacity-60 cursor-pointer"
                   >
                     {seedingRoles ? 'Importing...' : 'Import 5 default roles'}
                   </button>
@@ -817,7 +817,7 @@ export default function AdminCareersPage() {
                   href={selectedApp.portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-[#4169FF] hover:bg-slate-50 dark:border-white/12 dark:text-[#22D3EE] dark:hover:bg-white/[0.06]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-[#2948D6] hover:bg-slate-50 dark:border-white/12 dark:text-[#67E8F9] dark:hover:bg-white/[0.06]"
                 >
                   Portfolio / GitHub
                   <ExternalLink className="h-3 w-3" />
@@ -860,7 +860,7 @@ export default function AdminCareersPage() {
                   value={draftNotes}
                   onChange={(e) => setDraftNotes(e.target.value)}
                   placeholder="Record portfolio impressions, interview feedback, or next step..."
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 />
               </div>
 
@@ -871,7 +871,7 @@ export default function AdminCareersPage() {
                   type="button"
                   onClick={() => void handleSaveApp()}
                   disabled={saving}
-                  className="inline-flex min-h-[40px] items-center rounded-lg bg-[#4169FF] px-4 py-2 text-sm font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-[40px] items-center rounded-lg bg-[#2948D6] px-4 py-2 text-sm font-medium text-white hover:bg-[#1F3BB8] disabled:opacity-60 cursor-pointer"
                 >
                   {saving ? 'Saving...' : 'Save changes'}
                 </button>
@@ -929,7 +929,7 @@ export default function AdminCareersPage() {
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
               placeholder="Senior Frontend Engineer"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
             />
           </div>
 
@@ -957,7 +957,7 @@ export default function AdminCareersPage() {
                 maxLength={60}
                 value={roleType}
                 onChange={(e) => setRoleType(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
               />
             </div>
           </div>
@@ -974,7 +974,7 @@ export default function AdminCareersPage() {
                 maxLength={120}
                 value={roleLocation}
                 onChange={(e) => setRoleLocation(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
               />
             </div>
 
@@ -989,7 +989,7 @@ export default function AdminCareersPage() {
                 maxLength={60}
                 value={roleExperience}
                 onChange={(e) => setRoleExperience(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
               />
             </div>
           </div>
@@ -1006,7 +1006,7 @@ export default function AdminCareersPage() {
               value={roleSummary}
               onChange={(e) => setRoleSummary(e.target.value)}
               placeholder="Summarize responsibilities and key impact..."
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
             />
           </div>
 
@@ -1015,7 +1015,7 @@ export default function AdminCareersPage() {
               type="checkbox"
               checked={roleActive}
               onChange={(e) => setRoleActive(e.target.checked)}
-              className="h-4 w-4 accent-[#4169FF]"
+              className="h-4 w-4 accent-[#2948D6]"
             />
             <span>Active (visible on public Careers page)</span>
           </label>
@@ -1028,7 +1028,7 @@ export default function AdminCareersPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[40px] items-center rounded-lg bg-[#4169FF] px-4 py-2 text-sm font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+              className="inline-flex min-h-[40px] items-center rounded-lg bg-[#2948D6] px-4 py-2 text-sm font-medium text-white hover:bg-[#1F3BB8] disabled:opacity-60 cursor-pointer"
             >
               {saving ? 'Saving...' : editingRoleId ? 'Update role' : 'Publish role'}
             </button>

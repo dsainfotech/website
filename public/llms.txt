@@ -2,14 +2,13 @@
 
 > DSA Infotech is a software engineering and digital solutions studio headquartered in Birgunj, Nepal, serving startups, growing businesses, and enterprises worldwide with custom web apps, mobile apps, SaaS platforms, AI integration, UI/UX design, and cloud infrastructure.
 
-Contact: hello@dsainfotech.dev | Location: Birgunj, Parsa, Madhesh Province, Nepal (NPT, UTC+5:45)
+Contact: hello@dsainfotech.dev | Location: Birgunj, Parsa, Madhesh Province, Nepal
 
 ## Core Pages
 
 - [Home](https://dsainfotech.com/): Overview of services, featured work, technology stack, delivery process, testimonials, and FAQs.
 - [Services](https://dsainfotech.com/services): Complete catalog of 21 software engineering, design, AI, cloud, and growth services.
 - [Solutions](https://dsainfotech.com/solutions): Outcome-focused technical solutions for startups, SMBs, and enterprises.
-- [Industries](https://dsainfotech.com/industries): Industries served including SaaS, retail, healthcare, education, legal, media, and hospitality.
 - [Portfolio](https://dsainfotech.com/portfolio): Case studies of shipped digital products and client platforms.
 - [About](https://dsainfotech.com/about): Studio background, engineering principles, and delivery model.
 - [Careers](https://dsainfotech.com/careers): Open roles and engineering application process.
@@ -29,6 +28,7 @@ Contact: hello@dsainfotech.dev | Location: Birgunj, Parsa, Madhesh Province, Nep
 - [UI/UX Design](https://dsainfotech.com/services/ui-ux-design): Product interfaces, design systems, prototyping, and usability testing.
 - [Cybersecurity Consulting](https://dsainfotech.com/services/cybersecurity-consulting): Application security hardening, audits, and compliance readiness.
 - [SEO Optimization](https://dsainfotech.com/services/seo-optimization): Technical SEO, structured data, Core Web Vitals, and search visibility.
+- [Domain Solutions](https://dsainfotech.com/services/domain-solutions): Domain registration, renewals, transfers, DNS management, SSL setup, and curated domains for sale.
 
 ## Featured Work
 

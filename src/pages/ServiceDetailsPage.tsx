@@ -7,6 +7,7 @@ import { Accordion } from '../components/ui/Accordion';
 import { LinkButton } from '../components/ui/Button';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
+import { DomainsForSaleSection } from '../components/sections/DomainsForSaleSection';
 import { TechIcon } from '../components/common/TechIcon';
 import { SITE_CONFIG, getRelatedServices, getServiceBySlug } from '../data';
 import { getLucideIcon } from '../utils/iconMap';
@@ -14,16 +15,6 @@ import { getLucideIcon } from '../utils/iconMap';
 export default function ServiceDetailsPage() {
   const { slug = '' } = useParams();
   const service = getServiceBySlug(slug);
-  const isLoading = false;
-
-  if (isLoading) {
-    return (
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-24">
-        <div className="h-10 w-64 rounded-lg bg-slate-100 dark:bg-[#0B1020]" />
-        <div className="mt-6 h-16 w-full max-w-2xl rounded-lg bg-slate-100 dark:bg-[#0B1020]" />
-      </div>
-    );
-  }
 
   if (!service) {
     return (
@@ -60,7 +51,6 @@ export default function ServiceDetailsPage() {
         name: SITE_CONFIG.name,
         url: SITE_URL,
       },
-      areaServed: SITE_CONFIG.areaServed,
     },
     buildBreadcrumbSchema([
       { name: 'Home', path: '/' },
@@ -116,7 +106,7 @@ export default function ServiceDetailsPage() {
 
           <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-3 text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+              <div className="inline-flex items-center gap-3 text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
                 <Icon className="h-5 w-5" />
                 <span>{service.category}</span>
               </div>
@@ -144,7 +134,7 @@ export default function ServiceDetailsPage() {
               <ul className="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
                 {service.capabilities.map((cap) => (
                   <li key={cap} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE] mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9] mt-0.5" />
                     <span>{cap}</span>
                   </li>
                 ))}
@@ -153,6 +143,9 @@ export default function ServiceDetailsPage() {
           </div>
         </div>
       </section>
+
+      {/* Curated Domains for Sale (Domain Solutions only) */}
+      {service.slug === 'domain-solutions' ? <DomainsForSaleSection /> : null}
 
       {/* Problems We Solve & Approach */}
       <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#0B1020]">
@@ -186,7 +179,7 @@ export default function ServiceDetailsPage() {
                   key={item}
                   className="border-t border-slate-300 pt-4 dark:border-white/12 flex gap-4"
                 >
-                  <span className="font-mono text-xs tabular-nums text-[#4169FF] dark:text-[#22D3EE] mt-1">
+                  <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9] mt-1">
                     0{idx + 1}
                   </span>
                   <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
@@ -203,7 +196,7 @@ export default function ServiceDetailsPage() {
               <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
                 {service.benefits.map((b) => (
                   <li key={b} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE] mt-0.5" />
+                    <Check className="h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9] mt-0.5" />
                     <span>{b}</span>
                   </li>
                 ))}
@@ -271,7 +264,7 @@ export default function ServiceDetailsPage() {
                 key={step.step}
                 className="rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#080D1A]"
               >
-                <span className="font-mono text-xs tabular-nums text-[#4169FF] dark:text-[#22D3EE]">
+                <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
                   {step.step}
                 </span>
                 <h3 className="mt-3 font-display text-lg font-semibold text-slate-900 dark:text-white">

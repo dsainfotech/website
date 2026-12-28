@@ -2,15 +2,13 @@ import heroEngineeringVisual from '../assets/images/hero_engineering_visual.webp
 
 const SITE_URL = 'https://dsainfotech.com';
 const BRAND_NAME = 'DSA Infotech';
-const LEGAL_NAME = `${BRAND_NAME} LLC`;
+const LEGAL_NAME = `${BRAND_NAME} Pvt. Ltd.`;
 const EMAIL = 'hello@dsainfotech.dev';
 const PHONE = '+977 51-000000';
 const CITY = 'Birgunj';
 const DISTRICT = 'Parsa';
 const REGION = 'Madhesh Province';
 const COUNTRY = 'Nepal';
-const COUNTRY_CODE = 'NP';
-const TIMEZONE = 'NPT, UTC+5:45';
 const SHORT_LOCATION = `${CITY}, ${COUNTRY}`;
 const FULL_ADDRESS = `${CITY}, ${DISTRICT}, ${REGION}, ${COUNTRY}`;
 
@@ -30,13 +28,9 @@ export const SITE_CONFIG = {
   district: DISTRICT,
   region: REGION,
   country: COUNTRY,
-  countryCode: COUNTRY_CODE,
   address: FULL_ADDRESS,
-  timezone: TIMEZONE,
-  availability: `Headquartered in ${SHORT_LOCATION} · Serving ${COUNTRY} & clients worldwide (${TIMEZONE})`,
-  heroAudienceLine: `${SHORT_LOCATION} · Startups · Growing Businesses · Enterprises · Worldwide Delivery`,
-  areaServed: [COUNTRY_CODE, 'IN', 'Worldwide'] as string[],
-  availableLanguages: ['English', 'Nepali', 'Hindi'] as string[],
+  availability: `Headquartered in ${SHORT_LOCATION}`,
+  heroAudienceLine: `${SHORT_LOCATION} · Startups · Growing Businesses · Enterprises`,
 
   // Contact
   email: EMAIL,
@@ -70,7 +64,6 @@ export const SITE_CONFIG = {
     about: '/about',
     services: '/services',
     solutions: '/solutions',
-    industries: '/industries',
     portfolio: '/portfolio',
     careers: '/careers',
     contact: '/contact',
@@ -82,7 +75,6 @@ export const SITE_CONFIG = {
 
   headerNavLinks: [
     { label: 'Solutions', to: '/solutions' },
-    { label: 'Industries', to: '/industries' },
     { label: 'Portfolio', to: '/portfolio' },
     { label: 'About', to: '/about' },
     { label: 'Contact', to: '/contact' },
@@ -105,7 +97,6 @@ export const SITE_CONFIG = {
     homeFeaturedServices: 6,
     homeFaqs: 6,
     footerServices: 6,
-    footerIndustries: 8,
     mobilePopularServices: 8,
     relatedProjects: 3,
   },

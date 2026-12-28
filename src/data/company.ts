@@ -2,7 +2,6 @@ import { EngagementModel, ProcessStepItem, StatMetric, TechStackGroup } from '..
 import { SITE_CONFIG } from '../config/site';
 import { PROJECTS_DATA } from './projects';
 import { SERVICES_DATA } from './services';
-import { INDUSTRIES_DATA } from './industries';
 
 export const COMPANY_INFO = {
   name: SITE_CONFIG.name,
@@ -16,37 +15,6 @@ export const COMPANY_INFO = {
   heroImage: SITE_CONFIG.assets.heroImage,
   socials: SITE_CONFIG.socials,
 };
-
-export const STATS_DATA: StatMetric[] = [
-  {
-    id: 'projects',
-    label: 'Live Projects',
-    value: PROJECTS_DATA.length,
-    suffix: '+',
-    note: 'Web, mobile, SaaS & AI builds',
-  },
-  {
-    id: 'capabilities',
-    label: 'Core Capabilities',
-    value: SERVICES_DATA.length,
-    suffix: '',
-    note: 'Design, engineering & cloud',
-  },
-  {
-    id: 'industries',
-    label: 'Industries Served',
-    value: INDUSTRIES_DATA.length,
-    suffix: '',
-    note: `Across ${SITE_CONFIG.country} & globally`,
-  },
-  {
-    id: 'ownership',
-    label: 'Code Ownership',
-    value: 100,
-    suffix: '%',
-    note: 'Full repo & infra handoff',
-  },
-];
 
 export const DELIVERY_PHASES: ProcessStepItem[] = [
   {
@@ -212,3 +180,134 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
     included: ['Security & dependency updates', 'Backup & uptime checks', 'Small feature & SEO sprints'],
   },
 ];
+
+export interface TeamRoleGroup {
+  id: string;
+  code: string;
+  role: string;
+  department: string;
+  summary: string;
+  skills: string[];
+  accent: 'blue' | 'cyan' | 'violet' | 'slate';
+}
+
+export const TEAM_SQUADS: TeamRoleGroup[] = [
+  {
+    id: 'team-leadership',
+    code: 'EL',
+    role: 'Architecture & Tech Leadership',
+    department: 'Strategy & Direction',
+    summary: 'Guides technical discovery, system design, data modeling, code reviews, and long-term maintainability across every active build.',
+    skills: ['System Architecture', 'API Contracts', 'Technical Scoping'],
+    accent: 'blue',
+  },
+  {
+    id: 'team-fullstack',
+    code: 'FS',
+    role: 'Full-Stack & SaaS Engineers',
+    department: 'Web Engineering',
+    summary: 'Builds responsive web apps, multi-tenant SaaS platforms, dashboards, and resilient backend APIs ready for real traffic.',
+    skills: ['React & TypeScript', 'Node.js', 'PostgreSQL & SQL'],
+    accent: 'cyan',
+  },
+  {
+    id: 'team-mobile',
+    code: 'MB',
+    role: 'Mobile App Engineers',
+    department: 'Android & iOS',
+    summary: 'Ships smooth cross-platform consumer, rider, and operations apps with offline sync and regional checkout integrations.',
+    skills: ['Flutter', 'React Native', 'eSewa / Khalti / Stripe'],
+    accent: 'violet',
+  },
+  {
+    id: 'team-design',
+    code: 'UX',
+    role: 'Product & UI/UX Designers',
+    department: 'Design Systems',
+    summary: 'Crafts accessible light and dark interfaces, clear user journeys, interactive prototypes, and disciplined visual hierarchy.',
+    skills: ['Figma Prototyping', 'Design Systems', 'WCAG Accessibility'],
+    accent: 'blue',
+  },
+  {
+    id: 'team-cloud',
+    code: 'CD',
+    role: 'Cloud, DevOps & QA',
+    department: 'Reliability & Security',
+    summary: 'Automates CI/CD releases, hardens cloud infrastructure, runs pre-launch testing, and monitors production uptime and backups.',
+    skills: ['Cloudflare & AWS', 'CI/CD Pipelines', 'QA & Hardening'],
+    accent: 'slate',
+  },
+  {
+    id: 'team-growth',
+    code: 'SG',
+    role: 'SEO & Growth Specialists',
+    department: 'Search & Care',
+    summary: 'Improves Core Web Vitals, structured schema, technical SEO foundations, and analytics tracking so shipped sites keep growing.',
+    skills: ['Technical SEO', 'Schema & Analytics', 'Performance Audits'],
+    accent: 'cyan',
+  },
+];
+
+export const STATS_DATA: StatMetric[] = [
+  {
+    id: 'projects',
+    label: 'Live Projects',
+    value: PROJECTS_DATA.length,
+    suffix: '+',
+    note: 'Web, mobile, SaaS & AI builds',
+  },
+  {
+    id: 'capabilities',
+    label: 'Core Capabilities',
+    value: SERVICES_DATA.length,
+    suffix: '',
+    note: 'Design, engineering & cloud',
+  },
+  {
+    id: 'squads',
+    label: 'Team Disciplines',
+    value: TEAM_SQUADS.length,
+    suffix: '',
+    note: 'Architecture, build & growth',
+  },
+  {
+    id: 'ownership',
+    label: 'Code Ownership',
+    value: 100,
+    suffix: '%',
+    note: 'Full repo & infra handoff',
+  },
+];
+
+export const STUDIO_STANDARDS = [
+  {
+    title: 'Direct Engineer Access',
+    description: 'You talk directly with the people designing and writing your software—no telephone game through layers of account managers.',
+  },
+  {
+    title: 'Written Specs Before Code',
+    description: 'Every project starts with documented workflows, clear milestones, and realistic delivery estimates before sprint one.',
+  },
+  {
+    title: 'Weekly Staging Demos',
+    description: 'See working software every week in a live staging link so feedback happens early when adjustments are fast and low-cost.',
+  },
+  {
+    title: 'Performance & Accessibility Built In',
+    description: 'Fast mobile load times, clean semantic markup, keyboard access, and high-contrast themes are treated as baseline requirements.',
+  },
+  {
+    title: 'Regional & Global Readiness',
+    description: 'Fluent across local gateways like eSewa, Khalti, and Fonepay as well as global tooling like Stripe, AWS, and Cloudflare.',
+  },
+  {
+    title: 'Clean Handoff & Documentation',
+    description: 'Full repository access, environment guides, deployment runbooks, and optional retainers ensure zero vendor lock-in.',
+  },
+];
+
+export const STUDIO_FACTS = [
+  { label: 'Headquarters', value: `${SITE_CONFIG.city}, ${SITE_CONFIG.region}, ${SITE_CONFIG.country}` },
+  { label: 'Legal Entity', value: SITE_CONFIG.legalName },
+];
+

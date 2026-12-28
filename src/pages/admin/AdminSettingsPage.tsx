@@ -175,7 +175,7 @@ export default function AdminSettingsPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#0B1020]">
             <div className="flex items-center gap-2.5">
               <ShieldCheck
-                className="h-4 w-4 text-[#4169FF] dark:text-[#22D3EE]"
+                className="h-4 w-4 text-[#2948D6] dark:text-[#67E8F9]"
                 aria-hidden="true"
               />
               <h2 className="font-display text-base font-semibold text-slate-950 dark:text-white">
@@ -239,7 +239,7 @@ export default function AdminSettingsPage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Full name"
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 />
                 <input
                   type="email"
@@ -248,7 +248,7 @@ export default function AdminSettingsPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 />
                 <input
                   type="password"
@@ -257,14 +257,14 @@ export default function AdminSettingsPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password (min 8 chars)"
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value as 'admin' | 'editor')}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 >
                   <option value="admin">Administrator</option>
                   <option value="editor">Editor</option>
@@ -272,7 +272,7 @@ export default function AdminSettingsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#4169FF] px-4 py-2 text-xs font-medium text-white hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#2948D6] px-4 py-2 text-xs font-medium text-white hover:bg-[#1F3BB8] disabled:opacity-60 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   {saving ? 'Adding...' : 'Grant access'}

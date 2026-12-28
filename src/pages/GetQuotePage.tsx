@@ -55,7 +55,7 @@ export default function GetQuotePage() {
       <section className="py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Start Your Project
             </p>
             <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
@@ -110,7 +110,7 @@ export default function GetQuotePage() {
                     'Zero-obligation consultation',
                   ].map((line) => (
                     <li key={line} className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE] mt-0.5" />
+                      <Check className="h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9] mt-0.5" />
                       <span>{line}</span>
                     </li>
                   ))}

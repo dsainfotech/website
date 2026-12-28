@@ -191,7 +191,7 @@ export default function AdminOverviewPage() {
         render: (item) => (
           <Link
             to={item.to}
-            className="font-medium text-slate-900 hover:text-[#4169FF] dark:text-slate-100 dark:hover:text-[#22D3EE] whitespace-nowrap"
+            className="font-medium text-slate-900 hover:text-[#2948D6] dark:text-slate-100 dark:hover:text-[#67E8F9] whitespace-nowrap"
           >
             {item.name}
           </Link>
@@ -350,7 +350,7 @@ export default function AdminOverviewPage() {
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{label}</span>
               <Icon
-                className="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE]"
+                className="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9]"
                 aria-hidden="true"
               />
             </div>
@@ -397,7 +397,7 @@ export default function AdminOverviewPage() {
                   width={32}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(65,105,255,0.06)' }}
+                  cursor={{ fill: 'rgba(79,121,255,0.06)' }}
                   contentStyle={{
                     borderRadius: 10,
                     border: '1px solid rgba(148,163,184,0.25)',
@@ -406,7 +406,7 @@ export default function AdminOverviewPage() {
                     fontSize: 12,
                   }}
                 />
-                <Bar dataKey="New" fill="#4169FF" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="New" fill="#2948D6" radius={[4, 4, 0, 0]} maxBarSize={36} />
                 <Bar dataKey="Active" fill="#D97706" radius={[4, 4, 0, 0]} maxBarSize={36} />
                 <Bar dataKey="Closed" fill="#16A34A" radius={[4, 4, 0, 0]} maxBarSize={36} />
               </BarChart>
@@ -421,7 +421,7 @@ export default function AdminOverviewPage() {
             </h2>
             <Link
               to="/admin/catalog"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE]"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#2948D6] hover:underline dark:text-[#67E8F9]"
             >
               Browse
               <ArrowRight className="h-3.5 w-3.5" />
@@ -442,12 +442,6 @@ export default function AdminOverviewPage() {
               <dt className="text-sm text-slate-600 dark:text-slate-400">Services Listed</dt>
               <dd className="font-mono text-sm font-semibold tabular-nums text-slate-950 dark:text-white">
                 {SITE_METRICS.serviceCount}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between py-3.5">
-              <dt className="text-sm text-slate-600 dark:text-slate-400">Industries Covered</dt>
-              <dd className="font-mono text-sm font-semibold tabular-nums text-slate-950 dark:text-white">
-                {SITE_METRICS.industryCount}
               </dd>
             </div>
           </dl>

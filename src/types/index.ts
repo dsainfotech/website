@@ -81,14 +81,6 @@ export interface TestimonialItem {
   projectSlug?: string;
 }
 
-export interface IndustryItem {
-  id: string;
-  name: string;
-  iconName: string;
-  description: string;
-  keySolutions: string[];
-}
-
 export interface FaqItem {
   id: string;
   question: string;

@@ -147,7 +147,7 @@ export default function CareersPage() {
       <section className="border-b border-slate-200 py-12 sm:py-20 lg:py-24 dark:border-white/10">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Careers at {COMPANY_INFO.name}
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance text-slate-950 sm:text-4xl lg:text-5xl dark:text-white">
@@ -202,7 +202,7 @@ export default function CareersPage() {
               return (
                 <StaggerItem key={benefit.id}>
                   <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 sm:p-7 dark:border-white/10 dark:bg-[#080D1A]">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#4169FF]/10 text-[#4169FF] dark:bg-[#22D3EE]/10 dark:text-[#22D3EE]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#4F79FF]/10 text-[#2948D6] dark:bg-[#67E8F9]/10 dark:text-[#67E8F9]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3 className="mt-5 font-display text-lg font-semibold text-slate-900 dark:text-white">
@@ -233,7 +233,7 @@ export default function CareersPage() {
               <StaggerItem key={step.number}>
                 <div className="flex h-full flex-col border-t border-slate-300 pt-6 dark:border-white/15">
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-sm font-semibold text-[#4169FF] tabular-nums dark:text-[#22D3EE]">
+                    <span className="font-mono text-sm font-semibold text-[#2948D6] tabular-nums dark:text-[#67E8F9]">
                       {step.number}
                     </span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -264,7 +264,7 @@ export default function CareersPage() {
       <section className="border-b border-slate-200 bg-[#F7F9FC] py-12 sm:py-20 lg:py-24 dark:border-white/10 dark:bg-[#0B1020]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               How We Work
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
@@ -281,7 +281,7 @@ export default function CareersPage() {
                 key={principle.number}
                 className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6"
               >
-                <span className="font-mono text-xs font-semibold text-[#4169FF] tabular-nums sm:col-span-1 sm:pt-1 dark:text-[#22D3EE]">
+                <span className="font-mono text-xs font-semibold text-[#2948D6] tabular-nums sm:col-span-1 sm:pt-1 dark:text-[#67E8F9]">
                   {principle.number}
                 </span>
                 <div className="sm:col-span-11">
@@ -327,7 +327,7 @@ export default function CareersPage() {
                     }}
                     className={`min-h-[36px] cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
                       active
-                        ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                        ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                         : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
@@ -347,10 +347,10 @@ export default function CareersPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setExpandedRoleId(isOpen ? null : role.id)}
-                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md"
                   >
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-slate-950 transition-colors group-hover:text-[#4169FF] sm:text-xl dark:text-white dark:group-hover:text-[#22D3EE]">
+                      <h3 className="font-display text-lg font-semibold text-slate-950 transition-colors group-hover:text-[#2948D6] sm:text-xl dark:text-white dark:group-hover:text-[#67E8F9]">
                         {role.title}
                       </h3>
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
@@ -365,7 +365,7 @@ export default function CareersPage() {
                     </div>
                     <ChevronDown
                       className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#4169FF] dark:text-[#22D3EE]' : ''
+                        isOpen ? 'rotate-180 text-[#2948D6] dark:text-[#67E8F9]' : ''
                       }`}
                     />
                   </button>
@@ -394,7 +394,7 @@ export default function CareersPage() {
                                   <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                                     {role.responsibilities.map((item) => (
                                       <li key={item} className="flex gap-2.5">
-                                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4169FF] dark:bg-[#22D3EE]" aria-hidden="true" />
+                                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2948D6] dark:bg-[#67E8F9]" aria-hidden="true" />
                                         <span>{item}</span>
                                       </li>
                                     ))}
@@ -459,14 +459,14 @@ export default function CareersPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md"
                   >
                     <span className="font-display text-base font-semibold text-slate-900 sm:text-lg dark:text-white">
                       {faq.question}
                     </span>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#4169FF] dark:text-[#22D3EE]' : ''
+                        isOpen ? 'rotate-180 text-[#2948D6] dark:text-[#67E8F9]' : ''
                       }`}
                     />
                   </button>
@@ -496,7 +496,7 @@ export default function CareersPage() {
       <section id="apply" className="scroll-mt-20 py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Apply Now
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
@@ -508,7 +508,7 @@ export default function CareersPage() {
 
             <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                 <div>
                   <p className="font-medium text-slate-900 dark:text-slate-100">Direct Email</p>
                   <a
@@ -520,7 +520,7 @@ export default function CareersPage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                 <div>
                   <p className="font-medium text-slate-900 dark:text-slate-100">Studio Location</p>
                   <p>{COMPANY_INFO.address}</p>

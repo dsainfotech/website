@@ -6,12 +6,20 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* Exact brand palette derived from logo mark & wordmark */
+  --color-brand-from: #4f79ff;
+  --color-brand-to: #2948d6;
+  --color-brand-hover: #1f3bb8;
+  --color-brand-cyan: #67e8f9;
+
+  /* Surfaces & semantic aliases */
   --color-navy-950: #080d1a;
   --color-navy-900: #0b1020;
   --color-navy-800: #11182c;
-  --color-electric: #4169ff;
-  --color-electric-hover: #3358e6;
-  --color-cyan-accent: #22d3ee;
+  --color-electric: #2948d6;
+  --color-electric-bright: #4f79ff;
+  --color-electric-hover: #1f3bb8;
+  --color-cyan-accent: #67e8f9;
   --color-violet-accent: #8b5cf6;
   --color-mist: #f7f9fc;
   --color-indigo-wash: #eef2ff;
@@ -32,6 +40,13 @@
     text-rendering: optimizeLegibility;
   }
 
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
   h1,
   h2,
   h3,
@@ -39,6 +54,7 @@
   h5,
   h6 {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 

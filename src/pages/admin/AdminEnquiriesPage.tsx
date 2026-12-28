@@ -485,7 +485,7 @@ export default function AdminEnquiriesPage() {
                   value={draftNotes}
                   onChange={(e) => setDraftNotes(e.target.value)}
                   placeholder="Add scoping thoughts, proposal links, or follow-up dates..."
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4169FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#4F79FF] focus:outline-none dark:border-white/15 dark:bg-[#080D1A] dark:text-slate-100"
                 />
               </div>
 
@@ -498,7 +498,7 @@ export default function AdminEnquiriesPage() {
                   type="button"
                   onClick={() => void handleSave()}
                   disabled={saving}
-                  className="inline-flex min-h-[40px] items-center rounded-lg bg-[#4169FF] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#3358E6] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex min-h-[40px] items-center rounded-lg bg-[#2948D6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1F3BB8] disabled:opacity-60 cursor-pointer"
                 >
                   {saving ? 'Saving...' : 'Save changes'}
                 </button>

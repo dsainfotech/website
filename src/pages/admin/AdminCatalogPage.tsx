@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Copy, ExternalLink, FolderKanban, Globe, Layers } from 'lucide-react';
+import { Copy, ExternalLink, FolderKanban, Globe, Layers } from 'lucide-react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import {
   AdminDataTable,
@@ -9,18 +9,16 @@ import {
 } from '../../components/admin/AdminDataTable';
 import { AdminActionItem } from '../../components/admin/AdminActionMenu';
 import { SEO } from '../../components/common/SEO';
-import { INDUSTRIES_DATA, PROJECTS_DATA, SERVICES_DATA, SITE_CONFIG } from '../../data';
-import type { IndustryItem, ProjectItem, ServiceItem } from '../../types';
+import { PROJECTS_DATA, SERVICES_DATA, SITE_CONFIG } from '../../data';
+import type { ProjectItem, ServiceItem } from '../../types';
 
-type CatalogTab = 'projects' | 'services' | 'industries';
+type CatalogTab = 'projects' | 'services';
 
 export default function AdminCatalogPage() {
   const projects = PROJECTS_DATA;
   const projectsLoading = false;
   const services = SERVICES_DATA;
   const servicesLoading = false;
-  const industries = INDUSTRIES_DATA;
-  const industriesLoading = false;
   const [tab, setTab] = useState<CatalogTab>('projects');
   const [projectCategory, setProjectCategory] = useState('all');
   const [projectFeatured, setProjectFeatured] = useState('all');
@@ -47,7 +45,7 @@ export default function AdminCatalogPage() {
         render: (p) => (
           <Link
             to={`/portfolio/${p.slug}`}
-            className="font-medium text-slate-950 hover:text-[#4169FF] dark:text-white dark:hover:text-[#22D3EE]"
+            className="font-medium text-slate-950 hover:text-[#2948D6] dark:text-white dark:hover:text-[#67E8F9]"
           >
             {p.title}
           </Link>
@@ -155,7 +153,7 @@ export default function AdminCatalogPage() {
         render: (s) => (
           <Link
             to={`/services/${s.slug}`}
-            className="font-medium text-slate-950 hover:text-[#4169FF] dark:text-white dark:hover:text-[#22D3EE]"
+            className="font-medium text-slate-950 hover:text-[#2948D6] dark:text-white dark:hover:text-[#67E8F9]"
           >
             {s.title}
           </Link>
@@ -237,65 +235,9 @@ export default function AdminCatalogPage() {
     [copyUrl]
   );
 
-  const industryColumns = useMemo<AdminDataTableColumn<IndustryItem>[]>(
-    () => [
-      {
-        key: 'name',
-        header: 'Industry',
-        sortValue: (i) => i.name,
-        render: (i) => (
-          <span className="font-medium text-slate-950 dark:text-white whitespace-nowrap">
-            {i.name}
-          </span>
-        ),
-      },
-      {
-        key: 'description',
-        header: 'Overview',
-        render: (i) => (
-          <span className="block max-w-md truncate text-xs text-slate-600 dark:text-slate-400">
-            {i.description}
-          </span>
-        ),
-      },
-      {
-        key: 'solutions',
-        header: 'Solutions',
-        align: 'right',
-        sortValue: (i) => i.keySolutions.length,
-        render: (i) => (
-          <span className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
-            {i.keySolutions.length}
-          </span>
-        ),
-      },
-    ],
-    []
-  );
-
-  const getIndustryActions = useCallback(
-    (i: IndustryItem): AdminActionItem[] => [
-      {
-        key: 'open',
-        label: 'View industries page',
-        icon: ExternalLink,
-        color: 'primary',
-        to: `/industries#${i.id}`,
-      },
-      {
-        key: 'copy',
-        label: 'Copy section URL',
-        icon: Copy,
-        color: 'default',
-        onClick: () => copyUrl(`/industries#${i.id}`, i.name),
-      },
-    ],
-    [copyUrl]
-  );
-
   return (
     <AdminLayout>
-      <SEO title="Catalog – Admin" description="Browse centralized site projects, services, and industries." canonicalPath="/admin/catalog" noIndex />
+      <SEO title="Catalog – Admin" description="Browse centralized site projects and services." canonicalPath="/admin/catalog" noIndex />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -319,7 +261,7 @@ export default function AdminCatalogPage() {
             onClick={() => setTab('projects')}
             className={`min-h-[34px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
               tab === 'projects'
-                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
@@ -332,24 +274,11 @@ export default function AdminCatalogPage() {
             onClick={() => setTab('services')}
             className={`min-h-[34px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
               tab === 'services'
-                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                 : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             Services ({services.length})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'industries'}
-            onClick={() => setTab('industries')}
-            className={`min-h-[34px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
-              tab === 'industries'
-                ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
-                : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
-            }`}
-          >
-            Industries ({industries.length})
           </button>
         </div>
       </div>
@@ -385,7 +314,7 @@ export default function AdminCatalogPage() {
             description: 'Try clearing your search or category filter.',
           }}
         />
-      ) : tab === 'services' ? (
+      ) : (
         <AdminDataTable
           className="mt-6"
           data={services}
@@ -407,29 +336,6 @@ export default function AdminCatalogPage() {
             icon: Layers,
             title: 'No services match your filter',
             description: 'Try clearing your search or category filter.',
-          }}
-        />
-      ) : (
-        <AdminDataTable
-          className="mt-6"
-          data={industries}
-          loading={industriesLoading}
-          columns={industryColumns}
-          getRowId={(i) => i.id}
-          minWidthClass="min-w-[620px]"
-          defaultSort={{ key: 'name', direction: 'asc' }}
-          search={{
-            placeholder: 'Search industries...',
-            filterFn: (i, q) =>
-              i.name.toLowerCase().includes(q) ||
-              i.description.toLowerCase().includes(q),
-          }}
-          actions={getIndustryActions}
-          actionsMenuAriaLabel={(i) => `Actions for ${i.name}`}
-          emptyState={{
-            icon: Building2,
-            title: 'No industries match your search',
-            description: 'Try clearing your search query.',
           }}
         />
       )}

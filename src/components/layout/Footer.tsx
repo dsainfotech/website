@@ -72,7 +72,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/services"
-                  className="inline-flex min-h-[28px] items-center font-medium text-[#2F54EB] dark:text-[#22D3EE] underline underline-offset-2"
+                  className="inline-flex min-h-[28px] items-center font-medium text-[#2948D6] dark:text-[#67E8F9] underline underline-offset-2"
                 >
                   View all {SITE_METRICS.serviceCount} services
                 </Link>

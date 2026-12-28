@@ -24,7 +24,7 @@ export function FinalCtaSection({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,rgba(65,105,255,0.22),transparent_70%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,rgba(79,121,255,0.22),transparent_70%)]"
             />
 
             <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center text-center">

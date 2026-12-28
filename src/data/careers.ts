@@ -51,7 +51,7 @@ export const CAREER_DEPARTMENTS: CareerDepartment[] = [
 
 export const CAREER_HIGHLIGHTS = [
   { label: 'Work Model', value: 'Hybrid & Remote' },
-  { label: 'Studio Base', value: `${SITE_CONFIG.shortLocation} · NPT` },
+  { label: 'Studio Base', value: SITE_CONFIG.shortLocation },
   { label: 'Hiring Timeline', value: '4 Steps · ~2 Weeks' },
   { label: 'Growth Track', value: 'Direct Senior Mentorship' },
 ];
@@ -261,7 +261,7 @@ export const CAREER_ROLES: CareerRole[] = [
     ],
     requirements: [
       'Experience with Google Search Console, GA4, and on-page/technical SEO fundamentals.',
-      'Strong written clarity in English (Nepali language fluency is a strong plus).',
+      'Strong written clarity and documentation skills.',
       'Collaborative mindset working alongside frontend developers.',
     ],
   },

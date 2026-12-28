@@ -12,15 +12,6 @@ import { SITE_CONFIG, getOtherProjects, getProjectBySlug } from '../data';
 export default function PortfolioDetailsPage() {
   const { slug = '' } = useParams();
   const project = getProjectBySlug(slug);
-  const isLoading = false;
-
-  if (isLoading) {
-    return (
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-24">
-        <div className="h-12 w-96 rounded-lg bg-slate-100 dark:bg-[#0B1020]" />
-      </div>
-    );
-  }
 
   if (!project) {
     return (
@@ -116,7 +107,7 @@ export default function PortfolioDetailsPage() {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#4169FF] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#3358E6] whitespace-nowrap shrink-0 w-fit"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2948D6] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1F3BB8] whitespace-nowrap shrink-0 w-fit"
             >
               <span>Visit Live Site</span>
               <ExternalLink className="h-4 w-4" />
@@ -148,7 +139,7 @@ export default function PortfolioDetailsPage() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-block break-all font-mono text-sm text-[#4169FF] dark:text-[#22D3EE] hover:underline"
+                className="mt-1 inline-block break-all font-mono text-sm text-[#2948D6] dark:text-[#67E8F9] hover:underline"
               >
                 {project.domain}
               </a>

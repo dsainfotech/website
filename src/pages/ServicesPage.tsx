@@ -7,7 +7,6 @@ import { SERVICE_CATEGORIES, SERVICES_DATA, SITE_CONFIG, SITE_METRICS } from '..
 
 export default function ServicesPage() {
   const services = SERVICES_DATA;
-  const isLoading = false;
   const [filter, setFilter] = useState<string>('All');
 
   const filtered =
@@ -49,7 +48,7 @@ export default function ServicesPage() {
       <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               All Capabilities
             </p>
             <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
@@ -79,7 +78,7 @@ export default function ServicesPage() {
                   onClick={() => setFilter(cat)}
                   className={`min-h-[36px] rounded-md px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     filter === cat
-                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#4169FF] dark:text-white'
+                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -92,24 +91,16 @@ export default function ServicesPage() {
             })}
           </div>
 
-          {isLoading ? (
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div key={n} className="h-56 rounded-xl bg-slate-100 dark:bg-[#0B1020]" />
-              ))}
-            </div>
-          ) : (
-            <StaggerContainer
-              key={filter}
-              className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {filtered.map((service, idx) => (
-                <StaggerItem key={service.slug}>
-                  <ServiceCard service={service} index={idx} />
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          )}
+          <StaggerContainer
+            key={filter}
+            className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {filtered.map((service, idx) => (
+              <StaggerItem key={service.slug}>
+                <ServiceCard service={service} index={idx} />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         </div>
       </section>
 

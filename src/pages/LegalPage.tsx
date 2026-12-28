@@ -261,7 +261,7 @@ export default function LegalPage({ type }: LegalPageProps) {
       <section className="border-b border-slate-200 py-12 sm:py-20 lg:py-24 dark:border-white/10">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#4169FF] dark:text-[#22D3EE]">
+            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
               Legal
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl dark:text-white leading-[1.1]">
@@ -284,14 +284,14 @@ export default function LegalPage({ type }: LegalPageProps) {
                     <a
                       key={section.id}
                       href={`#${section.id}`}
-                      className="block text-slate-600 transition-colors hover:text-[#4169FF] dark:text-slate-400 dark:hover:text-[#22D3EE]"
+                      className="block text-slate-600 transition-colors hover:text-[#2948D6] dark:text-slate-400 dark:hover:text-[#67E8F9]"
                     >
                       {section.heading}
                     </a>
                   ))}
                   <a
                     href="#legal-contact"
-                    className="block text-slate-600 transition-colors hover:text-[#4169FF] dark:text-slate-400 dark:hover:text-[#22D3EE]"
+                    className="block text-slate-600 transition-colors hover:text-[#2948D6] dark:text-slate-400 dark:hover:text-[#67E8F9]"
                   >
                     {isPrivacy ? '12. Contact Us' : '13. Contact Us'}
                   </a>
@@ -301,7 +301,7 @@ export default function LegalPage({ type }: LegalPageProps) {
                   <p>Also read:</p>
                   <Link
                     to={altPath}
-                    className="mt-1 inline-block text-sm font-medium text-[#4169FF] hover:underline dark:text-[#22D3EE]"
+                    className="mt-1 inline-block text-sm font-medium text-[#2948D6] hover:underline dark:text-[#67E8F9]"
                   >
                     {altLabel}
                   </Link>
@@ -332,7 +332,7 @@ export default function LegalPage({ type }: LegalPageProps) {
                       {section.bullets.map((bullet) => (
                         <li key={bullet} className="flex gap-3">
                           <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4169FF] dark:bg-[#22D3EE]"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2948D6] dark:bg-[#67E8F9]"
                             aria-hidden="true"
                           />
                           <span>{bullet}</span>
@@ -355,7 +355,7 @@ export default function LegalPage({ type }: LegalPageProps) {
 
                 <ul className="mt-5 space-y-3 text-sm text-slate-700 dark:text-slate-300">
                   <li className="flex items-start gap-2.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <a
                       href={`mailto:${COMPANY_INFO.email}`}
                       className="font-medium hover:underline"
@@ -364,7 +364,7 @@ export default function LegalPage({ type }: LegalPageProps) {
                     </a>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <a
                       href={getTelHref(COMPANY_INFO.phone)}
                       className="tabular-nums hover:underline"
@@ -373,7 +373,7 @@ export default function LegalPage({ type }: LegalPageProps) {
                     </a>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#4169FF] dark:text-[#22D3EE]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <span>{COMPANY_INFO.address}</span>
                   </li>
                 </ul>

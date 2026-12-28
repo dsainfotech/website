@@ -30,7 +30,7 @@ export function ServiceCard({
     >
       <div>
         <div className="flex items-center justify-between gap-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors group-hover:border-[#4169FF]/40 group-hover:text-[#4169FF] dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300 dark:group-hover:border-[#22D3EE]/40 dark:group-hover:text-[#22D3EE]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition-colors group-hover:border-[#4F79FF]/40 group-hover:text-[#2948D6] dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300 dark:group-hover:border-[#67E8F9]/40 dark:group-hover:text-[#67E8F9]">
             <Icon className="h-4 w-4" aria-hidden="true" />
           </div>
           {typeof index === 'number' ? (
@@ -40,7 +40,7 @@ export function ServiceCard({
           ) : null}
         </div>
 
-        <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors">
+        <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors">
           {service.title}
         </h3>
         <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -54,7 +54,7 @@ export function ServiceCard({
         ) : null}
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-medium text-slate-800 dark:border-white/8 dark:text-slate-200 group-hover:text-[#4169FF] dark:group-hover:text-[#22D3EE] transition-colors">
+      <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-medium text-slate-800 dark:border-white/8 dark:text-slate-200 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors">
         <span>Explore service</span>
         <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
