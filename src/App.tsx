@@ -5,6 +5,7 @@ import { store } from './app/store';
 import { ThemeProvider } from './components/common/ThemeProvider';
 import { AuthProvider } from './contexts/AuthContext';
 import { ScrollToTop } from './components/common/ScrollToTop';
+import { AnalyticsTracker } from './components/common/AnalyticsTracker';
 import { AppRoutes } from './routes/AppRoutes';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
           <AuthProvider>
             <BrowserRouter>
               <ScrollToTop />
+              <AnalyticsTracker />
               <AppRoutes />
             </BrowserRouter>
           </AuthProvider>

@@ -4,7 +4,6 @@ import { BrandMark } from '../common/BrandMark';
 import { SocialIcon } from '../common/SocialIcon';
 import {
   COMPANY_INFO,
-  INDUSTRIES_DATA,
   SERVICES_DATA,
   SITE_CONFIG,
   SITE_METRICS,
@@ -81,53 +80,35 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Industries */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            <div>
-              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
-                Contact
-              </h3>
-              <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="inline-flex min-h-[28px] items-center hover:text-slate-950 dark:hover:text-white"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  <a
-                    href={getTelHref(COMPANY_INFO.phone)}
-                    className="inline-flex min-h-[28px] items-center tabular-nums hover:text-slate-950 dark:hover:text-white"
-                  >
-                    {COMPANY_INFO.phone}
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5 pt-1">
-                  <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                  <span>{COMPANY_INFO.address}</span>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
-                Industries
-              </h3>
-              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                {INDUSTRIES_DATA.slice(0, SITE_CONFIG.limits.footerIndustries).map((i) => i.name).join(' · ')}
-                {' · '}
-                <Link
-                  to="/industries"
-                  className="inline-flex min-h-[24px] items-center font-medium text-[#2F54EB] dark:text-[#22D3EE] underline underline-offset-2 whitespace-nowrap"
+          {/* Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
+              Contact
+            </h3>
+            <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-400">
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="inline-flex min-h-[28px] items-center hover:text-slate-950 dark:hover:text-white"
                 >
-                  All {SITE_METRICS.industryCount}
-                </Link>
-              </p>
-            </div>
+                  {COMPANY_INFO.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                <a
+                  href={getTelHref(COMPANY_INFO.phone)}
+                  className="inline-flex min-h-[28px] items-center tabular-nums hover:text-slate-950 dark:hover:text-white"
+                >
+                  {COMPANY_INFO.phone}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 pt-1">
+                <MapPin className="h-4 w-4 shrink-0 mt-0.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                <span>{COMPANY_INFO.address}</span>
+              </li>
+            </ul>
           </div>
         </div>
 

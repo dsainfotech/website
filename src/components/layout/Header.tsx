@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
@@ -59,7 +60,10 @@ export function Header() {
 
   const isServicesActive = location.pathname.startsWith('/services');
 
+  const closeMobileMenu = () => dispatch(setMobileMenuOpen(false));
+
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 ${
         scrolled || megaMenuOpen || mobileMenuOpen
@@ -209,71 +213,154 @@ export function Header() {
         ) : null}
       </AnimatePresence>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen ? (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: EASE_SETTLE }}
-            className="lg:hidden fixed inset-x-0 top-[68px] bottom-0 overflow-y-auto bg-white dark:bg-[#080D1A] border-t border-slate-200 dark:border-white/10 px-5 py-6"
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              <Link
-                to="/"
-                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-              >
-                Home
-              </Link>
-              <Link
-                to="/services"
-                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-              >
-                All Services ({SITE_METRICS.serviceCount})
-              </Link>
-              {SITE_CONFIG.headerNavLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Link
-                to="/careers"
-                className="flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-base font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-              >
-                Careers
-              </Link>
-            </nav>
-
-            <div className="mt-6 border-t border-slate-200 dark:border-white/10 pt-6">
-              <p className="px-3 text-xs font-semibold text-slate-600 dark:text-slate-400 mb-3">
-                Popular Services
-              </p>
-              <div className="grid grid-cols-1 gap-1">
-                {SERVICES_DATA.slice(0, SITE_CONFIG.limits.mobilePopularServices).map((s) => (
-                  <Link
-                    key={s.slug}
-                    to={`/services/${s.slug}`}
-                    className="flex min-h-[40px] items-center rounded-lg px-3 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-                  >
-                    {s.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col gap-3">
-              <LinkButton to="/get-a-quote" size="lg" className="w-full">
-                Let&apos;s Talk
-              </LinkButton>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </header>
+
+      {/* Full-Screen Mobile Navigation Overlay (portaled to body so header backdrop-blur never traps fixed positioning) */}
+      {typeof document !== 'undefined'
+        ? createPortal(
+            <AnimatePresence>
+              {mobileMenuOpen ? (
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Mobile navigation menu"
+                  initial={{ opacity: 0, y: -12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.2, ease: EASE_SETTLE }}
+                  className="lg:hidden fixed inset-0 z-[70] flex flex-col bg-white dark:bg-[#080D1A]"
+                >
+                  {/* Top Bar with Brand & Close Button */}
+                  <div className="flex h-[68px] shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-5 sm:px-8 dark:border-white/10">
+                    <Link
+                      to="/"
+                      onClick={closeMobileMenu}
+                      className="inline-flex items-center gap-2.5 font-display text-[17px] font-bold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF] rounded-md"
+                    >
+                      <BrandMark className="h-6 w-6 shrink-0" />
+                      <span>{COMPANY_INFO.name}</span>
+                    </Link>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => dispatch(toggleTheme())}
+                        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]"
+                      >
+                        {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={closeMobileMenu}
+                        aria-label="Close navigation menu"
+                        autoFocus
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-900 transition-colors hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.12] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169FF]"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Scrollable Navigation Links */}
+                  <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8">
+                    <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                      <NavLink
+                        to="/"
+                        end
+                        onClick={closeMobileMenu}
+                        className={({ isActive }) =>
+                          `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                            isActive
+                              ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                              : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
+                          }`
+                        }
+                      >
+                        <span>Home</span>
+                      </NavLink>
+                      <NavLink
+                        to="/services"
+                        onClick={closeMobileMenu}
+                        className={({ isActive }) =>
+                          `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                            isActive
+                              ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                              : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
+                          }`
+                        }
+                      >
+                        <span>All Services</span>
+                        <span className="text-xs font-medium text-slate-600 dark:text-slate-400 tabular-nums">
+                          {SITE_METRICS.serviceCount}
+                        </span>
+                      </NavLink>
+                      {SITE_CONFIG.headerNavLinks.map((link) => (
+                        <NavLink
+                          key={link.to}
+                          to={link.to}
+                          onClick={closeMobileMenu}
+                          className={({ isActive }) =>
+                            `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                              isActive
+                                ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                                : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
+                            }`
+                          }
+                        >
+                          <span>{link.label}</span>
+                        </NavLink>
+                      ))}
+                      <NavLink
+                        to="/careers"
+                        onClick={closeMobileMenu}
+                        className={({ isActive }) =>
+                          `flex min-h-[48px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                            isActive
+                              ? 'bg-[#EEF2FF] text-[#2F54EB] dark:bg-white/[0.08] dark:text-[#22D3EE]'
+                              : 'text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06]'
+                          }`
+                        }
+                      >
+                        <span>Careers</span>
+                      </NavLink>
+                    </nav>
+
+                    <div className="mt-6 border-t border-slate-200 pt-6 dark:border-white/10">
+                      <p className="px-3 text-xs font-semibold text-slate-600 dark:text-slate-400 mb-3">
+                        Popular Services
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                        {SERVICES_DATA.slice(0, SITE_CONFIG.limits.mobilePopularServices).map((s) => (
+                          <Link
+                            key={s.slug}
+                            to={`/services/${s.slug}`}
+                            onClick={closeMobileMenu}
+                            className="flex min-h-[42px] items-center rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white transition-colors"
+                          >
+                            {s.title}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Sticky Bottom CTA */}
+                  <div className="shrink-0 border-t border-slate-200 bg-white px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 dark:border-white/10 dark:bg-[#080D1A]">
+                    <div onClick={closeMobileMenu}>
+                      <LinkButton to="/get-a-quote" size="lg" className="w-full">
+                        <span>Let&apos;s Talk</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </LinkButton>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>,
+            document.body
+          )
+        : null}
+    </>
   );
 }
