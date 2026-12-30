@@ -31,7 +31,7 @@ export function Footer() {
               {COMPANY_INFO.description}
             </p>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
-              Serving {CONTACT_DETAILS.serviceAreaLine}.
+              Headquartered in {CONTACT_DETAILS.city}, {CONTACT_DETAILS.region} ({CONTACT_DETAILS.regionAlt}), {CONTACT_DETAILS.country}. Serving Nepal, India &amp; worldwide.
             </p>
           </div>
 

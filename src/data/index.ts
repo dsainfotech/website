@@ -4,6 +4,7 @@ import { CAREER_ROLES } from './careers';
 
 // Single Source of Truth barrel for website configuration, entities, and derived counts
 export { CONTACT_DETAILS, SITE_CONFIG, getMailtoHref, getTelHref } from '../config/site';
+export { buildAreaServedSchema } from '../config/contact';
 
 export {
   COMPANY_INFO,
@@ -12,6 +13,8 @@ export {
   CORE_DISCIPLINES,
   DELIVERY_PHASES,
   ENGAGEMENT_MODELS,
+  SERVICE_RELATED_PROJECTS,
+  SERVICE_SEO_TITLES,
   SOLUTIONS_DATA,
   STATS_DATA,
   STUDIO_FACTS,
@@ -20,6 +23,7 @@ export {
   TECH_CATALOG,
   TECH_CATALOG_CATEGORIES,
   TECH_STACK_GROUPS,
+  VERIFIED_INDUSTRIES_SERVED,
 } from './company';
 export type { TeamRoleGroup } from './company';
 

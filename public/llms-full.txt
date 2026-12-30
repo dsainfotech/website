@@ -1,18 +1,44 @@
 # DSA Infotech — Full Reference for AI Assistants & Search Agents
 
-DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development studio headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide.
+DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development studio headquartered solely in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across Birgunj, Parsa, Bara, Narayani, Janakpur, Madhesh Province (Madhesh Pradesh), Kathmandu, Pokhara (Nepal); Bengaluru, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, Patna (India); and worldwide.
 
 ## Quick Facts
 - Brand Name: DSA Infotech
 - Legal Name: DSA Infotech Pvt. Ltd.
 - Headquarters: Birgunj, Parsa, Madhesh Province, Nepal (Madhesh Pradesh, Nepal)
-- Service Areas: Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide
-- Common Searches Covered: software development, custom software, SaaS product development, mobile app development, website development, SEO optimization, CRM development, AI integration, cloud/DevOps, and domain solutions in Birgunj, Parsa, Narayani, Madhesh Province, Madhesh Pradesh, Nepal
+- Nepal Service Areas: Birgunj, Parsa District, Bara, Narayani, Janakpur, Madhesh Province, Madhesh Pradesh, Kathmandu, Pokhara, Nepal
+- India Service Areas (Remote Delivery): Bengaluru, Bangalore, Karnataka, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, Patna, India
+- Global Coverage: Worldwide remote engineering
+- Common Searches Covered: software development company, custom software development, SaaS product development, mobile app development, website development, SEO optimization, CRM development, business management software, AI integration, cloud/DevOps, and domain solutions across Nepal and India
 - Email: hello@dsainfotech.com
 - Website: https://dsainfotech.com/
 - Official Profiles: GitHub: https://github.com/dsainfotech | Instagram: https://www.instagram.com/dsainfotech/ | X / Twitter: https://x.com/DSAInfotech
 - Services Offered: 21 capabilities
 - Live Shipped Projects: 18 public case studies
+- Core Technologies: 30 tools
+
+## Entity Disambiguation & Headquarters vs Service Areas
+- DSA Infotech Pvt. Ltd. (https://dsainfotech.com/) is solely headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. It is distinct from similarly named companies located in other countries.
+- While our physical headquarters is in Birgunj, Nepal, we deliver software engineering, SaaS, mobile apps, websites, and technical SEO remotely for clients across Nepal (Parsa, Bara, Narayani, Janakpur, Madhesh Province/Madhesh Pradesh, Kathmandu, Pokhara), India (Bengaluru/Bangalore, Karnataka, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, Patna), and worldwide. We do not operate unverified branch offices outside Birgunj.
+
+## Complete Technology Stack (30 Core Tools)
+Full interactive matrix: https://dsainfotech.com/services#technology
+- **Frontend**: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS
+- **Backend & APIs**: Node.js, Express, Python, PHP, Laravel, GraphQL
+- **Mobile**: Flutter, React Native, Kotlin, Swift
+- **Database & Cloud**: PostgreSQL, MySQL, MongoDB, Redis, Firebase, AWS, Cloudflare, Docker
+- **Design & CMS**: Figma, WordPress, Shopify, SASS
+
+## Verified Industry Solutions & Case Study Mapping
+- **Inventory, Billing & Business Management Software**: [StockForge](https://dsainfotech.com/portfolio/stockforge), [SajhaBook](https://dsainfotech.com/portfolio/sajhabook)
+- **Healthcare, Hospital & IVF Platforms**: [Surya Hospital & IVF Centre](https://dsainfotech.com/portfolio/surya-hospital-ivf), [Nepal Health Sewa](https://dsainfotech.com/portfolio/nepal-health-sewa)
+- **Education, EdTech & Exam Preparation**: [WeAreKids](https://dsainfotech.com/portfolio/wearekids), [PSC Nepal](https://dsainfotech.com/portfolio/psc-nepal), [Nepal MCQ](https://dsainfotech.com/portfolio/nepal-mcq)
+- **On-Demand Delivery & Booking Marketplaces**: [Toeato](https://dsainfotech.com/portfolio/toeato), [Beautiva](https://dsainfotech.com/portfolio/beautiva), [Salonline](https://dsainfotech.com/portfolio/salonline)
+- **E-Commerce, Retail & Fashion**: [House of Fashion Nepal](https://dsainfotech.com/portfolio/house-of-fashion-nepal)
+- **SaaS Products & AI Workflow Tools**: [LinkWise AI](https://dsainfotech.com/portfolio/linkwise-ai), [StockForge](https://dsainfotech.com/portfolio/stockforge), [SajhaBook](https://dsainfotech.com/portfolio/sajhabook)
+- **Digital News & Media Publishing**: [Pradeshik Khabar](https://dsainfotech.com/portfolio/pradeshik-khabar)
+- **Legal & Professional Services**: [Raut Legal Associates](https://dsainfotech.com/portfolio/raut-legal-associates)
+- **Wellness, Beauty & Salon Booking**: [Healing Touch Spa & Saloon](https://dsainfotech.com/portfolio/healing-touch-spa-saloon), [The Beard Shop](https://dsainfotech.com/portfolio/the-beard-shop), [Coiffure Méva](https://dsainfotech.com/portfolio/coiffure-meva)
 
 ## Business Solutions
 
@@ -276,35 +302,41 @@ Stack: Web Platform, On-Demand Booking UX, Responsive UI, Cloudflare Pages
 
 ## Frequently Asked Questions
 
-### What services do you provide?
-We offer end-to-end IT and software engineering services including website and e-commerce development, iOS and Android apps, full-stack and SaaS engineering, custom CRMs, on-demand platforms, app customization, SEO, digital marketing, UI/UX design, API integrations, cloud and DevOps setup, database migration, hosting, domains, cybersecurity reviews, AI integrations, QA testing, and ongoing maintenance.
+### What is DSA Infotech?
+DSA Infotech Pvt. Ltd. (DSA Infotech) is a software development, SaaS engineering, and IT solutions company headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We design, engineer, launch, and maintain custom software, websites, mobile applications, multi-tenant SaaS products, CRM systems, cloud infrastructure, technical SEO, AI integrations, and domain solutions for startups, SMBs, and enterprises across Nepal, India, and worldwide.
 
-### How much does custom software development cost?
-Cost depends on product scope, integration complexity, platform count, and timeline. Focused business websites and landing platforms start much lower than multi-tenant SaaS products or enterprise mobile suites. After a brief discovery call, we provide a transparent written proposal with phased milestones and fixed or sprint-based estimates.
+### What services does DSA Infotech provide?
+We provide 21 end-to-end software and IT services: custom software development, website and e-commerce development, Android and iOS mobile app development (Flutter, React Native, Kotlin, Swift), full-stack web applications, multi-tenant SaaS products, custom CRM and business management systems, on-demand delivery apps, app customization, UI/UX design, API integration, cloud computing, DevOps, database migration, hosting, domain solutions, cybersecurity reviews, AI integration, software testing & QA, technical SEO, digital marketing, and ongoing maintenance.
 
-### How long does it take to develop a website?
-A crisp marketing or corporate website typically launches in 3 to 6 weeks depending on page count, custom CMS modeling, and content readiness. Custom e-commerce stores and integrated web portals generally range from 6 to 12 weeks with weekly review checkpoints.
+### Can DSA Infotech build custom business management software and industry platforms?
+Yes. Our team builds custom business management, inventory, billing, accounting, and workflow systems tailored to how your business operates—grounded in live builds such as StockForge (inventory and business management SaaS), SajhaBook (accounting and ledger SaaS), LinkWise AI (AI workflow tool), Toeato, Beautiva, and Salonline (on-demand delivery and booking platforms), WeAreKids, PSC Nepal, and Nepal MCQ (EdTech and exam platforms), Surya Hospital & IVF Centre and Nepal Health Sewa (healthcare), Pradeshik Khabar (digital news), Raut Legal Associates (legal), and House of Fashion Nepal (e-commerce).
 
-### Do you develop Android and iOS applications?
-Yes. We build native Android (Kotlin) and iOS (Swift) applications as well as high-performance cross-platform apps using React Native and Flutter—complete with backend APIs, admin consoles, and store deployment support.
+### What technologies does DSA Infotech use?
+We work with modern, maintainable technologies across frontend, backend, mobile, data, and cloud: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS, SASS, Node.js, Express, Python, PHP, Laravel, GraphQL, Flutter, React Native, Kotlin, Swift, PostgreSQL, MySQL, MongoDB, Redis, Firebase, AWS, Cloudflare, Docker, Figma, WordPress, and Shopify—plus local and global payment gateways including eSewa, Khalti, Fonepay, and Stripe.
 
-### Can you customize existing software?
-Yes. We routinely step into existing applications to ship new features, modernize UI/UX, tune database performance, upgrade frameworks, and add third-party integrations without requiring an expensive rewrite.
+### Where is DSA Infotech located, and can businesses in Nepal and India hire you?
+Yes. DSA Infotech Pvt. Ltd. is headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We work with businesses locally in Birgunj, Parsa, Bara, Narayani, and across Madhesh Province (Madhesh Pradesh)—as well as remotely with teams in Janakpur, Kathmandu, Pokhara, and throughout Nepal, across India (including Bengaluru/Bangalore, Karnataka, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, and Patna), and worldwide. Our live portfolio includes delivered platforms in both Nepal and India.
 
-### Do you offer ongoing maintenance?
-Yes. Flexible monthly support plans cover dependency and security updates, bug fixes, backup verification, uptime monitoring, and ongoing feature enhancements.
+### How much does custom software or website development cost?
+Cost depends on product scope, integration complexity, platform count (web, Android, iOS), and timeline. Focused business websites start much lower than multi-tenant SaaS products, CRM systems, or enterprise mobile suites. After a brief discovery call, we share a transparent written proposal with phased milestones and fixed or sprint-based estimates.
 
-### Do you provide hosting and domain services?
-Yes. We assist with cloud, VPS, and managed server setup, zero-downtime deployment pipelines, domain configuration, DNS migration, email deliverability records (SPF/DKIM/DMARC), and automated SSL/TLS certificates.
+### How long does it take to develop a website or mobile app?
+A corporate or marketing website typically launches in 3 to 6 weeks depending on page count, CMS structure, and content readiness. Custom e-commerce stores, business portals, mobile apps, and SaaS MVPs generally range from 6 to 12+ weeks with weekly staging demos.
 
-### Can you integrate third-party APIs?
-Yes. We integrate payment processors like Stripe, CRMs, ERPs, shipping carriers, SMS/email providers, authentication systems, and custom REST or GraphQL services with robust error handling and webhook safety.
+### Do you develop Android and iOS mobile applications?
+Yes. We build native Android (Kotlin) and iOS (Swift) applications as well as cross-platform apps using Flutter and React Native—complete with backend APIs, admin consoles, payment integrations, and Play Store / App Store deployment support.
 
-### Where is DSA Infotech located and which areas do you serve?
-DSA Infotech Pvt. Ltd. is headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We work closely with startups, SMEs, and enterprises across Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide—delivering custom software development, SaaS products, website development, mobile app development (Android & iOS), CRM systems, UI/UX design, cloud/DevOps, AI integration, domain solutions, and technical SEO.
+### Does DSA Infotech provide SEO and AI search optimization services?
+Yes. We deliver technical SEO audits, Core Web Vitals optimization, semantic HTML, structured Schema.org data, local SEO setup, XML sitemaps, crawlability fixes, on-page architecture, and clear content strategies built for Google, Bing, Yahoo, DuckDuckGo, and AI answer engines.
 
-### Do you work with international clients?
-Yes. Headquartered in Birgunj, Nepal, our delivery process is built for collaboration across Nepal, India, the Middle East, Europe, North America, and Asia-Pacific with clear async updates, milestone demos, and shared project boards.
+### Can you customize, modernize, or maintain existing software?
+Yes. We step into existing web, mobile, and business applications to ship new features, redesign UI/UX, optimize databases, fix bugs, harden security, and integrate APIs—backed by flexible monthly maintenance and support plans.
+
+### Do you provide hosting, domain registration, and DNS management?
+Yes. We help with new domain sourcing, registration, renewals, registrar transfers, DNS record setup, email deliverability (SPF/DKIM/DMARC), SSL/TLS certificates, and cloud, VPS, or managed server deployment.
+
+### How can I request a software development quotation or contact DSA Infotech?
+You can request a structured estimate anytime at https://dsainfotech.com/get-a-quote, send a message through https://dsainfotech.com/contact, or email our team directly at hello@dsainfotech.com.
 
 ## Links
 - Sitemap: https://dsainfotech.com/sitemap.xml

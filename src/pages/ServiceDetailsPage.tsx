@@ -6,10 +6,20 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { Accordion } from '../components/ui/Accordion';
 import { LinkButton } from '../components/ui/Button';
 import { ServiceCard } from '../components/cards/ServiceCard';
+import { ProjectCard } from '../components/cards/ProjectCard';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
 import { DomainsForSaleSection } from '../components/sections/DomainsForSaleSection';
 import { TechIcon } from '../components/common/TechIcon';
-import { CONTACT_DETAILS, SITE_CONFIG, getRelatedServices, getServiceBySlug } from '../data';
+import {
+  CONTACT_DETAILS,
+  PROJECTS_DATA,
+  SERVICE_RELATED_PROJECTS,
+  SERVICE_SEO_TITLES,
+  SITE_CONFIG,
+  buildAreaServedSchema,
+  getRelatedServices,
+  getServiceBySlug,
+} from '../data';
 import { getLucideIcon } from '../utils/iconMap';
 
 export default function ServiceDetailsPage() {
@@ -34,6 +44,11 @@ export default function ServiceDetailsPage() {
 
   const Icon = getLucideIcon(service.iconName);
   const related = getRelatedServices(service.relatedSlugs);
+  const relatedProjectSlugs = SERVICE_RELATED_PROJECTS[service.slug] ?? [];
+  const relatedProjects = relatedProjectSlugs
+    .map((projectSlug) => PROJECTS_DATA.find((p) => p.slug === projectSlug))
+    .filter((p): p is (typeof PROJECTS_DATA)[number] => Boolean(p));
+  const seoTitle = SERVICE_SEO_TITLES[service.slug] || service.title;
 
   const schema: Record<string, unknown>[] = [
     {
@@ -45,14 +60,7 @@ export default function ServiceDetailsPage() {
       description: service.summary,
       url: `${SITE_URL}/services/${service.slug}`,
       inLanguage: 'en',
-      areaServed: [
-        { '@type': 'City', name: CONTACT_DETAILS.city },
-        { '@type': 'AdministrativeArea', name: `${CONTACT_DETAILS.district} District` },
-        { '@type': 'AdministrativeArea', name: CONTACT_DETAILS.legacyRegion },
-        { '@type': 'AdministrativeArea', name: CONTACT_DETAILS.region, alternateName: CONTACT_DETAILS.regionAlt },
-        { '@type': 'Country', name: CONTACT_DETAILS.country },
-        { '@type': 'Place', name: 'Worldwide' },
-      ],
+      areaServed: buildAreaServedSchema(),
       provider: {
         '@type': 'Organization',
         '@id': SITE_CONFIG.schemaIds.organization,
@@ -85,11 +93,12 @@ export default function ServiceDetailsPage() {
   return (
     <PageTransition>
       <SEO
-        title={service.title}
+        title={seoTitle}
         description={service.summary}
         canonicalPath={`/services/${service.slug}`}
         keywords={[
           service.title,
+          seoTitle,
           ...CONTACT_DETAILS.localSeoRegions.map((loc) => `${service.title} in ${loc}`),
           service.category,
           SITE_CONFIG.name,
@@ -287,6 +296,32 @@ export default function ServiceDetailsPage() {
           </div>
         </div>
       </section>
+
+      {/* Selected Live Examples (Claim-to-Proof & Internal Linking) */}
+      {relatedProjects.length > 0 ? (
+        <section className="py-16 sm:py-24 border-b border-slate-200 dark:border-white/[0.08]">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeading
+                kicker="Selected Work"
+                title="Live builds demonstrating this capability."
+              />
+              <Link
+                to="/portfolio"
+                className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-slate-900 underline decoration-slate-300 underline-offset-[6px] transition-colors hover:text-[#2948D6] hover:decoration-[#2948D6] dark:text-slate-100 dark:decoration-white/25 dark:hover:text-[#67E8F9] dark:hover:decoration-[#67E8F9] whitespace-nowrap shrink-0"
+              >
+                <span>View full portfolio</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedProjects.map((project) => (
+                <ProjectCard key={project.slug} project={project} compact />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Service FAQs */}
       {service.faqs.length > 0 ? (

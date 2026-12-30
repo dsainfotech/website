@@ -3,6 +3,17 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
+# Explicit allowances for traditional search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
 # Explicit allowances for AI search, answer engines, and agentic crawlers
 User-agent: OAI-SearchBot
 Allow: /

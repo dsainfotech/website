@@ -4,15 +4,42 @@
     "name": "DSA Infotech",
     "legalName": "DSA Infotech Pvt. Ltd.",
     "url": "https://dsainfotech.com/",
+    "headquarters": "Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal",
     "location": "Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal",
     "areaServed": [
       "Birgunj",
       "Parsa District",
+      "Bara",
       "Narayani",
+      "Janakpur",
       "Madhesh Province",
       "Madhesh Pradesh",
+      "Kathmandu",
+      "Pokhara",
       "Nepal",
+      "Bengaluru",
+      "Bangalore",
+      "Karnataka",
+      "Delhi",
+      "Mumbai",
+      "Hyderabad",
+      "Chennai",
+      "Lucknow",
+      "Patna",
+      "India",
       "Worldwide"
+    ],
+    "technologiesCount": 30,
+    "industries": [
+      "Inventory, Billing & Business Management Software",
+      "Healthcare, Hospital & IVF Platforms",
+      "Education, EdTech & Exam Preparation",
+      "On-Demand Delivery & Booking Marketplaces",
+      "E-Commerce, Retail & Fashion",
+      "SaaS Products & AI Workflow Tools",
+      "Digital News & Media Publishing",
+      "Legal & Professional Services",
+      "Wellness, Beauty & Salon Booking"
     ],
     "contactEmail": "hello@dsainfotech.com",
     "sameAs": [
@@ -28,7 +55,7 @@
       "title": "DSA Infotech Summary for LLMs",
       "url": "https://dsainfotech.com/llms.txt",
       "mediaType": "text/plain",
-      "description": "Concise overview of DSA Infotech (21 services, 18 live projects) in Birgunj, Madhesh Province, Nepal."
+      "description": "Concise overview of DSA Infotech (21 services, 18 live projects, 30 core technologies) headquartered in Birgunj, Madhesh Province, Nepal, serving Nepal, India & worldwide."
     },
     {
       "id": "llms-full",

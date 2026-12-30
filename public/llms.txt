@@ -1,10 +1,14 @@
 # DSA Infotech (DSA Infotech Pvt. Ltd.)
 
-> DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development company headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We build custom software, SaaS products, website development, mobile app development, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide.
+> DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development company headquartered solely in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We build custom software, SaaS products, website development, mobile app development, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across Birgunj, Parsa, Bara, Narayani, Janakpur, Madhesh Province (Madhesh Pradesh), Kathmandu, Pokhara (Nepal); Bengaluru, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, Patna (India); and worldwide.
 
 - Legal Name: DSA Infotech Pvt. Ltd.
-- Location: Birgunj, Parsa, Madhesh Province, Nepal (Madhesh Pradesh, Nepal)
-- Service Areas: Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide
+- Entity Disambiguation: DSA Infotech Pvt. Ltd. (dsainfotech.com) is headquartered solely in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal; distinct from similarly named organizations outside Nepal. Remote delivery covers Nepal, India, and worldwide without claiming unverified branch offices.
+- Headquarters: Birgunj, Parsa, Madhesh Province, Nepal (Madhesh Pradesh, Nepal)
+- Nepal Service Areas: Birgunj, Parsa District, Bara, Narayani, Janakpur, Madhesh Province, Madhesh Pradesh, Kathmandu, Pokhara, Nepal
+- India Service Areas (Remote Delivery): Bengaluru, Bangalore, Karnataka, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, Patna, India
+- Global Coverage: Worldwide remote engineering
+- Core Technology Stack: 30 tools across Frontend, Backend & APIs, Mobile, Database & Cloud, and Design & CMS (https://dsainfotech.com/services#technology)
 - Contact Email: hello@dsainfotech.com
 - Website: https://dsainfotech.com/
 - Official Profiles: GitHub (https://github.com/dsainfotech), Instagram (https://www.instagram.com/dsainfotech/), X / Twitter (https://x.com/DSAInfotech)
@@ -14,13 +18,25 @@
 ## Core Pages
 
 - [Home](https://dsainfotech.com/): Overview of services, featured work, technology stack, delivery process, testimonials, and FAQs.
-- [Services](https://dsainfotech.com/services): Complete catalog of 21 software engineering, SaaS, AI, cloud, domain, and digital growth services.
+- [Services](https://dsainfotech.com/services): Complete catalog of 21 software engineering, SaaS, AI, cloud, domain, and digital growth services, plus our full 30-tool technology stack.
 - [Solutions](https://dsainfotech.com/solutions): Outcome-focused technology packages for startups, SMBs, enterprises, and e-commerce brands.
 - [Portfolio](https://dsainfotech.com/portfolio): Case studies of 18 live digital products and client platforms.
 - [About](https://dsainfotech.com/about): Studio background, multidisciplinary team squads, engineering standards, and mission.
 - [Careers](https://dsainfotech.com/careers): Open roles, benefits, and hiring process.
 - [Contact](https://dsainfotech.com/contact): Direct contact channels and inquiry form.
 - [Get a Quote](https://dsainfotech.com/get-a-quote): Structured project scoping and quote request form.
+
+## Verified Industries & Live Proof (9)
+
+- Inventory, Billing & Business Management Software: stockforge, sajhabook
+- Healthcare, Hospital & IVF Platforms: surya-hospital-ivf, nepal-health-sewa
+- Education, EdTech & Exam Preparation: wearekids, psc-nepal, nepal-mcq
+- On-Demand Delivery & Booking Marketplaces: toeato, beautiva, salonline
+- E-Commerce, Retail & Fashion: house-of-fashion-nepal
+- SaaS Products & AI Workflow Tools: linkwise-ai, stockforge, sajhabook
+- Digital News & Media Publishing: pradeshik-khabar
+- Legal & Professional Services: raut-legal-associates
+- Wellness, Beauty & Salon Booking: healing-touch-spa-saloon, the-beard-shop, coiffure-meva
 
 ## Services (21)
 
@@ -79,4 +95,4 @@
 - [Privacy Policy](https://dsainfotech.com/privacy-policy): Privacy practices and data handling terms.
 - [Terms & Conditions](https://dsainfotech.com/terms-and-conditions): Legal terms governing website and service use.
 - [Sitemap](https://dsainfotech.com/sitemap.xml): Full XML sitemap of all public URLs.
-- [Full LLM Context](https://dsainfotech.com/llms-full.txt): Detailed markdown reference covering capabilities, case studies, team structure, and FAQs.
+- [Full LLM Context](https://dsainfotech.com/llms-full.txt): Detailed markdown reference covering capabilities, technology stack, industry mapping, case studies, team structure, and FAQs.

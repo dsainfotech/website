@@ -369,3 +369,74 @@ export const STUDIO_FACTS = [
   { label: 'Legal Entity', value: SITE_CONFIG.legalName },
 ];
 
+/**
+ * Industries backed strictly by live delivered projects in PROJECTS_DATA.
+ * Used for E-E-A-T, structured data knowsAbout, and AI discovery context (no fabricated claims).
+ */
+export const VERIFIED_INDUSTRIES_SERVED = [
+  { name: 'Inventory, Billing & Business Management Software', projects: ['stockforge', 'sajhabook'] },
+  { name: 'Healthcare, Hospital & IVF Platforms', projects: ['surya-hospital-ivf', 'nepal-health-sewa'] },
+  { name: 'Education, EdTech & Exam Preparation', projects: ['wearekids', 'psc-nepal', 'nepal-mcq'] },
+  { name: 'On-Demand Delivery & Booking Marketplaces', projects: ['toeato', 'beautiva', 'salonline'] },
+  { name: 'E-Commerce, Retail & Fashion', projects: ['house-of-fashion-nepal'] },
+  { name: 'SaaS Products & AI Workflow Tools', projects: ['linkwise-ai', 'stockforge', 'sajhabook'] },
+  { name: 'Digital News & Media Publishing', projects: ['pradeshik-khabar'] },
+  { name: 'Legal & Professional Services', projects: ['raut-legal-associates'] },
+  { name: 'Wellness, Beauty & Salon Booking', projects: ['healing-touch-spa-saloon', 'the-beard-shop', 'coiffure-meva'] },
+] as const;
+
+/**
+ * Concise, search-intent-aligned page titles (<= 48 chars before " – DSA Infotech").
+ */
+export const SERVICE_SEO_TITLES: Record<string, string> = {
+  'website-development': 'Website Development Services & Web Design',
+  'mobile-app-development': 'Mobile App Development (Android, iOS & Flutter)',
+  'full-stack-development': 'Full-Stack Web & Application Development',
+  'saas-development': 'SaaS Product & Platform Development',
+  'crm-development': 'Custom CRM & Business Software Development',
+  'seo-optimization': 'SEO Services & Technical SEO Optimization',
+  'digital-marketing': 'Digital Marketing & Growth Services',
+  'on-demand-app-development': 'On-Demand Delivery & Booking App Development',
+  'app-customization': 'App Customization & Modernization Services',
+  'custom-software-development': 'Custom Software Development Services',
+  'hosting-solutions': 'Managed Cloud & Web Hosting Solutions',
+  'database-migration': 'Database Migration & Optimization Services',
+  'domain-solutions': 'Domain Registration, Transfer & DNS Solutions',
+  'ui-ux-design': 'UI/UX Design & Product Design Systems',
+  'api-integration': 'API Development & Third-Party Integrations',
+  'cloud-computing': 'Cloud Computing & Architecture Consulting',
+  'devops-solutions': 'DevOps, CI/CD & Cloud Automation Solutions',
+  'cybersecurity-consulting': 'Cybersecurity Audits & App Hardening',
+  'ai-integration': 'AI Integration & Workflow Automation',
+  'maintenance-support': 'Software Maintenance & Support Retainers',
+  'software-testing-qa': 'Software Testing & QA Engineering Services',
+};
+
+/**
+ * Verified mapping of services to genuine live portfolio case studies for
+ * internal linking, E-E-A-T proof, and structured entity relationships.
+ */
+export const SERVICE_RELATED_PROJECTS: Record<string, string[]> = {
+  'website-development': ['surya-hospital-ivf', 'raut-legal-associates', 'house-of-fashion-nepal'],
+  'mobile-app-development': ['toeato', 'beautiva', 'salonline'],
+  'full-stack-development': ['stockforge', 'sajhabook', 'wearekids'],
+  'saas-development': ['stockforge', 'sajhabook', 'linkwise-ai'],
+  'crm-development': ['stockforge', 'sajhabook', 'the-beard-shop'],
+  'seo-optimization': ['surya-hospital-ivf', 'healing-touch-spa-saloon', 'pradeshik-khabar'],
+  'digital-marketing': ['house-of-fashion-nepal', 'the-beard-shop', 'healing-touch-spa-saloon'],
+  'on-demand-app-development': ['toeato', 'beautiva', 'salonline'],
+  'app-customization': ['toeato', 'stockforge', 'pradeshik-khabar'],
+  'custom-software-development': ['stockforge', 'sajhabook', 'psc-nepal'],
+  'hosting-solutions': ['pradeshik-khabar', 'nepal-health-sewa', 'fourcoders'],
+  'database-migration': ['stockforge', 'sajhabook', 'nepal-mcq'],
+  'domain-solutions': ['fourcoders', 'raut-legal-associates', 'coiffure-meva'],
+  'ui-ux-design': ['healing-touch-spa-saloon', 'the-beard-shop', 'coiffure-meva'],
+  'api-integration': ['toeato', 'linkwise-ai', 'beautiva'],
+  'cloud-computing': ['linkwise-ai', 'stockforge', 'psc-nepal'],
+  'devops-solutions': ['linkwise-ai', 'toeato', 'sajhabook'],
+  'cybersecurity-consulting': ['sajhabook', 'stockforge', 'surya-hospital-ivf'],
+  'ai-integration': ['linkwise-ai', 'nepal-mcq', 'psc-nepal'],
+  'maintenance-support': ['pradeshik-khabar', 'nepal-health-sewa', 'surya-hospital-ivf'],
+  'software-testing-qa': ['toeato', 'beautiva', 'stockforge'],
+};
+

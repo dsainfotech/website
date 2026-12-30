@@ -194,19 +194,23 @@ function buildRoutes(data) {
       keywords: [
         SITE_CONFIG.name,
         SITE_CONFIG.legalName,
-        ...data.CONTACT_DETAILS.localSeoRegions.map((loc) => `software development in ${loc}`),
+        'software development company in Nepal',
+        'custom software development company',
+        'IT solutions company Nepal',
+        `software company in ${data.CONTACT_DETAILS.city}`,
         `IT company in ${data.CONTACT_DETAILS.city}`,
-        `custom software development ${data.CONTACT_DETAILS.country}`,
-        `SaaS product development ${data.CONTACT_DETAILS.country}`,
-        `website development ${data.CONTACT_DETAILS.city}`,
-        `mobile app development ${data.CONTACT_DETAILS.city}`,
-        `SEO services ${data.CONTACT_DETAILS.city}`,
-        `software company ${data.CONTACT_DETAILS.regionAlt}`,
+        `software company ${data.CONTACT_DETAILS.district}`,
         `software company ${data.CONTACT_DETAILS.legacyRegion}`,
-        'CRM development',
-        'AI integration',
-        'cloud solutions',
-        'domain solutions Nepal',
+        `software company ${data.CONTACT_DETAILS.regionAlt}`,
+        'website development company Nepal',
+        'mobile app development company Nepal',
+        'SaaS development company Nepal',
+        'SEO services Nepal',
+        'business management software',
+        'software development company India',
+        'software company Bengaluru',
+        'web development company Bangalore',
+        'custom software India',
       ],
       schema: [
         {
@@ -245,7 +249,7 @@ function buildRoutes(data) {
     </section>
     <section>
       <h2>Service Areas</h2>
-      <p>Serving ${escapeHtml(data.CONTACT_DETAILS.serviceAreaLine)} with custom software development, SaaS products, website development, mobile app development, and SEO optimization.</p>
+      <p>Headquartered in ${escapeHtml(data.CONTACT_DETAILS.addressWithAlt)}, delivering custom software, SaaS products, website development, mobile app development, and technical SEO remotely across ${escapeHtml(data.CONTACT_DETAILS.expandedServiceAreaLine)}.</p>
     </section>
     <section>
       <h2>Frequently Asked Questions</h2>
@@ -546,6 +550,13 @@ function buildRoutes(data) {
 
   // Service detail pages
   for (const service of SERVICES_DATA) {
+    const seoTitle = data.SERVICE_SEO_TITLES?.[service.slug] || service.title;
+    const areaServedSchema = data.buildAreaServedSchema();
+    const relatedProjectSlugs = data.SERVICE_RELATED_PROJECTS?.[service.slug] || [];
+    const relatedProjects = relatedProjectSlugs
+      .map((slug) => PROJECTS_DATA.find((p) => p.slug === slug))
+      .filter(Boolean);
+
     const schema = [
       {
         '@context': 'https://schema.org',
@@ -556,14 +567,7 @@ function buildRoutes(data) {
         description: service.summary,
         url: `${siteUrl}/services/${service.slug}`,
         inLanguage: 'en',
-        areaServed: [
-          { '@type': 'City', name: data.CONTACT_DETAILS.city },
-          { '@type': 'AdministrativeArea', name: `${data.CONTACT_DETAILS.district} District` },
-          { '@type': 'AdministrativeArea', name: data.CONTACT_DETAILS.legacyRegion },
-          { '@type': 'AdministrativeArea', name: data.CONTACT_DETAILS.region, alternateName: data.CONTACT_DETAILS.regionAlt },
-          { '@type': 'Country', name: data.CONTACT_DETAILS.country },
-          { '@type': 'Place', name: 'Worldwide' },
-        ],
+        areaServed: areaServedSchema,
         provider: {
           '@type': 'Organization',
           '@id': SITE_CONFIG.schemaIds.organization,
@@ -595,12 +599,16 @@ function buildRoutes(data) {
       service.slug === 'domain-solutions' && DOMAINS_FOR_SALE?.length
         ? `<section><h2>Domains for Sale (Demo Listings)</h2><ul>${DOMAINS_FOR_SALE.map((d) => `<li><strong>${escapeHtml(d.name)}</strong> (${escapeHtml(d.priceLabel)}) — ${escapeHtml(d.summary)}</li>`).join('')}</ul></section>`
         : '';
+    const relatedProjectsBlock =
+      relatedProjects.length > 0
+        ? `<section><h2>Live Project Examples</h2><ul>${relatedProjects.map((p) => `<li><a href="/portfolio/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a> (${escapeHtml(p.category)} · ${escapeHtml(p.location)}) — ${escapeHtml(p.shortDescription)}</li>`).join('')}</ul></section>`
+        : '';
 
     routes.push({
       path: `/services/${service.slug}`,
       priority: service.featured ? '0.8' : '0.75',
       changefreq: 'monthly',
-      title: `${service.title} – ${SITE_CONFIG.name}`,
+      title: `${seoTitle} – ${SITE_CONFIG.name}`,
       description: service.summary,
       keywords: [
         service.title,
@@ -621,6 +629,7 @@ function buildRoutes(data) {
       <h2>Key Features</h2>
       <ul>${service.keyFeatures.map((f) => `<li><strong>${escapeHtml(f.title)}</strong> — ${escapeHtml(f.description)}</li>`).join('')}</ul>
     </section>
+    ${relatedProjectsBlock}
     ${
       service.faqs?.length
         ? `<section><h2>FAQs</h2>${service.faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join('')}</section>`
@@ -813,9 +822,22 @@ export function applyContactDetailsToHtml(html, contact) {
   const areaServedNodes = [
     { '@type': 'City', name: contact.city },
     { '@type': 'AdministrativeArea', name: `${contact.district} District` },
+    { '@type': 'AdministrativeArea', name: 'Bara District' },
     { '@type': 'AdministrativeArea', name: contact.legacyRegion },
+    { '@type': 'City', name: 'Janakpur' },
     { '@type': 'AdministrativeArea', name: contact.region, alternateName: contact.regionAlt },
+    { '@type': 'City', name: 'Kathmandu' },
+    { '@type': 'City', name: 'Pokhara' },
     { '@type': 'Country', name: contact.country },
+    { '@type': 'City', name: 'Bengaluru', alternateName: 'Bangalore' },
+    { '@type': 'AdministrativeArea', name: 'Karnataka' },
+    { '@type': 'City', name: 'Delhi' },
+    { '@type': 'City', name: 'Mumbai' },
+    { '@type': 'City', name: 'Hyderabad' },
+    { '@type': 'City', name: 'Chennai' },
+    { '@type': 'City', name: 'Lucknow' },
+    { '@type': 'City', name: 'Patna' },
+    { '@type': 'Country', name: 'India' },
     { '@type': 'Place', name: 'Worldwide' },
   ];
 
@@ -844,7 +866,7 @@ export function applyContactDetailsToHtml(html, contact) {
                 '@type': 'ContactPoint',
                 contactType: 'sales',
                 email: contact.email,
-                areaServed: [contact.countryCode, 'Worldwide'],
+                areaServed: [contact.countryCode, 'IN', 'Worldwide'],
                 availableLanguage: [...contact.availableLanguages],
               };
             }
@@ -861,7 +883,7 @@ export function applyContactDetailsToHtml(html, contact) {
 }
 
 function enrichBaseOrganizationSchema(template, data) {
-  const { SITE_CONFIG, CONTACT_DETAILS, SERVICES_DATA } = data;
+  const { SITE_CONFIG, CONTACT_DETAILS, SERVICES_DATA, VERIFIED_INDUSTRIES_SERVED } = data;
   const siteUrl = SITE_CONFIG.url;
 
   const synced = applyContactDetailsToHtml(template, CONTACT_DETAILS);
@@ -875,6 +897,11 @@ function enrichBaseOrganizationSchema(template, data) {
           for (const node of parsed['@graph']) {
             if (node['@id'] === SITE_CONFIG.schemaIds.organization) {
               node.sameAs = CONTACT_DETAILS.socials.map((s) => s.href);
+              if (Array.isArray(VERIFIED_INDUSTRIES_SERVED) && VERIFIED_INDUSTRIES_SERVED.length > 0) {
+                const existingKnows = Array.isArray(node.knowsAbout) ? node.knowsAbout : [];
+                const industryNames = VERIFIED_INDUSTRIES_SERVED.map((item) => item.name);
+                node.knowsAbout = Array.from(new Set([...existingKnows, ...industryNames]));
+              }
               node.hasOfferCatalog = {
                 '@type': 'OfferCatalog',
                 name: 'Software Engineering, SaaS & IT Services',
@@ -900,18 +927,32 @@ function enrichBaseOrganizationSchema(template, data) {
 }
 
 function buildLlmsTxt(data) {
-  const { SITE_CONFIG, COMPANY_INFO, CONTACT_DETAILS, SERVICES_DATA, PROJECTS_DATA, DOMAINS_FOR_SALE, SITE_METRICS } = data;
+  const {
+    SITE_CONFIG,
+    COMPANY_INFO,
+    CONTACT_DETAILS,
+    SERVICES_DATA,
+    PROJECTS_DATA,
+    DOMAINS_FOR_SALE,
+    TECH_CATALOG,
+    VERIFIED_INDUSTRIES_SERVED,
+    SITE_METRICS,
+  } = data;
   const siteUrl = SITE_CONFIG.url;
   const lastmod = new Date().toISOString().slice(0, 10);
 
   return [
     `# ${SITE_CONFIG.name} (${COMPANY_INFO.legalName})`,
     '',
-    `> ${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development company headquartered in ${CONTACT_DETAILS.addressWithAlt}. We build custom software, SaaS products, website development, mobile app development, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across ${CONTACT_DETAILS.serviceAreaLine}.`,
+    `> ${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development company headquartered solely in ${CONTACT_DETAILS.addressWithAlt}. We build custom software, SaaS products, website development, mobile app development, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across ${CONTACT_DETAILS.expandedServiceAreaLine}.`,
     '',
     `- Legal Name: ${COMPANY_INFO.legalName}`,
-    `- Location: ${CONTACT_DETAILS.address} (${CONTACT_DETAILS.regionAlt}, ${CONTACT_DETAILS.country})`,
-    `- Service Areas: ${CONTACT_DETAILS.serviceAreaLine}`,
+    `- Entity Disambiguation: ${COMPANY_INFO.legalName} (dsainfotech.com) is headquartered solely in ${CONTACT_DETAILS.addressWithAlt}; distinct from similarly named organizations outside Nepal. Remote delivery covers Nepal, India, and worldwide without claiming unverified branch offices.`,
+    `- Headquarters: ${CONTACT_DETAILS.address} (${CONTACT_DETAILS.regionAlt}, ${CONTACT_DETAILS.country})`,
+    `- Nepal Service Areas: ${CONTACT_DETAILS.nepalServiceAreas.join(', ')}`,
+    `- India Service Areas (Remote Delivery): ${CONTACT_DETAILS.indiaServiceAreas.join(', ')}`,
+    `- Global Coverage: Worldwide remote engineering`,
+    `- Core Technology Stack: ${TECH_CATALOG.length} tools across Frontend, Backend & APIs, Mobile, Database & Cloud, and Design & CMS (${siteUrl}/services#technology)`,
     `- Contact Email: ${CONTACT_DETAILS.email}`,
     `- Website: ${siteUrl}/`,
     `- Official Profiles: ${CONTACT_DETAILS.socials.map((s) => `${s.label} (${s.href})`).join(', ')}`,
@@ -921,13 +962,17 @@ function buildLlmsTxt(data) {
     '## Core Pages',
     '',
     `- [Home](${siteUrl}/): Overview of services, featured work, technology stack, delivery process, testimonials, and FAQs.`,
-    `- [Services](${siteUrl}/services): Complete catalog of ${SITE_METRICS.serviceCount} software engineering, SaaS, AI, cloud, domain, and digital growth services.`,
+    `- [Services](${siteUrl}/services): Complete catalog of ${SITE_METRICS.serviceCount} software engineering, SaaS, AI, cloud, domain, and digital growth services, plus our full ${TECH_CATALOG.length}-tool technology stack.`,
     `- [Solutions](${siteUrl}/solutions): Outcome-focused technology packages for startups, SMBs, enterprises, and e-commerce brands.`,
     `- [Portfolio](${siteUrl}/portfolio): Case studies of ${SITE_METRICS.projectCount} live digital products and client platforms.`,
     `- [About](${siteUrl}/about): Studio background, multidisciplinary team squads, engineering standards, and mission.`,
     `- [Careers](${siteUrl}/careers): Open roles, benefits, and hiring process.`,
     `- [Contact](${siteUrl}/contact): Direct contact channels and inquiry form.`,
     `- [Get a Quote](${siteUrl}/get-a-quote): Structured project scoping and quote request form.`,
+    '',
+    `## Verified Industries & Live Proof (${VERIFIED_INDUSTRIES_SERVED.length})`,
+    '',
+    ...VERIFIED_INDUSTRIES_SERVED.map((ind) => `- ${ind.name}: ${ind.projects.join(', ')}`),
     '',
     `## Services (${SITE_METRICS.serviceCount})`,
     '',
@@ -950,7 +995,7 @@ function buildLlmsTxt(data) {
     `- [Privacy Policy](${siteUrl}/privacy-policy): Privacy practices and data handling terms.`,
     `- [Terms & Conditions](${siteUrl}/terms-and-conditions): Legal terms governing website and service use.`,
     `- [Sitemap](${siteUrl}/sitemap.xml): Full XML sitemap of all public URLs.`,
-    `- [Full LLM Context](${siteUrl}/llms-full.txt): Detailed markdown reference covering capabilities, case studies, team structure, and FAQs.`,
+    `- [Full LLM Context](${siteUrl}/llms-full.txt): Detailed markdown reference covering capabilities, technology stack, industry mapping, case studies, team structure, and FAQs.`,
     '',
   ].join('\n');
 }
@@ -966,26 +1011,56 @@ function buildLlmsFullTxt(data) {
     TEAM_SQUADS,
     GENERAL_FAQS,
     DOMAINS_FOR_SALE,
+    TECH_CATALOG,
+    TECH_CATALOG_CATEGORIES,
+    VERIFIED_INDUSTRIES_SERVED,
     SITE_METRICS,
   } = data;
   const siteUrl = SITE_CONFIG.url;
 
+  const techByCategory = TECH_CATALOG_CATEGORIES.map((category) => {
+    const items = TECH_CATALOG.filter((item) => item.category === category).map((item) => item.name);
+    return `- **${category}**: ${items.join(', ')}`;
+  });
+
   const sections = [
     `# ${SITE_CONFIG.name} — Full Reference for AI Assistants & Search Agents`,
     '',
-    `${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development studio headquartered in ${CONTACT_DETAILS.addressWithAlt}. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across ${CONTACT_DETAILS.serviceAreaLine}.`,
+    `${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development studio headquartered solely in ${CONTACT_DETAILS.addressWithAlt}. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across ${CONTACT_DETAILS.expandedServiceAreaLine}.`,
     '',
     '## Quick Facts',
     `- Brand Name: ${SITE_CONFIG.name}`,
     `- Legal Name: ${COMPANY_INFO.legalName}`,
     `- Headquarters: ${CONTACT_DETAILS.address} (${CONTACT_DETAILS.regionAlt}, ${CONTACT_DETAILS.country})`,
-    `- Service Areas: ${CONTACT_DETAILS.serviceAreaLine}`,
-    `- Common Searches Covered: software development, custom software, SaaS product development, mobile app development, website development, SEO optimization, CRM development, AI integration, cloud/DevOps, and domain solutions in ${CONTACT_DETAILS.localSeoRegions.join(', ')}`,
+    `- Nepal Service Areas: ${CONTACT_DETAILS.nepalServiceAreas.join(', ')}`,
+    `- India Service Areas (Remote Delivery): ${CONTACT_DETAILS.indiaServiceAreas.join(', ')}`,
+    `- Global Coverage: Worldwide remote engineering`,
+    `- Common Searches Covered: software development company, custom software development, SaaS product development, mobile app development, website development, SEO optimization, CRM development, business management software, AI integration, cloud/DevOps, and domain solutions across Nepal and India`,
     `- Email: ${CONTACT_DETAILS.email}`,
     `- Website: ${siteUrl}/`,
     `- Official Profiles: ${CONTACT_DETAILS.socials.map((s) => `${s.label}: ${s.href}`).join(' | ')}`,
     `- Services Offered: ${SITE_METRICS.serviceCount} capabilities`,
     `- Live Shipped Projects: ${SITE_METRICS.projectCount} public case studies`,
+    `- Core Technologies: ${TECH_CATALOG.length} tools`,
+    '',
+    '## Entity Disambiguation & Headquarters vs Service Areas',
+    `- ${COMPANY_INFO.legalName} (${siteUrl}/) is solely headquartered in ${CONTACT_DETAILS.addressWithAlt}. It is distinct from similarly named companies located in other countries.`,
+    '- While our physical headquarters is in Birgunj, Nepal, we deliver software engineering, SaaS, mobile apps, websites, and technical SEO remotely for clients across Nepal (Parsa, Bara, Narayani, Janakpur, Madhesh Province/Madhesh Pradesh, Kathmandu, Pokhara), India (Bengaluru/Bangalore, Karnataka, Delhi, Mumbai, Hyderabad, Chennai, Lucknow, Patna), and worldwide. We do not operate unverified branch offices outside Birgunj.',
+    '',
+    `## Complete Technology Stack (${TECH_CATALOG.length} Core Tools)`,
+    `Full interactive matrix: ${siteUrl}/services#technology`,
+    ...techByCategory,
+    '',
+    '## Verified Industry Solutions & Case Study Mapping',
+    ...VERIFIED_INDUSTRIES_SERVED.map((ind) => {
+      const links = ind.projects
+        .map((slug) => {
+          const project = PROJECTS_DATA.find((p) => p.slug === slug);
+          return project ? `[${project.title}](${siteUrl}/portfolio/${project.slug})` : slug;
+        })
+        .join(', ');
+      return `- **${ind.name}**: ${links}`;
+    }),
     '',
     '## Business Solutions',
     ...SOLUTIONS_DATA.flatMap((sol) => [
@@ -1039,7 +1114,15 @@ function buildLlmsFullTxt(data) {
 }
 
 function buildArdJson(data) {
-  const { SITE_CONFIG, COMPANY_INFO, CONTACT_DETAILS, SERVICES_DATA, SITE_METRICS } = data;
+  const {
+    SITE_CONFIG,
+    COMPANY_INFO,
+    CONTACT_DETAILS,
+    SERVICES_DATA,
+    TECH_CATALOG,
+    VERIFIED_INDUSTRIES_SERVED,
+    SITE_METRICS,
+  } = data;
   const siteUrl = SITE_CONFIG.url;
 
   return JSON.stringify(
@@ -1049,8 +1132,11 @@ function buildArdJson(data) {
         name: SITE_CONFIG.name,
         legalName: COMPANY_INFO.legalName,
         url: `${siteUrl}/`,
+        headquarters: CONTACT_DETAILS.addressWithAlt,
         location: CONTACT_DETAILS.addressWithAlt,
         areaServed: [...CONTACT_DETAILS.areaServed],
+        technologiesCount: TECH_CATALOG.length,
+        industries: VERIFIED_INDUSTRIES_SERVED.map((ind) => ind.name),
         contactEmail: CONTACT_DETAILS.email,
         sameAs: CONTACT_DETAILS.socials.map((s) => s.href),
       },
@@ -1061,7 +1147,7 @@ function buildArdJson(data) {
           title: `${SITE_CONFIG.name} Summary for LLMs`,
           url: `${siteUrl}/llms.txt`,
           mediaType: 'text/plain',
-          description: `Concise overview of ${SITE_CONFIG.name} (${SITE_METRICS.serviceCount} services, ${SITE_METRICS.projectCount} live projects) in ${CONTACT_DETAILS.regionalLocation}.`,
+          description: `Concise overview of ${SITE_CONFIG.name} (${SITE_METRICS.serviceCount} services, ${SITE_METRICS.projectCount} live projects, ${TECH_CATALOG.length} core technologies) headquartered in ${CONTACT_DETAILS.regionalLocation}, serving Nepal, India & worldwide.`,
         },
         {
           id: 'llms-full',
