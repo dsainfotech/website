@@ -17,6 +17,8 @@ export {
   STUDIO_FACTS,
   STUDIO_STANDARDS,
   TEAM_SQUADS,
+  TECH_CATALOG,
+  TECH_CATALOG_CATEGORIES,
   TECH_STACK_GROUPS,
 } from './company';
 export type { TeamRoleGroup } from './company';

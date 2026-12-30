@@ -262,6 +262,40 @@ const BRAND_SVGS: Record<string, (cls: string) => ReactNode> = {
       <path d="M9 11h.01M15 11h.01M9.2 15c.8.8 1.8 1.2 2.8 1.2s2-.4 2.8-1.2" />
     </svg>
   ),
+  html5: (cls) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
+      <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z" />
+      <path d="M16 7.5H8.5l.3 4h6.7l-.5 5-3 1-3-1-.2-2" />
+    </svg>
+  ),
+  css3: (cls) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
+      <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z" />
+      <path d="M8.5 7.5h7l-.4 4h-5.8M15.1 11.5l-.4 4.8-2.7 1-2.7-1-.2-1.8" />
+    </svg>
+  ),
+  javascript: (cls) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M10.5 10.5v5.2a1.8 1.8 0 0 1-3.2 1.1" />
+      <path d="M17 11.3c-.4-.6-1.1-.9-1.9-.9-1.1 0-1.9.6-1.9 1.5 0 1 .7 1.3 1.9 1.6 1.2.4 2 .8 2 1.8 0 1-.9 1.7-2.1 1.7-1 0-1.8-.4-2.2-1.1" />
+    </svg>
+  ),
+  sass: (cls) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
+      <path d="M19.5 6.8c-.8-2.4-4.7-3.3-9-1.9-4.5 1.5-7.4 4.7-6.5 7.2.7 1.9 3.5 2.5 6.6 1.8" />
+      <path d="M11 11.8c2.6 1.1 3.7 3 2.7 4.7-1 1.8-3.8 2.4-6.4 1.5-.8-.3-1.4-.7-1.7-1.2" />
+      <path d="M14.3 14.2c1.9-.5 3.8-.2 4.7.8.9 1 .6 2.5-.7 3.2" />
+    </svg>
+  ),
+  mysql: (cls) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
+      <ellipse cx="12" cy="6.5" rx="7" ry="2.7" />
+      <path d="M5 6.5v5c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-5" />
+      <path d="M5 11.5v5.5c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7v-5.5" />
+      <circle cx="15.5" cy="9.2" r="0.65" fill="currentColor" stroke="none" />
+    </svg>
+  ),
   linux: (cls) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
       <path d="M5 7l5 5-5 5M12 17h7" />
@@ -271,6 +305,10 @@ const BRAND_SVGS: Record<string, (cls: string) => ReactNode> = {
 
 function resolveBrandKey(raw: string): string | null {
   const s = raw.toLowerCase();
+  if (s.includes('html')) return 'html5';
+  if (s.includes('css') && !s.includes('tailwind')) return 'css3';
+  if (s.includes('javascript')) return 'javascript';
+  if (s.includes('sass') || s.includes('scss')) return 'sass';
   if (s.includes('react native')) return 'react';
   if (s.includes('react')) return 'react';
   if (s.includes('next.js') || s.includes('nextjs')) return 'nextjs';
@@ -291,7 +329,8 @@ function resolveBrandKey(raw: string): string | null {
   if (s.includes('swift')) return 'swift';
   if (s.includes('android')) return 'android';
   if (s.includes('ios')) return 'ios';
-  if (s.includes('postgres') || s.includes('mysql') || s.includes('sqlite') || s.includes('sql')) return 'postgresql';
+  if (s.includes('mysql')) return 'mysql';
+  if (s.includes('postgres') || s.includes('sqlite') || s.includes('sql')) return 'postgresql';
   if (s.includes('mongo')) return 'mongodb';
   if (s.includes('redis')) return 'redis';
   if (s.includes('firebase')) return 'firebase';

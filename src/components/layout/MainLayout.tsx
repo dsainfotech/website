@@ -12,7 +12,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" className="flex-1 pt-[68px]">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-[68px] focus:outline-none">
         {children}
       </main>
       <Footer />

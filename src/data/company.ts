@@ -1,4 +1,11 @@
-import { EngagementModel, ProcessStepItem, StatMetric, TechStackGroup } from '../types';
+import {
+  EngagementModel,
+  ProcessStepItem,
+  StatMetric,
+  TechCatalogCategory,
+  TechCatalogItem,
+  TechStackGroup,
+} from '../types';
 import { SITE_CONFIG } from '../config/site';
 import { PROJECTS_DATA } from './projects';
 import { SERVICES_DATA } from './services';
@@ -153,6 +160,56 @@ export const TECH_STACK_GROUPS: TechStackGroup[] = [
     summary: 'Predictable deployment pipelines, edge speed, and measurable search visibility.',
     items: ['Cloudflare Pages & AWS', 'CI/CD & DevOps', 'Technical SEO & Schema', 'Ongoing Care & Backups'],
   },
+];
+
+export const TECH_CATALOG_CATEGORIES: TechCatalogCategory[] = [
+  'Frontend',
+  'Backend & APIs',
+  'Mobile',
+  'Database & Cloud',
+  'Design & CMS',
+];
+
+export const TECH_CATALOG: TechCatalogItem[] = [
+  // Frontend (8)
+  { name: 'HTML5', category: 'Frontend', iconClass: 'text-[#E34F26] dark:text-[#FF7852]', hoverBgClass: 'hover:bg-[#E34F26]/[0.05] dark:hover:bg-[#E34F26]/[0.10]' },
+  { name: 'CSS3', category: 'Frontend', iconClass: 'text-[#1D4ED8] dark:text-[#60A5FA]', hoverBgClass: 'hover:bg-[#2563EB]/[0.05] dark:hover:bg-[#2563EB]/[0.10]' },
+  { name: 'JavaScript', category: 'Frontend', iconClass: 'text-[#CA8A04] dark:text-[#FACC15]', hoverBgClass: 'hover:bg-[#EAB308]/[0.06] dark:hover:bg-[#FACC15]/[0.10]' },
+  { name: 'TypeScript', category: 'Frontend', iconClass: 'text-[#2563EB] dark:text-[#60A5FA]', hoverBgClass: 'hover:bg-[#3178C6]/[0.06] dark:hover:bg-[#3178C6]/[0.11]' },
+  { name: 'React', category: 'Frontend', iconClass: 'text-[#0284C7] dark:text-[#38BDF8]', hoverBgClass: 'hover:bg-[#0EA5E9]/[0.06] dark:hover:bg-[#38BDF8]/[0.10]' },
+  { name: 'Next.js', category: 'Frontend', iconClass: 'text-slate-900 dark:text-slate-100', hoverBgClass: 'hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.07]' },
+  { name: 'Vue.js', category: 'Frontend', iconClass: 'text-[#15803D] dark:text-[#4ADE80]', hoverBgClass: 'hover:bg-[#16A34A]/[0.06] dark:hover:bg-[#4ADE80]/[0.10]' },
+  { name: 'Tailwind CSS', category: 'Frontend', iconClass: 'text-[#0891B2] dark:text-[#22D3EE]', hoverBgClass: 'hover:bg-[#06B6D4]/[0.06] dark:hover:bg-[#22D3EE]/[0.10]' },
+
+  // Backend & APIs (6)
+  { name: 'Node.js', category: 'Backend & APIs', iconClass: 'text-[#15803D] dark:text-[#4ADE80]', hoverBgClass: 'hover:bg-[#22C55E]/[0.06] dark:hover:bg-[#4ADE80]/[0.10]' },
+  { name: 'Express', category: 'Backend & APIs', iconClass: 'text-slate-800 dark:text-slate-200', hoverBgClass: 'hover:bg-slate-800/[0.04] dark:hover:bg-white/[0.07]' },
+  { name: 'Python', category: 'Backend & APIs', iconClass: 'text-[#2563EB] dark:text-[#60A5FA]', hoverBgClass: 'hover:bg-[#2563EB]/[0.05] dark:hover:bg-[#60A5FA]/[0.10]' },
+  { name: 'PHP', category: 'Backend & APIs', iconClass: 'text-[#4F46E5] dark:text-[#818CF8]', hoverBgClass: 'hover:bg-[#6366F1]/[0.06] dark:hover:bg-[#818CF8]/[0.10]' },
+  { name: 'Laravel', category: 'Backend & APIs', iconClass: 'text-[#DC2626] dark:text-[#F87171]', hoverBgClass: 'hover:bg-[#EF4444]/[0.05] dark:hover:bg-[#F87171]/[0.10]' },
+  { name: 'GraphQL', category: 'Backend & APIs', iconClass: 'text-[#BE185D] dark:text-[#F472B6]', hoverBgClass: 'hover:bg-[#EC4899]/[0.05] dark:hover:bg-[#F472B6]/[0.10]' },
+
+  // Mobile (4)
+  { name: 'Flutter', category: 'Mobile', iconClass: 'text-[#0284C7] dark:text-[#38BDF8]', hoverBgClass: 'hover:bg-[#0EA5E9]/[0.06] dark:hover:bg-[#38BDF8]/[0.10]' },
+  { name: 'React Native', category: 'Mobile', iconClass: 'text-[#0369A1] dark:text-[#67E8F9]', hoverBgClass: 'hover:bg-[#0EA5E9]/[0.06] dark:hover:bg-[#67E8F9]/[0.10]' },
+  { name: 'Kotlin', category: 'Mobile', iconClass: 'text-[#7C3AED] dark:text-[#A78BFA]', hoverBgClass: 'hover:bg-[#7C3AED]/[0.06] dark:hover:bg-[#A78BFA]/[0.10]' },
+  { name: 'Swift', category: 'Mobile', iconClass: 'text-[#EA580C] dark:text-[#FB923C]', hoverBgClass: 'hover:bg-[#F97316]/[0.06] dark:hover:bg-[#FB923C]/[0.10]' },
+
+  // Database & Cloud (8)
+  { name: 'PostgreSQL', category: 'Database & Cloud', iconClass: 'text-[#1E40AF] dark:text-[#60A5FA]', hoverBgClass: 'hover:bg-[#2563EB]/[0.06] dark:hover:bg-[#60A5FA]/[0.10]' },
+  { name: 'MySQL', category: 'Database & Cloud', iconClass: 'text-[#0369A1] dark:text-[#38BDF8]', hoverBgClass: 'hover:bg-[#0284C7]/[0.06] dark:hover:bg-[#38BDF8]/[0.10]' },
+  { name: 'MongoDB', category: 'Database & Cloud', iconClass: 'text-[#15803D] dark:text-[#4ADE80]', hoverBgClass: 'hover:bg-[#16A34A]/[0.06] dark:hover:bg-[#4ADE80]/[0.10]' },
+  { name: 'Redis', category: 'Database & Cloud', iconClass: 'text-[#B91C1C] dark:text-[#F87171]', hoverBgClass: 'hover:bg-[#DC2626]/[0.05] dark:hover:bg-[#F87171]/[0.10]' },
+  { name: 'Firebase', category: 'Database & Cloud', iconClass: 'text-[#D97706] dark:text-[#FBBF24]', hoverBgClass: 'hover:bg-[#F59E0B]/[0.06] dark:hover:bg-[#FBBF24]/[0.10]' },
+  { name: 'AWS', category: 'Database & Cloud', iconClass: 'text-[#C2410C] dark:text-[#FB923C]', hoverBgClass: 'hover:bg-[#EA580C]/[0.05] dark:hover:bg-[#FB923C]/[0.10]' },
+  { name: 'Cloudflare', category: 'Database & Cloud', iconClass: 'text-[#EA580C] dark:text-[#FDBA74]', hoverBgClass: 'hover:bg-[#F97316]/[0.06] dark:hover:bg-[#F97316]/[0.10]' },
+  { name: 'Docker', category: 'Database & Cloud', iconClass: 'text-[#0284C7] dark:text-[#38BDF8]', hoverBgClass: 'hover:bg-[#0EA5E9]/[0.06] dark:hover:bg-[#38BDF8]/[0.10]' },
+
+  // Design & CMS (4)
+  { name: 'Figma', category: 'Design & CMS', iconClass: 'text-[#9333EA] dark:text-[#C084FC]', hoverBgClass: 'hover:bg-[#A855F7]/[0.06] dark:hover:bg-[#C084FC]/[0.10]' },
+  { name: 'WordPress', category: 'Design & CMS', iconClass: 'text-[#1D4ED8] dark:text-[#60A5FA]', hoverBgClass: 'hover:bg-[#2563EB]/[0.05] dark:hover:bg-[#60A5FA]/[0.10]' },
+  { name: 'Shopify', category: 'Design & CMS', iconClass: 'text-[#15803D] dark:text-[#4ADE80]', hoverBgClass: 'hover:bg-[#16A34A]/[0.06] dark:hover:bg-[#4ADE80]/[0.10]' },
+  { name: 'SASS', category: 'Design & CMS', iconClass: 'text-[#BE185D] dark:text-[#F472B6]', hoverBgClass: 'hover:bg-[#DB2777]/[0.05] dark:hover:bg-[#F472B6]/[0.10]' },
 ];
 
 export const ENGAGEMENT_MODELS: EngagementModel[] = [

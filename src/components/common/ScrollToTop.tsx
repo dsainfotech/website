@@ -6,11 +6,21 @@ export function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      const scrollToHash = () => {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+      if (scrollToHash()) return;
+      const timer = window.setTimeout(scrollToHash, 180);
+      const timer2 = window.setTimeout(scrollToHash, 450);
+      return () => {
+        window.clearTimeout(timer);
+        window.clearTimeout(timer2);
+      };
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);

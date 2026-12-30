@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { buildBreadcrumbSchema, SEO, SITE_URL } from '../components/common/SEO';
 import { PageTransition, StaggerContainer, StaggerItem } from '../components/animations/MotionPrimitives';
 import { ServiceCard } from '../components/cards/ServiceCard';
+import { TechStackSection } from '../components/sections/TechStackSection';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
 import { SERVICE_CATEGORIES, SERVICES_DATA, SITE_CONFIG, SITE_METRICS } from '../data';
 
@@ -104,6 +105,8 @@ export default function ServicesPage() {
           </StaggerContainer>
         </div>
       </section>
+
+      <TechStackSection variant="grid" showSolutionsLink={false} className="bg-[#F6F8FB] dark:bg-[#080D1A]" />
 
       <FinalCtaSection />
     </PageTransition>

@@ -109,6 +109,20 @@ export interface TechStackGroup {
   items: string[];
 }
 
+export type TechCatalogCategory =
+  | 'Frontend'
+  | 'Backend & APIs'
+  | 'Mobile'
+  | 'Database & Cloud'
+  | 'Design & CMS';
+
+export interface TechCatalogItem {
+  name: string;
+  category: TechCatalogCategory;
+  iconClass: string;
+  hoverBgClass: string;
+}
+
 export interface EngagementModel {
   number: string;
   title: string;
