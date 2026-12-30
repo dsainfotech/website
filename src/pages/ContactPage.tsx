@@ -56,7 +56,7 @@ export default function ContactPage() {
                   <li className="flex items-start gap-3">
                     <Mail className="h-4 w-4 mt-1 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Email</p>
+                      <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Email</p>
                       <a href={`mailto:${COMPANY_INFO.email}`} className="mt-0.5 inline-block text-slate-950 hover:text-[#2948D6] dark:text-white dark:hover:text-[#67E8F9]">
                         {COMPANY_INFO.email}
                       </a>
@@ -65,7 +65,7 @@ export default function ContactPage() {
                   <li className="flex items-start gap-3">
                     <Phone className="h-4 w-4 mt-1 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Phone</p>
+                      <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Phone</p>
                       <a href={getTelHref(COMPANY_INFO.phone)} className="mt-0.5 inline-block tabular-nums text-slate-950 hover:text-[#2948D6] dark:text-white dark:hover:text-[#67E8F9]">
                         {COMPANY_INFO.phone}
                       </a>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                   <li className="flex items-start gap-3">
                     <MapPin className="h-4 w-4 mt-1 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Office</p>
+                      <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Office</p>
                       <p className="mt-0.5 text-slate-950 dark:text-white">{COMPANY_INFO.address}</p>
                     </div>
                   </li>

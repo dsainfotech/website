@@ -71,3 +71,4 @@ Disallow: /admin
 Disallow: /admin/
 
 Sitemap: https://dsainfotech.com/sitemap.xml
+Agentmap: https://dsainfotech.com/.well-known/ard.json

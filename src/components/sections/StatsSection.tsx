@@ -20,15 +20,15 @@ export function StatsSection() {
                   idx < STATS_DATA.length - 1 ? 'lg:pr-10' : 'lg:pr-0'
                 } ${idx >= 2 ? 'border-t border-slate-200 dark:border-white/[0.08] lg:border-t-0' : ''}`}
               >
-                <dd className="font-display text-3xl sm:text-[2.5rem] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white tabular-nums leading-none">
+                <dt className="mt-2 text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <span className="block">{stat.label}</span>
+                  <span className="mt-0.5 block text-xs font-normal text-slate-600 dark:text-slate-400">
+                    {stat.note}
+                  </span>
+                </dt>
+                <dd className="order-first font-display text-3xl sm:text-[2.5rem] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white tabular-nums leading-none">
                   <CounterNumber value={stat.value} suffix={stat.suffix} />
                 </dd>
-                <dt className="mt-2 text-sm font-medium text-slate-900 dark:text-slate-100">
-                  {stat.label}
-                </dt>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  {stat.note}
-                </p>
               </div>
             ))}
           </dl>

@@ -143,21 +143,24 @@ export function TechStackSection({
                 ? TECH_CATALOG.length
                 : TECH_CATALOG.filter((item) => item.category === tab).length;
             const isActive = activeCategory === tab;
+            const tabSlug = tab.toLowerCase().replace(/[^a-z0-9]+/g, '-');
             return (
               <button
                 key={tab}
+                id={`tech-tab-${tabSlug}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls="tech-tabpanel"
                 onClick={() => setActiveCategory(tab)}
                 className={`relative -mb-px min-h-[40px] border-b-2 pb-3 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-t ${
                   isActive
                     ? 'border-[#2948D6] text-slate-950 dark:border-[#67E8F9] dark:text-white'
-                    : 'border-transparent text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                    : 'border-transparent text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 <span>{tab === 'All' ? 'All Technologies' : tab}</span>
-                <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-65">
+                <span className="ml-1.5 font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
                   {count}
                 </span>
               </button>
@@ -168,8 +171,9 @@ export function TechStackSection({
         {/* Hairline Visual Technology Matrix */}
         <Reveal className="mt-8">
           <div
+            id="tech-tabpanel"
             role="tabpanel"
-            aria-label={activeCategory === 'All' ? 'All technologies' : `${activeCategory} technologies`}
+            aria-labelledby={`tech-tab-${activeCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
             className={`grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 dark:border-white/[0.08] dark:bg-white/[0.08] ${
               visibleTech.length <= 4
                 ? 'grid-cols-2 sm:grid-cols-4'
@@ -193,7 +197,7 @@ export function TechStackSection({
                 <p className="mt-3.5 max-w-full truncate font-display text-sm font-medium tracking-[-0.01em] text-slate-900 dark:text-slate-100">
                   {tech.name}
                 </p>
-                <p className="mt-0.5 max-w-full truncate text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 max-w-full truncate text-[11px] text-slate-600 dark:text-slate-400">
                   {tech.category}
                 </p>
               </div>

@@ -90,7 +90,7 @@ export function HeroSection() {
             </div>
             <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
               <span>Strategy, design, engineering &amp; cloud under one roof</span>
-              <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
                 {SITE_METRICS.serviceCount} capabilities · {SITE_METRICS.projectCount}+ builds
               </span>
             </figcaption>

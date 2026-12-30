@@ -71,21 +71,24 @@ export default function PortfolioPage() {
                 cat === 'All'
                   ? PROJECTS_DATA.length
                   : PROJECTS_DATA.filter((p) => p.category === cat).length;
+              const catSlug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
               return (
                 <button
                   key={cat}
+                  id={`portfolio-page-tab-${catSlug}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="portfolio-page-tabpanel"
                   onClick={() => dispatch(setActivePortfolioCategory(cat as ProjectCategory))}
                   className={`relative -mb-px min-h-[40px] border-b-2 pb-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'border-[#2948D6] text-slate-950 dark:border-[#67E8F9] dark:text-white'
-                      : 'border-transparent text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                      : 'border-transparent text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-65">
+                  <span className="ml-1.5 font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
                     {count}
                   </span>
                 </button>
@@ -95,6 +98,9 @@ export default function PortfolioPage() {
 
           <motion.div
             key={category}
+            id="portfolio-page-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`portfolio-page-tab-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: EASE_SETTLE }}

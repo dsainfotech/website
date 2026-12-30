@@ -22,7 +22,7 @@ export function DomainsForSaleSection() {
             title="Curated domain names ready for your next brand."
             description="Sample demo domains shown below—contact us to check availability, negotiate pricing, or arrange a guided transfer with DNS setup included."
           />
-          <p className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+          <p className="shrink-0 text-xs text-slate-600 dark:text-slate-400">
             Demo listings · Direct inquiry
           </p>
         </div>
@@ -37,7 +37,7 @@ export function DomainsForSaleSection() {
                 <h3 className="font-mono text-base sm:text-lg font-semibold tracking-tight text-slate-950 dark:text-white truncate">
                   {domain.name}
                 </h3>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   {domain.category}
                 </p>
               </div>
@@ -46,7 +46,7 @@ export function DomainsForSaleSection() {
                 <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {domain.summary}
                 </p>
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
                   {domain.tags.join(' · ')}
                 </p>
               </div>

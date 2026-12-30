@@ -80,29 +80,15 @@ export default defineConfig(() => {
     },
     build: {
       target: 'es2022',
-      sourcemap: true,
-      rollupOptions: {
-        output: {
-          manualChunks(id: string) {
-            if (!id.includes('node_modules')) return undefined;
-            if (id.includes('recharts') || id.includes('d3-')) {
-              return 'vendor-charts';
-            }
-            if (id.includes('framer-motion') || id.includes('motion-')) {
-              return 'vendor-motion';
-            }
-            if (id.includes('@reduxjs') || id.includes('react-redux')) {
-              return 'vendor-redux';
-            }
-            if (
-              id.includes('react-router') ||
-              id.includes('react-dom') ||
-              id.includes('node_modules/react/')
-            ) {
-              return 'vendor-react';
-            }
-            return undefined;
-          },
+      sourcemap: false,
+      modulePreload: {
+        resolveDependencies(_filename: string, deps: string[]) {
+          return deps.filter(
+            (dep) =>
+              !dep.includes('recharts') &&
+              !dep.includes('Admin') &&
+              !dep.includes('contactApi'),
+          );
         },
       },
     },

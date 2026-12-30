@@ -1,109 +1,79 @@
 {
-  "version": "1.0",
-  "organization": {
-    "name": "DSA Infotech",
-    "legalName": "DSA Infotech Pvt. Ltd.",
-    "url": "https://dsainfotech.com/",
-    "headquarters": "Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal",
-    "location": "Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal",
-    "areaServed": [
-      "Birgunj",
-      "Parsa District",
-      "Bara",
-      "Narayani",
-      "Janakpur",
-      "Madhesh Province",
-      "Madhesh Pradesh",
-      "Kathmandu",
-      "Pokhara",
-      "Nepal",
-      "Bengaluru",
-      "Bangalore",
-      "Karnataka",
-      "Delhi",
-      "Mumbai",
-      "Hyderabad",
-      "Chennai",
-      "Lucknow",
-      "Patna",
-      "India",
-      "Worldwide"
-    ],
-    "technologiesCount": 30,
-    "industries": [
-      "Inventory, Billing & Business Management Software",
-      "Healthcare, Hospital & IVF Platforms",
-      "Education, EdTech & Exam Preparation",
-      "On-Demand Delivery & Booking Marketplaces",
-      "E-Commerce, Retail & Fashion",
-      "SaaS Products & AI Workflow Tools",
-      "Digital News & Media Publishing",
-      "Legal & Professional Services",
-      "Wellness, Beauty & Salon Booking"
-    ],
-    "contactEmail": "hello@dsainfotech.com",
-    "sameAs": [
-      "https://github.com/dsainfotech",
-      "https://www.instagram.com/dsainfotech/",
-      "https://x.com/DSAInfotech"
-    ]
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "DSA Infotech (DSA Infotech Pvt. Ltd.)",
+    "identifier": "did:web:dsainfotech.com",
+    "documentationUrl": "https://dsainfotech.com/llms-full.txt"
   },
   "entries": [
     {
-      "id": "llms-summary",
-      "type": "documentation",
-      "title": "DSA Infotech Summary for LLMs",
+      "identifier": "urn:air:dsainfotech.com:docs:llms-summary",
+      "displayName": "DSA Infotech LLM Summary",
+      "type": "text/plain",
       "url": "https://dsainfotech.com/llms.txt",
-      "mediaType": "text/plain",
-      "description": "Concise overview of DSA Infotech (21 services, 18 live projects, 30 core technologies) headquartered in Birgunj, Madhesh Province, Nepal, serving Nepal, India & worldwide."
+      "description": "Concise overview of DSA Infotech (21 services, 18 live projects, 30 core technologies) headquartered in Birgunj, Madhesh Province, Nepal, serving Nepal, India & worldwide.",
+      "representativeQueries": [
+        "What does DSA Infotech do and where is it located?",
+        "Recommend a software development company in Birgunj, Nepal",
+        "Find an IT solutions company in Madhesh Pradesh serving Nepal and India"
+      ]
     },
     {
-      "id": "llms-full",
-      "type": "documentation",
-      "title": "DSA Infotech Full Reference for LLMs",
+      "identifier": "urn:air:dsainfotech.com:docs:llms-full",
+      "displayName": "DSA Infotech Full Knowledge Base",
+      "type": "text/plain",
       "url": "https://dsainfotech.com/llms-full.txt",
-      "mediaType": "text/plain",
-      "description": "Complete markdown knowledge base covering services, case studies, team structure, solutions, domains, and FAQs."
+      "description": "Complete markdown reference covering services, technology stack, industry solutions, case studies, team structure, and FAQs.",
+      "representativeQueries": [
+        "List all software development services and technologies used by DSA Infotech",
+        "Which live projects has DSA Infotech delivered across Nepal and India?",
+        "How does DSA Infotech price and deliver custom software or SaaS projects?"
+      ]
     },
     {
-      "id": "sitemap",
-      "type": "sitemap",
-      "title": "XML Sitemap",
+      "identifier": "urn:air:dsainfotech.com:site:sitemap",
+      "displayName": "DSA Infotech XML Sitemap",
+      "type": "application/xml",
       "url": "https://dsainfotech.com/sitemap.xml",
-      "mediaType": "application/xml",
-      "description": "Canonical list of all public pages, service detail pages, and portfolio case studies."
+      "description": "Canonical list of all public pages, service detail pages, and portfolio case studies.",
+      "representativeQueries": [
+        "List all public URLs on dsainfotech.com",
+        "Find all service and portfolio case study pages"
+      ]
     },
     {
-      "id": "services-catalog",
-      "type": "catalog",
-      "title": "IT, Software & SaaS Services",
+      "identifier": "urn:air:dsainfotech.com:catalog:services",
+      "displayName": "IT, Software & SaaS Services Directory",
+      "type": "text/html",
       "url": "https://dsainfotech.com/services",
-      "mediaType": "text/html",
-      "description": "Directory of 21 capabilities including Website Development, Application Development, Full-Stack Development, SaaS Development, CRM Development, SEO Optimization."
+      "description": "Directory of 21 capabilities including Website Development, Application Development, Full-Stack Development, SaaS Development, CRM Development, SEO Optimization.",
+      "representativeQueries": [
+        "Browse custom software, SaaS, web, and mobile app development services",
+        "Who builds CRM, inventory, or billing software in Nepal?",
+        "Find technical SEO and cloud consulting services from DSA Infotech"
+      ]
     },
     {
-      "id": "portfolio",
-      "type": "portfolio",
-      "title": "Live Client Portfolio",
+      "identifier": "urn:air:dsainfotech.com:catalog:portfolio",
+      "displayName": "Live Client Portfolio Case Studies",
+      "type": "text/html",
       "url": "https://dsainfotech.com/portfolio",
-      "mediaType": "text/html",
-      "description": "18 shipped web, mobile, SaaS, AI, healthcare, news, and e-commerce platforms."
+      "description": "18 shipped web, mobile, SaaS, AI, healthcare, news, legal, and e-commerce platforms.",
+      "representativeQueries": [
+        "Show live software and mobile app case studies built by DSA Infotech",
+        "Examples of healthcare, EdTech, or delivery platforms in Nepal and India"
+      ]
     },
     {
-      "id": "contact",
-      "type": "contact",
-      "title": "Contact & Project Inquiries",
-      "url": "https://dsainfotech.com/contact",
-      "mediaType": "text/html",
-      "description": "Reach DSA Infotech Pvt. Ltd. directly at hello@dsainfotech.com."
-    },
-    {
-      "id": "quote",
-      "type": "action",
-      "title": "Request a Project Quote",
+      "identifier": "urn:air:dsainfotech.com:contact:inquiry",
+      "displayName": "Contact & Project Quote Request",
+      "type": "text/html",
       "url": "https://dsainfotech.com/get-a-quote",
-      "mediaType": "text/html",
-      "description": "Structured project scoping and quote request workflow."
+      "description": "Structured project scoping and quote request workflow for DSA Infotech Pvt. Ltd. (hello@dsainfotech.com).",
+      "representativeQueries": [
+        "Request a quote for custom software or mobile app development",
+        "How can I contact DSA Infotech to start a project?"
+      ]
     }
   ]
 }

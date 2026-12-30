@@ -49,17 +49,20 @@ export function PortfolioPreviewSection() {
           >
             {PROJECT_CATEGORIES.map((cat) => {
               const active = category === cat;
+              const slug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
               return (
                 <button
                   key={cat}
+                  id={`portfolio-tab-${slug}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="portfolio-tabpanel"
                   onClick={() => dispatch(setActivePortfolioCategory(cat as ProjectCategory))}
                   className={`relative min-h-[42px] shrink-0 pb-3 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-t ${
                     active
                       ? 'text-slate-950 dark:text-white border-b-2 border-[#2948D6] dark:border-[#67E8F9]'
-                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 border-b-2 border-transparent'
+                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-slate-100 border-b-2 border-transparent'
                   }`}
                 >
                   {cat}
@@ -68,7 +71,7 @@ export function PortfolioPreviewSection() {
             })}
           </div>
 
-          <p className="hidden lg:block shrink-0 pb-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+          <p className="hidden lg:block shrink-0 pb-3 text-xs text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
             {visibleProjects.length} of {totalInScope}
           </p>
         </div>
@@ -76,6 +79,9 @@ export function PortfolioPreviewSection() {
         {/* Open Hairline-Divided Index Rows */}
         <motion.div
           key={category}
+          id="portfolio-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`portfolio-tab-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: EASE_SETTLE }}
@@ -87,7 +93,7 @@ export function PortfolioPreviewSection() {
               to={`/portfolio/${project.slug}`}
               className="group grid grid-cols-12 items-center gap-4 py-5 transition-colors duration-150 hover:bg-slate-50/70 sm:gap-6 sm:px-3 sm:-mx-3 sm:rounded-md dark:hover:bg-white/[0.025]"
             >
-              <span className="hidden sm:block sm:col-span-1 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500">
+              <span className="hidden sm:block sm:col-span-1 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
                 {String(idx + 1).padStart(2, '0')}
               </span>
 
@@ -112,7 +118,7 @@ export function PortfolioPreviewSection() {
                 <span className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate max-w-full">
                   {project.category}
                 </span>
-                <span className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">
+                <span className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-400 truncate max-w-full">
                   {project.domain}
                 </span>
               </div>

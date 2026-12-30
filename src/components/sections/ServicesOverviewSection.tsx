@@ -94,7 +94,7 @@ export function ServicesOverviewSection() {
                   to={`/services/${service.slug}`}
                   className="group grid grid-cols-12 items-start gap-4 py-6 transition-colors duration-150 sm:gap-6"
                 >
-                  <span className="col-span-2 sm:col-span-1 pt-0.5 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500">
+                  <span className="col-span-2 sm:col-span-1 pt-0.5 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
                     {String(idx + 1).padStart(2, '0')}.
                   </span>
 
@@ -106,7 +106,7 @@ export function ServicesOverviewSection() {
                       {service.summary}
                     </p>
                     {service.capabilities.length > 0 ? (
-                      <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
                         {service.capabilities.slice(0, 3).join(' · ')}
                       </p>
                     ) : null}

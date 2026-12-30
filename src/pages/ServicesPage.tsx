@@ -71,21 +71,24 @@ export default function ServicesPage() {
                   ? services.length
                   : services.filter((s) => s.category === cat).length;
               const active = filter === cat;
+              const catSlug = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
               return (
                 <button
                   key={cat}
+                  id={`services-tab-${catSlug}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="services-tabpanel"
                   onClick={() => setFilter(cat)}
                   className={`relative -mb-px min-h-[40px] border-b-2 pb-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'border-[#2948D6] text-slate-950 dark:border-[#67E8F9] dark:text-white'
-                      : 'border-transparent text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                      : 'border-transparent text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <span>{cat === 'All' ? 'All Services' : cat}</span>
-                  <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-65">
+                  <span className="ml-1.5 font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
                     {count}
                   </span>
                 </button>
@@ -93,6 +96,11 @@ export default function ServicesPage() {
             })}
           </div>
 
+          <div
+            id="services-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`services-tab-${filter.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+          >
           <StaggerContainer
             key={filter}
             className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
@@ -103,6 +111,7 @@ export default function ServicesPage() {
               </StaggerItem>
             ))}
           </StaggerContainer>
+          </div>
         </div>
       </section>
 

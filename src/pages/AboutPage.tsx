@@ -88,7 +88,7 @@ export default function AboutPage() {
                   priority
                 />
               </div>
-              <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
                 <span>{SITE_CONFIG.legalName}</span>
                 <span>{SITE_CONFIG.shortLocation}</span>
               </figcaption>
@@ -111,15 +111,15 @@ export default function AboutPage() {
                     idx < STATS_DATA.length - 1 ? 'lg:pr-8' : 'lg:pr-0'
                   } ${idx >= 2 ? 'border-t border-slate-200 dark:border-white/[0.08] lg:border-t-0' : ''}`}
                 >
-                  <dd className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-slate-950 dark:text-white tabular-nums">
+                  <dt className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                    <span className="block">{stat.label}</span>
+                    <span className="mt-0.5 block text-xs font-normal text-slate-600 dark:text-slate-400">
+                      {stat.note}
+                    </span>
+                  </dt>
+                  <dd className="order-first font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-slate-950 dark:text-white tabular-nums">
                     <CounterNumber value={stat.value} suffix={stat.suffix} />
                   </dd>
-                  <dt className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                    {stat.label}
-                  </dt>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {stat.note}
-                  </p>
                 </div>
               ))}
             </dl>
@@ -449,7 +449,7 @@ export default function AboutPage() {
                   key={fact.label}
                   className="py-5 sm:border-t sm:border-slate-200 dark:sm:border-white/[0.08]"
                 >
-                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
                     {fact.label}
                   </dt>
                   <dd className="mt-1.5 font-display text-base font-semibold tracking-[-0.015em] text-slate-950 dark:text-white">

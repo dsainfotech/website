@@ -23,7 +23,7 @@ export function ServiceCard({
     >
       <div>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
             {service.category}
           </span>
           {typeof index === 'number' ? (
@@ -41,7 +41,7 @@ export function ServiceCard({
         </p>
 
         {service.capabilities.length > 0 ? (
-          <p className="mt-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="mt-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             {service.capabilities.slice(0, featured ? 4 : 3).join(' · ')}
           </p>
         ) : null}

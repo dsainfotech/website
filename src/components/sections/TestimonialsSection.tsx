@@ -168,7 +168,7 @@ export function TestimonialsSection() {
                     <p className="text-sm text-slate-600 dark:text-slate-400">
                       {current.role ? `${current.role} · ${current.company}` : current.company}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       {current.location}
                     </p>
                   </div>

@@ -87,6 +87,7 @@ export function Header() {
           <button
             type="button"
             aria-expanded={megaMenuOpen}
+            aria-controls="services-mega-menu"
             aria-haspopup="true"
             onMouseEnter={() => dispatch(setMegaMenuOpen(true))}
             onClick={() => dispatch(setMegaMenuOpen(!megaMenuOpen))}
@@ -98,6 +99,7 @@ export function Header() {
           >
             <span>Services</span>
             <ChevronDown
+              aria-hidden="true"
               className={`h-3.5 w-3.5 transition-transform duration-150 ${
                 megaMenuOpen ? 'rotate-180' : ''
               }`}
@@ -152,6 +154,7 @@ export function Header() {
       <AnimatePresence>
         {megaMenuOpen ? (
           <motion.div
+            id="services-mega-menu"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -177,7 +180,7 @@ export function Header() {
                                 onClick={() => dispatch(setMegaMenuOpen(false))}
                                 className="group flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100/80 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                               >
-                                <Icon className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-[#2948D6] dark:text-slate-500 dark:group-hover:text-[#67E8F9]" />
+                                <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-[#2948D6] dark:text-slate-400 dark:group-hover:text-[#67E8F9]" />
                                 <span className="truncate">{service.title}</span>
                               </Link>
                             </li>

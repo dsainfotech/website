@@ -84,6 +84,10 @@ export function ProjectVisual({
 
   const isContain = project.imageFit === 'contain';
   const isSvg = project.image.toLowerCase().split('?')[0].endsWith('.svg');
+  const resolvedSrc =
+    compact && project.image.startsWith('/projects/') && !isSvg
+      ? project.image.replace('/projects/', '/projects/thumb/')
+      : project.image;
 
   return (
     <div
@@ -106,11 +110,13 @@ export function ProjectVisual({
         />
       ) : null}
       <img
-        src={project.image}
+        src={resolvedSrc}
         alt={`${project.title} – ${project.domain} preview`}
         referrerPolicy="no-referrer"
         loading="lazy"
         decoding="async"
+        width={compact ? 240 : 640}
+        height={compact ? 180 : 480}
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
         className={`${
