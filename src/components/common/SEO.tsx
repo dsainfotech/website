@@ -41,6 +41,21 @@ function removeMeta(selector: string) {
   document.head.querySelector(selector)?.remove();
 }
 
+function upsertLink(selector: string, rel: string, href: string, extra?: Record<string, string>) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    if (extra) {
+      for (const [k, v] of Object.entries(extra)) {
+        el.setAttribute(k, v);
+      }
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 function clampMetaDescription(text: string, maxLength = 158): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLength) return clean;
@@ -102,11 +117,15 @@ export function SEO({
     const robotsValue = noIndex
       ? 'noindex, nofollow'
       : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+    const simpleRobotsValue = noIndex ? 'noindex, nofollow' : 'index, follow';
 
     document.title = fullTitle;
     upsertMeta('meta[name="description"]', 'name', 'description', metaDescription);
     upsertMeta('meta[name="robots"]', 'name', 'robots', robotsValue);
     upsertMeta('meta[name="googlebot"]', 'name', 'googlebot', robotsValue);
+    upsertMeta('meta[name="bingbot"]', 'name', 'bingbot', robotsValue);
+    upsertMeta('meta[name="slurp"]', 'name', 'slurp', simpleRobotsValue);
+    upsertMeta('meta[name="yandex"]', 'name', 'yandex', simpleRobotsValue);
     upsertMeta('meta[name="author"]', 'name', 'author', author);
 
     if (serializedKeywords) {
@@ -153,13 +172,9 @@ export function SEO({
     upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', resolvedImage);
     upsertMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', resolvedImageAlt);
 
-    let canonical = document.head.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', canonicalUrl);
+    upsertLink('link[rel="canonical"]', 'canonical', canonicalUrl);
+    upsertLink('link[rel="alternate"][hreflang="en"]', 'alternate', canonicalUrl, { hreflang: 'en' });
+    upsertLink('link[rel="alternate"][hreflang="x-default"]', 'alternate', canonicalUrl, { hreflang: 'x-default' });
 
     const existingScript = document.head.querySelector('script[data-dsa-schema="dynamic"]');
     if (existingScript) {

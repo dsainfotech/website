@@ -127,7 +127,7 @@ export function Header() {
             type="button"
             onClick={() => dispatch(toggleTheme())}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/12 dark:text-slate-200 dark:hover:bg-white/[0.08] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]"
+            className="flex h-9 w-9 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF]"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -175,9 +175,9 @@ export function Header() {
                               <Link
                                 to={`/services/${service.slug}`}
                                 onClick={() => dispatch(setMegaMenuOpen(false))}
-                                className="group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                                className="group flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-slate-700 transition-colors hover:bg-slate-100/80 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                               >
-                                <Icon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9]" />
+                                <Icon className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-[#2948D6] dark:text-slate-500 dark:group-hover:text-[#67E8F9]" />
                                 <span className="truncate">{service.title}</span>
                               </Link>
                             </li>

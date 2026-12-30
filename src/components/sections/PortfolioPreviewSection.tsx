@@ -22,34 +22,30 @@ export function PortfolioPreviewSection() {
   const totalInScope = isAll ? SITE_METRICS.projectCount : matchedList.length;
   const hasOverflow = !isAll && matchedList.length > MAX_HOME_PROJECTS;
 
-  const isOdd = visibleProjects.length % 2 === 1;
-  const lastRowStartDesktop = isOdd
-    ? visibleProjects.length - 1
-    : Math.max(0, visibleProjects.length - 2);
-
   return (
-    <section className="border-b border-slate-200 py-12 sm:py-16 lg:py-20 dark:border-white/10">
+    <section className="border-b border-slate-200 py-16 sm:py-24 dark:border-white/[0.08]">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             kicker="Selected Work"
-            title="Live digital products built for real businesses."
-            description={`${SITE_METRICS.projectCount} shipped products across SaaS, AI, EdTech, delivery, media, and legal platforms.`}
+            title="Shipped digital products in production."
+            description={`${SITE_METRICS.projectCount} live projects across SaaS, AI, EdTech, delivery, media, and legal platforms.`}
           />
           <Link
             to="/portfolio"
-            className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] dark:text-[#67E8F9] hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-slate-900 underline decoration-slate-300 underline-offset-[6px] transition-colors hover:text-[#2948D6] hover:decoration-[#2948D6] dark:text-slate-100 dark:decoration-white/25 dark:hover:text-[#67E8F9] dark:hover:decoration-[#67E8F9] whitespace-nowrap shrink-0"
           >
             View all {SITE_METRICS.projectCount} projects
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4">
+        {/* Underlined Editorial Tabs */}
+        <div className="mt-10 flex items-end justify-between gap-6 border-b border-slate-200 dark:border-white/[0.08]">
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 dark:bg-[#0B1020]"
+            className="flex max-w-full items-center gap-5 sm:gap-7 overflow-x-auto -mb-px"
           >
             {PROJECT_CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -60,10 +56,10 @@ export function PortfolioPreviewSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => dispatch(setActivePortfolioCategory(cat as ProjectCategory))}
-                  className={`min-h-[34px] shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] ${
+                  className={`relative min-h-[42px] shrink-0 pb-3 text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-t ${
                     active
-                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
-                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                      ? 'text-slate-950 dark:text-white border-b-2 border-[#2948D6] dark:border-[#67E8F9]'
+                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 border-b-2 border-transparent'
                   }`}
                 >
                   {cat}
@@ -72,77 +68,70 @@ export function PortfolioPreviewSection() {
             })}
           </div>
 
-          <p className="hidden lg:block shrink-0 text-xs text-slate-600 dark:text-slate-400 tabular-nums whitespace-nowrap">
-            {`Showing ${visibleProjects.length} of ${totalInScope}`}
+          <p className="hidden lg:block shrink-0 pb-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+            {visibleProjects.length} of {totalInScope}
           </p>
         </div>
 
+        {/* Open Hairline-Divided Index Rows */}
         <motion.div
           key={category}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2, ease: EASE_SETTLE }}
-          className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]"
+          transition={{ duration: 0.22, ease: EASE_SETTLE }}
+          className="divide-y divide-slate-200 border-b border-slate-200 dark:divide-white/[0.08] dark:border-white/[0.08]"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {visibleProjects.map((project, idx) => {
-              const isLastMobile = idx === visibleProjects.length - 1;
-              const isLastRowDesktop = idx >= lastRowStartDesktop;
-              const isLeftCol = idx % 2 === 0;
-              const spanFullOdd = isOdd && isLastMobile;
+          {visibleProjects.map((project, idx) => (
+            <Link
+              key={project.id}
+              to={`/portfolio/${project.slug}`}
+              className="group grid grid-cols-12 items-center gap-4 py-5 transition-colors duration-150 hover:bg-slate-50/70 sm:gap-6 sm:px-3 sm:-mx-3 sm:rounded-md dark:hover:bg-white/[0.025]"
+            >
+              <span className="hidden sm:block sm:col-span-1 font-mono text-xs tabular-nums text-slate-400 dark:text-slate-500">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
 
-              return (
-                <Link
-                  key={project.id}
-                  to={`/portfolio/${project.slug}`}
-                  className={`group flex items-center gap-4 p-4 sm:px-5 sm:py-4 transition-colors duration-150 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] border-slate-200 dark:border-white/10 ${
-                    isLastMobile ? '' : 'border-b'
-                  } ${
-                    isLastRowDesktop ? 'md:border-b-0' : 'md:border-b'
-                  } ${
-                    isLeftCol && !spanFullOdd ? 'md:border-r' : ''
-                  } ${
-                    spanFullOdd ? 'md:col-span-2' : ''
-                  }`}
-                >
-                  <ProjectVisual
-                    project={project}
-                    compact
-                    className="h-14 w-20 sm:h-16 sm:w-24 shrink-0 rounded-lg border border-slate-200/80 dark:border-white/10"
-                  />
+              <div className="col-span-3 sm:col-span-2 lg:col-span-1">
+                <ProjectVisual
+                  project={project}
+                  compact
+                  className="aspect-[4/3] w-full max-w-[84px] rounded-md"
+                />
+              </div>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-display text-[15px] sm:text-base font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors truncate">
-                        {project.title}
-                      </h3>
-                      <ArrowUpRight
-                        className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9]"
-                        aria-hidden="true"
-                      />
-                    </div>
+              <div className="col-span-8 sm:col-span-5 lg:col-span-6 min-w-0">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold tracking-[-0.02em] text-slate-950 transition-colors group-hover:text-[#2948D6] dark:text-slate-50 dark:group-hover:text-[#67E8F9] truncate">
+                  {project.title}
+                </h3>
+                <p className="mt-0.5 text-[13px] sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-1">
+                  {project.shortDescription}
+                </p>
+              </div>
 
-                    <p className="mt-0.5 text-[13px] text-slate-600 dark:text-slate-400 line-clamp-1">
-                      {project.shortDescription}
-                    </p>
+              <div className="hidden sm:flex sm:col-span-3 lg:col-span-3 flex-col items-end text-right min-w-0">
+                <span className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate max-w-full">
+                  {project.category}
+                </span>
+                <span className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">
+                  {project.domain}
+                </span>
+              </div>
 
-                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 truncate">
-                      <span>{project.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono truncate">{project.domain}</span>
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+              <div className="col-span-1 flex justify-end">
+                <ArrowUpRight
+                  className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2948D6] dark:text-slate-500 dark:group-hover:text-[#67E8F9]"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+          ))}
         </motion.div>
 
         {hasOverflow ? (
-          <div className="mt-4 flex justify-end">
+          <div className="mt-5 flex justify-end">
             <Link
               to="/portfolio"
-              className="inline-flex min-h-[28px] items-center gap-1.5 text-xs font-medium text-[#2948D6] dark:text-[#67E8F9] underline underline-offset-2 whitespace-nowrap"
+              className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] dark:text-[#67E8F9] underline underline-offset-4 whitespace-nowrap"
             >
               Explore all {matchedList.length} {category} projects
               <ArrowRight className="h-3.5 w-3.5" />

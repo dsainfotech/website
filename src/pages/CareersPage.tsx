@@ -1,16 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronDown,
-  Compass,
-  GraduationCap,
-  HeartPulse,
-  Laptop,
   Mail,
   MapPin,
-  Users,
-  Wallet,
+  Plus,
 } from 'lucide-react';
 import { buildBreadcrumbSchema, SEO, SITE_URL } from '../components/common/SEO';
 import {
@@ -34,17 +29,8 @@ import {
   SITE_CONFIG,
   getMailtoHref,
 } from '../data';
-import type { CareerBenefit, CareerDepartment, CareerRole } from '../data';
+import type { CareerDepartment, CareerRole } from '../data';
 import { useFetchActiveOpenRolesPublicQuery } from '../services/dashboardService';
-
-const BENEFIT_ICONS: Record<CareerBenefit['iconKey'], typeof Laptop> = {
-  hybrid: Compass,
-  pay: Wallet,
-  learning: GraduationCap,
-  health: HeartPulse,
-  hardware: Laptop,
-  mentorship: Users,
-};
 
 export default function CareersPage() {
   const [department, setDepartment] = useState<CareerDepartment>('All');
@@ -144,16 +130,16 @@ export default function CareersPage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-slate-200 py-12 sm:py-20 lg:py-24 dark:border-white/10">
+      <section className="border-b border-slate-200 py-14 sm:py-20 lg:py-24 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               Careers at {COMPANY_INFO.name}
             </p>
-            <h1 className="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-tight text-balance text-slate-950 sm:text-4xl lg:text-5xl dark:text-white">
+            <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-balance text-slate-950 dark:text-white">
               Build dependable software with people who care about the craft.
             </h1>
-            <p className="mt-5 max-w-[64ch] text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            <p className="mt-6 max-w-[58ch] text-base leading-[1.68] text-slate-600 sm:text-[17px] dark:text-slate-300">
               From our base in {SITE_CONFIG.shortLocation} to remote collaborators across the region, we ship web platforms, mobile apps, SaaS systems, and editorial sites for real businesses. We keep teams lean, expectations clear, and feedback direct.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -188,7 +174,7 @@ export default function CareersPage() {
       </section>
 
       {/* Benefits & Perks */}
-      <section className="border-b border-slate-200 bg-[#F7F9FC] py-12 sm:py-20 lg:py-24 dark:border-white/10 dark:bg-[#0B1020]">
+      <section className="border-b border-slate-200 bg-[#F6F8FB] py-16 sm:py-24 dark:border-white/[0.08] dark:bg-[#0B1020]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <SectionHeading
             kicker="Benefits & Support"
@@ -196,25 +182,22 @@ export default function CareersPage() {
             description="No gimmicky office ping-pong—just meaningful support covering health, fair compensation, modern equipment, and continuous learning."
           />
 
-          <StaggerContainer className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {CAREER_BENEFITS.map((benefit) => {
-              const Icon = BENEFIT_ICONS[benefit.iconKey];
-              return (
-                <StaggerItem key={benefit.id}>
-                  <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 sm:p-7 dark:border-white/10 dark:bg-[#080D1A]">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#4F79FF]/10 text-[#2948D6] dark:bg-[#67E8F9]/10 dark:text-[#67E8F9]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                      {benefit.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </StaggerItem>
-              );
-            })}
+          <StaggerContainer className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {CAREER_BENEFITS.map((benefit, idx) => (
+              <StaggerItem key={benefit.id}>
+                <div className="flex h-full flex-col border-t border-slate-300 pt-6 dark:border-white/15">
+                  <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {benefit.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
           </StaggerContainer>
         </div>
       </section>
@@ -261,13 +244,13 @@ export default function CareersPage() {
       </section>
 
       {/* How We Work */}
-      <section className="border-b border-slate-200 bg-[#F7F9FC] py-12 sm:py-20 lg:py-24 dark:border-white/10 dark:bg-[#0B1020]">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="border-b border-slate-200 bg-[#F6F8FB] py-16 sm:py-24 dark:border-white/[0.08] dark:bg-[#0B1020]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               How We Work
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
+            <h2 className="mt-3 font-display text-[clamp(1.65rem,3vw,2.5rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-balance text-slate-950 dark:text-white">
               Small team standards that protect deep work.
             </h2>
             <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
@@ -311,7 +294,7 @@ export default function CareersPage() {
             <div
               role="tablist"
               aria-label="Filter open roles by department"
-              className="flex w-fit flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-[#0B1020]"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-white/[0.08]"
             >
               {CAREER_DEPARTMENTS.map((dept) => {
                 const active = department === dept;
@@ -325,10 +308,10 @@ export default function CareersPage() {
                       setDepartment(dept);
                       setExpandedRoleId(null);
                     }}
-                    className={`min-h-[36px] cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
+                    className={`relative -mb-px min-h-[40px] cursor-pointer whitespace-nowrap border-b-2 pb-3 text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
-                        : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                        ? 'border-[#2948D6] text-slate-950 dark:border-[#67E8F9] dark:text-white'
+                        : 'border-transparent text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
                     {dept}
@@ -442,15 +425,17 @@ export default function CareersPage() {
       </section>
 
       {/* Candidate FAQs */}
-      <section className="border-b border-slate-200 bg-[#F7F9FC] py-12 sm:py-20 lg:py-24 dark:border-white/10 dark:bg-[#0B1020]">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col gap-8 sm:gap-10">
-          <SectionHeading
-            kicker="Candidate FAQ"
-            title="Common questions before applying."
-            description="Quick answers on remote work, internships, our practical review step, and reapplying."
-          />
+      <section className="border-b border-slate-200 bg-[#F6F8FB] py-16 sm:py-24 dark:border-white/[0.08] dark:bg-[#0B1020]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+            <SectionHeading
+              kicker="Candidate FAQ"
+              title="Common questions before applying."
+              description="Quick answers on remote work, internships, our practical review step, and reapplying."
+            />
+          </div>
 
-          <div className="w-full divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
+          <div className="lg:col-span-8 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
             {CAREER_FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
@@ -459,14 +444,14 @@ export default function CareersPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] rounded-md"
                   >
-                    <span className="font-display text-base font-semibold text-slate-900 sm:text-lg dark:text-white">
+                    <span className="font-display text-base font-medium text-slate-950 sm:text-lg dark:text-white">
                       {faq.question}
                     </span>
-                    <ChevronDown
+                    <Plus
                       className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#2948D6] dark:text-[#67E8F9]' : ''
+                        isOpen ? 'rotate-45 text-[#2948D6] dark:text-[#67E8F9]' : ''
                       }`}
                     />
                   </button>
@@ -493,20 +478,20 @@ export default function CareersPage() {
       </section>
 
       {/* Application Form */}
-      <section id="apply" className="scroll-mt-20 py-12 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <section id="apply" className="scroll-mt-20 py-16 sm:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               Apply Now
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
+            <h2 className="mt-3 font-display text-[clamp(1.65rem,3vw,2.5rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-balance text-slate-950 dark:text-white">
               Don&apos;t see your exact title? Say hello anyway.
             </h2>
             <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
               Send a short note and links to work you are proud of. Every message goes directly to the team reviewing candidates—no automated portals.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
+            <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-sm text-slate-600 dark:border-white/[0.08] dark:text-slate-400">
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                 <div>
@@ -529,10 +514,8 @@ export default function CareersPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#0B1020]">
-              <CareerApplicationForm selectedRole={selectedRole} roles={allRoles} />
-            </div>
+          <div className="lg:col-span-7 border-t border-slate-200 pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12 dark:border-white/[0.08]">
+            <CareerApplicationForm selectedRole={selectedRole} roles={allRoles} />
           </div>
         </div>
       </section>

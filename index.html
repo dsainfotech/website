@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="slurp" content="index, follow" />
+    <meta name="yandex" content="index, follow" />
     <meta name="author" content="DSA Infotech" />
-    <meta name="keywords" content="DSA Infotech, software engineering Nepal, custom software development, web development Birgunj, mobile app development, SaaS development, AI integration, cloud computing, UI/UX design, DevOps" />
+    <meta name="keywords" content="DSA Infotech, software company Birgunj, IT company Birgunj, SaaS company Nepal, software development Madhesh Province, Madhesh Pradesh IT company, custom software development, web development Birgunj, mobile app development, SaaS development, AI integration, cloud computing, UI/UX design, DevOps, domain solutions Nepal" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="geo.region" content="NP-P2" />
-    <meta name="geo.placename" content="Birgunj, Madhesh Province, Nepal" />
+    <meta name="geo.placename" content="Birgunj, Parsa, Madhesh Province, Nepal" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -17,8 +20,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2948D6" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://dsainfotech.com/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="https://dsainfotech.com/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full Context" href="https://dsainfotech.com/llms-full.txt" />
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="canonical" href="https://dsainfotech.com/" />
+    <link rel="alternate" hreflang="en" href="https://dsainfotech.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://dsainfotech.com/" />
     <meta name="application-name" content="DSA Infotech" />
     <meta name="apple-mobile-web-app-title" content="DSA Infotech" />
     <meta name="msapplication-TileColor" content="#080D1A" />
@@ -45,6 +53,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="DSA Infotech – Software Engineering &amp; Digital Solutions" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DSAInfotech" />
+    <meta name="twitter:creator" content="@DSAInfotech" />
     <meta name="twitter:domain" content="dsainfotech.com" />
     <meta name="twitter:url" content="https://dsainfotech.com/" />
     <meta name="twitter:title" content="DSA Infotech – Software Engineering &amp; Digital Solutions" />
@@ -58,7 +68,7 @@
       rel="preload"
       as="image"
       type="image/webp"
-      href="/src/assets/images/hero_engineering_visual.webp"
+      href="/src/assets/images/studio_hero_editorial.webp"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,7 +94,17 @@
             "@id": "https://dsainfotech.com/#organization",
             "name": "DSA Infotech",
             "legalName": "DSA Infotech Pvt. Ltd.",
+            "alternateName": [
+              "DSA Infotech Pvt. Ltd.",
+              "DSA Infotech Birgunj",
+              "DSA Infotech Nepal"
+            ],
             "url": "https://dsainfotech.com/",
+            "sameAs": [
+              "https://github.com/dsainfotech",
+              "https://www.instagram.com/dsainfotech/",
+              "https://x.com/DSAInfotech"
+            ],
             "logo": {
               "@type": "ImageObject",
               "url": "https://dsainfotech.com/icon-512.png",
@@ -92,33 +112,63 @@
               "height": 512
             },
             "image": "https://dsainfotech.com/og-image.jpg",
-            "description": "Software engineering, SaaS development, web and mobile app, AI integration, and cloud consulting studio based in Birgunj, Nepal, serving clients worldwide.",
+            "description": "Software engineering, IT services, SaaS development, web and mobile app, AI integration, domain solutions, and cloud consulting company headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal, serving clients across Nepal and worldwide.",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Birgunj",
               "addressRegion": "Madhesh Province",
               "addressCountry": "NP"
             },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Birgunj"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Parsa District"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Madhesh Province",
+                "alternateName": "Madhesh Pradesh"
+              },
+              {
+                "@type": "Country",
+                "name": "Nepal"
+              },
+              {
+                "@type": "Place",
+                "name": "Worldwide"
+              }
+            ],
             "foundingLocation": {
               "@type": "Place",
-              "name": "Birgunj, Nepal"
+              "name": "Birgunj, Parsa, Madhesh Province, Nepal"
             },
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "sales",
-              "email": "hello@dsainfotech.dev"
+              "email": "hello@dsainfotech.com",
+              "areaServed": ["NP", "Worldwide"],
+              "availableLanguage": ["en", "ne"]
             },
             "knowsAbout": [
               "Custom Software Development",
               "Web Application Development",
               "Mobile App Development",
               "SaaS Development",
+              "CRM Development",
+              "Full-Stack Development",
+              "On-Demand App Development",
               "AI Integration",
               "Cloud Computing",
               "DevOps Solutions",
               "UI/UX Design",
               "Cybersecurity Consulting",
-              "Technical SEO"
+              "Technical SEO",
+              "Domain Registration and DNS Management",
+              "IT Services in Birgunj and Madhesh Province, Nepal"
             ],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",

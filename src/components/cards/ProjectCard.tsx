@@ -13,25 +13,27 @@ export function ProjectCard({
   return (
     <Link
       to={`/portfolio/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50/60 dark:border-white/10 dark:bg-[#0B1020] dark:hover:border-white/25 dark:hover:bg-[#0E1529]"
+      className="group flex h-full flex-col border-b border-slate-200 pb-6 transition-colors duration-200 hover:border-slate-400 dark:border-white/[0.08] dark:hover:border-white/25"
     >
-      <ProjectVisual
-        project={project}
-        compact={compact}
-        className="aspect-[16/9] w-full transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-      />
+      <div className="overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.08]">
+        <ProjectVisual
+          project={project}
+          compact={compact}
+          className="aspect-[16/9] w-full"
+        />
+      </div>
 
-      <div className={`flex flex-1 flex-col justify-between ${compact ? 'p-4 sm:p-5' : 'p-6'}`}>
+      <div className={`flex flex-1 flex-col justify-between ${compact ? 'pt-4' : 'pt-5'}`}>
         <div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
             <span>{project.category}</span>
             <span aria-hidden="true" className="mx-1.5">·</span>
             <span>{project.location}</span>
           </p>
 
           <h3
-            className={`font-display font-semibold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors ${
-              compact ? 'mt-1.5 text-base sm:text-lg leading-snug line-clamp-1' : 'mt-2.5 text-xl'
+            className={`font-display font-semibold tracking-[-0.02em] text-slate-950 dark:text-slate-50 group-hover:text-[#2948D6] dark:group-hover:text-[#67E8F9] transition-colors ${
+              compact ? 'mt-1.5 text-base sm:text-lg leading-snug line-clamp-1' : 'mt-2 text-xl'
             }`}
           >
             {project.title}
@@ -44,18 +46,18 @@ export function ProjectCard({
             {project.shortDescription}
           </p>
           {!compact && project.technologies.length > 0 ? (
-            <p className="mt-3.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-1">
+            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
               {project.technologies.slice(0, 3).join(' · ')}
             </p>
           ) : null}
         </div>
 
         <div
-          className={`border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3 ${
-            compact ? 'mt-3.5 pt-3' : 'mt-5 pt-4'
+          className={`flex items-center justify-between gap-3 ${
+            compact ? 'mt-4' : 'mt-5'
           }`}
         >
-          <p className="text-xs font-mono text-slate-600 dark:text-slate-400 truncate">
+          <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
             {project.domain}
           </p>
           <span

@@ -90,12 +90,8 @@ export default function ServiceDetailsPage() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 grid-pattern-light dark:grid-pattern-dark opacity-60"
-        />
-        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
+      <section className="border-b border-slate-200 dark:border-white/[0.08] py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <Link
             to="/services"
             className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white transition-colors"
@@ -104,16 +100,16 @@ export default function ServiceDetailsPage() {
             <span>All Services</span>
           </Link>
 
-          <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-3 text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
-                <Icon className="h-5 w-5" />
+              <div className="inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
+                <Icon className="h-4 w-4" aria-hidden="true" />
                 <span>{service.category}</span>
               </div>
-              <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+              <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08] text-balance">
                 {service.heroHeadline}
               </h1>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-[64ch]">
+              <p className="mt-6 text-base sm:text-[17px] leading-[1.68] text-slate-600 dark:text-slate-300 max-w-[60ch]">
                 {service.introduction}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -127,11 +123,11 @@ export default function ServiceDetailsPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white/90 p-6 dark:border-white/10 dark:bg-[#0B1020]/90">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+            <div className="lg:col-span-4 border-t border-slate-200 pt-6 lg:border-t-0 lg:border-l lg:pt-1 lg:pl-8 dark:border-white/[0.08]">
+              <p className="text-xs font-medium tracking-[0.04em] uppercase text-slate-500 dark:text-slate-400 mb-4">
                 Scope Includes
               </p>
-              <ul className="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+              <ul className="space-y-3 text-sm text-slate-800 dark:text-slate-200">
                 {service.capabilities.map((cap) => (
                   <li key={cap} className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#2948D6] dark:text-[#67E8F9] mt-0.5" />
@@ -148,18 +144,18 @@ export default function ServiceDetailsPage() {
       {service.slug === 'domain-solutions' ? <DomainsForSaleSection /> : null}
 
       {/* Problems We Solve & Approach */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#0B1020]">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="py-16 sm:py-24 border-b border-slate-200 bg-[#F6F8FB] dark:border-white/[0.08] dark:bg-[#0B1020]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
               kicker="Problems We Solve"
               title="Removing technical friction that slows growth."
             />
-            <div className="mt-10 grid grid-cols-1 gap-6">
+            <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
               {service.problemsWeSolve.map((prob, idx) => (
                 <Reveal key={prob.title} delay={idx * 0.05}>
-                  <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#080D1A]">
-                    <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                  <div className="py-6">
+                    <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                       {prob.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -177,7 +173,7 @@ export default function ServiceDetailsPage() {
               {service.approach.map((item, idx) => (
                 <li
                   key={item}
-                  className="border-t border-slate-300 pt-4 dark:border-white/12 flex gap-4"
+                  className="border-t border-slate-300 pt-4 dark:border-white/15 flex gap-4"
                 >
                   <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9] mt-1">
                     0{idx + 1}
@@ -189,8 +185,8 @@ export default function ServiceDetailsPage() {
               ))}
             </ul>
 
-            <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#080D1A]">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+            <div className="mt-10 border-t border-slate-200 pt-6 dark:border-white/[0.08]">
+              <p className="text-xs font-medium tracking-[0.04em] uppercase text-slate-500 dark:text-slate-400 mb-3">
                 Key Business Benefits
               </p>
               <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
@@ -207,19 +203,22 @@ export default function ServiceDetailsPage() {
       </section>
 
       {/* Key Features & Tech */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 dark:border-white/10">
+      <section className="py-16 sm:py-24 border-b border-slate-200 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <SectionHeading
             kicker="Key Features"
             title={`What goes into every ${service.title.toLowerCase()} engagement.`}
           />
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {service.keyFeatures.map((feat) => (
+          <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
+            {service.keyFeatures.map((feat, idx) => (
               <div
                 key={feat.title}
-                className="rounded-xl border border-slate-200 bg-white p-6 sm:p-7 dark:border-white/10 dark:bg-[#0B1020]"
+                className="border-t border-slate-200 pt-6 dark:border-white/[0.08]"
               >
-                <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+                <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   {feat.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -229,15 +228,15 @@ export default function ServiceDetailsPage() {
             ))}
           </div>
 
-          <div className="mt-14 pt-10 border-t border-slate-200 dark:border-white/10">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
+          <div className="mt-16 pt-10 border-t border-slate-200 dark:border-white/[0.08]">
+            <p className="text-sm font-medium text-slate-900 dark:text-white">
               Technologies commonly used
             </p>
-            <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
               {service.technologies.map((tech) => (
                 <li
                   key={tech}
-                  className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 dark:border-white/10 dark:bg-[#0B1020] dark:text-slate-300"
+                  className="flex items-center gap-3 py-1.5 text-sm text-slate-700 dark:text-slate-300"
                 >
                   <TechIcon
                     name={tech}
@@ -252,25 +251,27 @@ export default function ServiceDetailsPage() {
       </section>
 
       {/* Process */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#0B1020]">
+      <section className="py-16 sm:py-24 border-b border-slate-200 bg-[#080D1A] text-white dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <SectionHeading
-            kicker="Delivery Flow"
-            title="How we take this from brief to production."
-          />
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#67E8F9]">
+            Delivery Flow
+          </p>
+          <h2 className="mt-3 font-display text-[clamp(1.65rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] leading-[1.12] text-white max-w-2xl">
+            How we take this from brief to production.
+          </h2>
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {service.process.map((step) => (
               <div
                 key={step.step}
-                className="rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#080D1A]"
+                className="border-t border-white/15 pt-6"
               >
-                <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                <span className="font-display text-3xl font-semibold tracking-[-0.03em] tabular-nums text-[#67E8F9]/90">
                   {step.step}
                 </span>
-                <h3 className="mt-3 font-display text-lg font-semibold text-slate-900 dark:text-white">
+                <h3 className="mt-4 font-display text-lg font-semibold tracking-[-0.02em] text-white">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   {step.description}
                 </p>
               </div>
@@ -281,10 +282,12 @@ export default function ServiceDetailsPage() {
 
       {/* Service FAQs */}
       {service.faqs.length > 0 ? (
-        <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 dark:border-white/10">
-          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col gap-8 sm:gap-10">
-            <SectionHeading kicker="FAQs" title="Common questions." />
-            <div className="w-full">
+        <section className="py-16 sm:py-24 border-b border-slate-200 dark:border-white/[0.08]">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+              <SectionHeading kicker="FAQs" title="Common questions." />
+            </div>
+            <div className="lg:col-span-8">
               <Accordion
                 items={service.faqs.map((faq, idx) => ({
                   id: `${service.slug}-faq-${idx}`,
@@ -299,12 +302,12 @@ export default function ServiceDetailsPage() {
 
       {/* Related Services */}
       {related.length > 0 ? (
-        <section className="py-12 sm:py-20 lg:py-24">
+        <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
             <SectionHeading kicker="Related Services" title="Pair this with complementary capabilities." />
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((item) => (
-                <ServiceCard key={item.slug} service={item} />
+            <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item, idx) => (
+                <ServiceCard key={item.slug} service={item} index={idx} />
               ))}
             </div>
           </div>

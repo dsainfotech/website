@@ -1,16 +1,11 @@
-import heroEngineeringVisual from '../assets/images/hero_engineering_visual.webp';
+import heroEditorialPhoto from '../assets/images/studio_hero_editorial.webp';
+import aboutWorkspacePhoto from '../assets/images/studio_about_workspace.webp';
+import { CONTACT_DETAILS, getMailtoHref, getTelHref } from './contact';
 
 const SITE_URL = 'https://dsainfotech.com';
 const BRAND_NAME = 'DSA Infotech';
 const LEGAL_NAME = `${BRAND_NAME} Pvt. Ltd.`;
-const EMAIL = 'hello@dsainfotech.dev';
-const PHONE = '+977 51-000000';
-const CITY = 'Birgunj';
-const DISTRICT = 'Parsa';
-const REGION = 'Madhesh Province';
-const COUNTRY = 'Nepal';
-const SHORT_LOCATION = `${CITY}, ${COUNTRY}`;
-const FULL_ADDRESS = `${CITY}, ${DISTRICT}, ${REGION}, ${COUNTRY}`;
+const { city: CITY, district: DISTRICT, region: REGION, country: COUNTRY, shortLocation: SHORT_LOCATION, address: FULL_ADDRESS } = CONTACT_DETAILS;
 
 export const SITE_CONFIG = {
   // Brand & Identity
@@ -32,10 +27,10 @@ export const SITE_CONFIG = {
   availability: `Headquartered in ${SHORT_LOCATION}`,
   heroAudienceLine: `${SHORT_LOCATION} · Startups · Growing Businesses · Enterprises`,
 
-  // Contact
-  email: EMAIL,
-  phone: PHONE,
-  phonePlaceholder: '+977 980-0000000',
+  // Contact (sourced from src/config/contact.ts)
+  email: CONTACT_DETAILS.email,
+  phone: CONTACT_DETAILS.phone,
+  phonePlaceholder: CONTACT_DETAILS.phonePlaceholder,
 
   // Media Assets (single canonical paths)
   assets: {
@@ -48,15 +43,12 @@ export const SITE_CONFIG = {
     appleTouchIcon: '/apple-touch-icon.png',
     manifest: '/site.webmanifest',
     ogImage: '/og-image.jpg',
-    heroImage: heroEngineeringVisual,
+    heroImage: heroEditorialPhoto,
+    aboutImage: aboutWorkspacePhoto,
   },
 
-  // Social Profiles
-  socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'GitHub', href: 'https://github.com' },
-    { label: 'X / Twitter', href: 'https://x.com' },
-  ],
+  // Social Profiles (sourced from src/config/contact.ts)
+  socials: CONTACT_DETAILS.socials,
 
   // Canonical Routes & Navigation
   routes: {
@@ -146,8 +138,4 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-export const getTelHref = (phone: string = SITE_CONFIG.phone): string =>
-  `tel:${phone.replace(/[^+\d]/g, '')}`;
-
-export const getMailtoHref = (subject?: string, email: string = SITE_CONFIG.email): string =>
-  subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
+export { CONTACT_DETAILS, getTelHref, getMailtoHref };

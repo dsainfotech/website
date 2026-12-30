@@ -91,7 +91,6 @@ export function TestimonialsSection() {
           <SectionHeading
             kicker="Client Perspectives"
             title="Trusted by founders and teams building real products."
-            description="Stories from the organizations behind Toeato, StockForge, SajhaBook, Pradeshik Khabar, WeAreKids, and Raut Legal Associates."
           />
 
           <div className="flex items-center gap-2 shrink-0">
@@ -99,22 +98,22 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-300 text-slate-700 transition-colors hover:border-[#4F79FF] hover:text-[#2948D6] dark:border-white/15 dark:text-slate-200 dark:hover:border-[#67E8F9] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 transition-colors hover:border-[#4F79FF] hover:text-[#2948D6] dark:border-white/15 dark:text-slate-200 dark:hover:border-[#67E8F9] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-300 text-slate-700 transition-colors hover:border-[#4F79FF] hover:text-[#2948D6] dark:border-white/15 dark:text-slate-200 dark:hover:border-[#67E8F9] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 transition-colors hover:border-[#4F79FF] hover:text-[#2948D6] dark:border-white/15 dark:text-slate-200 dark:hover:border-[#67E8F9] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="mt-10 sm:mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-[#F7F9FC] p-6 sm:p-10 lg:p-12 dark:border-white/10 dark:bg-[#0B1020]">
+        <div className="mt-12 overflow-hidden border-t border-slate-200 pt-10 dark:border-white/[0.08]">
           <div aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">
             <AnimatePresence
               mode="wait"
@@ -141,15 +140,15 @@ export function TestimonialsSection() {
                       <Star key={idx} aria-hidden="true" className="h-4 w-4 fill-current" />
                     ))}
                   </div>
-                  <blockquote className="mt-5 font-display text-lg sm:text-xl lg:text-2xl font-medium leading-relaxed sm:leading-snug tracking-tight text-slate-900 dark:text-slate-50">
+                  <blockquote className="mt-6 font-display text-xl sm:text-2xl lg:text-[28px] font-medium leading-[1.35] tracking-[-0.02em] text-slate-950 dark:text-slate-50 max-w-[38ch]">
                     “{current.review}”
                   </blockquote>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
+                  <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
                     <span>{current.outcome}</span>
                     {current.projectSlug ? (
                       <Link
                         to={`/portfolio/${current.projectSlug}`}
-                        className="inline-flex min-h-[28px] items-center gap-1 font-medium text-[#2948D6] dark:text-[#67E8F9] underline underline-offset-2"
+                        className="inline-flex min-h-[28px] items-center gap-1 font-medium text-[#2948D6] dark:text-[#67E8F9] underline underline-offset-4"
                       >
                         <span>View {current.company} case study</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -158,18 +157,18 @@ export function TestimonialsSection() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 flex items-center gap-4 lg:justify-end">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2948D6] font-display text-sm font-semibold text-white">
+                <div className="lg:col-span-4 flex items-center gap-3.5 lg:justify-end">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2948D6] font-display text-xs font-semibold text-white">
                     {current.initials}
                   </div>
                   <div>
-                    <p className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                    <p className="font-display text-[15px] font-semibold text-slate-950 dark:text-slate-100">
                       {current.name}
                     </p>
                     <p className="text-sm text-slate-600 dark:text-slate-400">
                       {current.role ? `${current.role} · ${current.company}` : current.company}
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {current.location}
                     </p>
                   </div>
@@ -178,7 +177,7 @@ export function TestimonialsSection() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-6 flex items-center justify-between gap-4 pt-5 border-t border-slate-200 dark:border-white/10">
+          <div className="mt-10 flex items-center justify-between gap-4">
             <div className="flex items-center gap-0.5">
               {TESTIMONIALS_DATA.map((item, idx) => {
                 const active = idx === index;
@@ -193,10 +192,10 @@ export function TestimonialsSection() {
                   >
                     <span
                       aria-hidden="true"
-                      className={`relative block h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
+                      className={`relative block h-1 overflow-hidden rounded-full transition-all duration-300 ${
                         active
-                          ? 'w-10 bg-slate-300 dark:bg-white/20'
-                          : 'w-2 bg-slate-300 hover:bg-slate-400 dark:bg-white/25 dark:hover:bg-white/40'
+                          ? 'w-12 bg-slate-200 dark:bg-white/20'
+                          : 'w-2.5 bg-slate-300 hover:bg-slate-400 dark:bg-white/25 dark:hover:bg-white/40'
                       }`}
                     >
                       {active ? (
@@ -227,7 +226,7 @@ export function TestimonialsSection() {
                 type="button"
                 onClick={() => setIsAutoPaused((prev) => !prev)}
                 aria-label={isAutoPaused ? 'Resume auto-slide' : 'Pause auto-slide'}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#4F79FF] hover:text-[#2948D6] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-[#67E8F9] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 transition-colors hover:border-[#4F79FF] hover:text-[#2948D6] dark:border-white/15 dark:text-slate-300 dark:hover:border-[#67E8F9] dark:hover:text-[#67E8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F79FF] cursor-pointer"
               >
                 {isAutoPaused ? (
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />

@@ -1,47 +1,82 @@
-# DSA Infotech
+# DSA Infotech (DSA Infotech Pvt. Ltd.)
 
-> DSA Infotech is a software engineering and digital solutions studio headquartered in Birgunj, Nepal, serving startups, growing businesses, and enterprises worldwide with custom web apps, mobile apps, SaaS platforms, AI integration, UI/UX design, and cloud infrastructure.
+> DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development company headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We build custom software, web applications, mobile apps, multi-tenant SaaS platforms, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across Birgunj, Madhesh Province, Nepal, and worldwide.
 
-Contact: hello@dsainfotech.dev | Location: Birgunj, Parsa, Madhesh Province, Nepal
+- Legal Name: DSA Infotech Pvt. Ltd.
+- Location: Birgunj, Parsa, Madhesh Province, Nepal (Madhesh Pradesh, Nepal)
+- Service Areas: Birgunj, Parsa District, Madhesh Province (Madhesh Pradesh), Nepal, and Worldwide
+- Contact Email: hello@dsainfotech.com
+- Website: https://dsainfotech.com/
+- Official Profiles: GitHub (https://github.com/dsainfotech), Instagram (https://www.instagram.com/dsainfotech/), X / Twitter (https://x.com/DSAInfotech)
+- Full AI Context: https://dsainfotech.com/llms-full.txt
+- Last Updated: 2026-12-30
 
 ## Core Pages
 
 - [Home](https://dsainfotech.com/): Overview of services, featured work, technology stack, delivery process, testimonials, and FAQs.
-- [Services](https://dsainfotech.com/services): Complete catalog of 21 software engineering, design, AI, cloud, and growth services.
-- [Solutions](https://dsainfotech.com/solutions): Outcome-focused technical solutions for startups, SMBs, and enterprises.
-- [Portfolio](https://dsainfotech.com/portfolio): Case studies of shipped digital products and client platforms.
-- [About](https://dsainfotech.com/about): Studio background, engineering principles, and delivery model.
-- [Careers](https://dsainfotech.com/careers): Open roles and engineering application process.
+- [Services](https://dsainfotech.com/services): Complete catalog of 21 software engineering, SaaS, AI, cloud, domain, and digital growth services.
+- [Solutions](https://dsainfotech.com/solutions): Outcome-focused technology packages for startups, SMBs, enterprises, and e-commerce brands.
+- [Portfolio](https://dsainfotech.com/portfolio): Case studies of 18 live digital products and client platforms.
+- [About](https://dsainfotech.com/about): Studio background, multidisciplinary team squads, engineering standards, and mission.
+- [Careers](https://dsainfotech.com/careers): Open roles, benefits, and hiring process.
 - [Contact](https://dsainfotech.com/contact): Direct contact channels and inquiry form.
 - [Get a Quote](https://dsainfotech.com/get-a-quote): Structured project scoping and quote request form.
 
-## Key Services
+## Services (21)
 
-- [Website Development](https://dsainfotech.com/services/website-development): High-performance marketing sites, web apps, and editorial platforms.
-- [Mobile App Development](https://dsainfotech.com/services/mobile-app-development): Cross-platform and native iOS and Android applications.
-- [Full-Stack Development](https://dsainfotech.com/services/full-stack-development): End-to-end API, database, and frontend product engineering.
-- [SaaS Development](https://dsainfotech.com/services/saas-development): Multi-tenant subscriptions, billing, dashboards, and scalable cloud architecture.
-- [Custom Software Development](https://dsainfotech.com/services/custom-software-development): Tailored operational software, ERPs, CRMs, and workflow automation.
-- [AI Integration](https://dsainfotech.com/services/ai-integration): LLM workflows, RAG search, copilots, and intelligent automation.
-- [Cloud Computing](https://dsainfotech.com/services/cloud-computing): Scalable cloud architecture, deployment pipelines, and reliability engineering.
-- [DevOps Solutions](https://dsainfotech.com/services/devops-solutions): CI/CD automation, infrastructure-as-code, and observability.
-- [UI/UX Design](https://dsainfotech.com/services/ui-ux-design): Product interfaces, design systems, prototyping, and usability testing.
-- [Cybersecurity Consulting](https://dsainfotech.com/services/cybersecurity-consulting): Application security hardening, audits, and compliance readiness.
-- [SEO Optimization](https://dsainfotech.com/services/seo-optimization): Technical SEO, structured data, Core Web Vitals, and search visibility.
-- [Domain Solutions](https://dsainfotech.com/services/domain-solutions): Domain registration, renewals, transfers, DNS management, SSL setup, and curated domains for sale.
+- [Website Development](https://dsainfotech.com/services/website-development): High-converting corporate sites, e-commerce storefronts, landing pages, and custom CMS platforms engineered for speed and clarity.
+- [Application Development](https://dsainfotech.com/services/mobile-app-development): Native Android, iOS, cross-platform, hybrid, and enterprise mobile applications crafted for fluid performance and daily reliability.
+- [Full-Stack Development](https://dsainfotech.com/services/full-stack-development): Cohesive frontend interfaces, resilient backend services, clean API layers, and scalable database architectures.
+- [SaaS Development](https://dsainfotech.com/services/saas-development): Multi-tenant SaaS platforms, subscription billing systems, executive dashboards, and scalable cloud product architecture.
+- [CRM Development](https://dsainfotech.com/services/crm-development): Custom CRM systems, sales pipelines, lead routing, customer history hubs, and automated business workflows.
+- [SEO Optimization](https://dsainfotech.com/services/seo-optimization): Technical SEO audits, Core Web Vitals tuning, on-page structure, off-page authority strategy, and sustainable search growth.
+- [Digital Marketing](https://dsainfotech.com/services/digital-marketing): Social campaigns, content strategy, PPC and Google Ads, marketing automation, and conversion rate optimization.
+- [On-Demand App Development](https://dsainfotech.com/services/on-demand-app-development): Food delivery, taxi booking, service scheduling, fleet dispatch, and multi-vendor marketplace platforms.
+- [App Customization](https://dsainfotech.com/services/app-customization): Feature enhancements, UI/UX modernization, performance tuning, and third-party integrations for existing applications.
+- [Custom Software Solutions](https://dsainfotech.com/services/custom-software-development): Business automation, enterprise applications, workflow management, custom dashboards, and industry-specific systems.
+- [Hosting Solutions](https://dsainfotech.com/services/hosting-solutions): Cloud, VPS, dedicated, and managed hosting paired with secure server configuration and zero-downtime deployment.
+- [Database Migration](https://dsainfotech.com/services/database-migration): Zero-data-loss database migration, schema optimization, data transformation, backup planning, and architecture.
+- [Domain Solutions](https://dsainfotech.com/services/domain-solutions): New domain sourcing, registration, renewals, registrar transfers, DNS record management, email deliverability, and SSL setup.
+- [UI/UX Design](https://dsainfotech.com/services/ui-ux-design): Research-led product design, wireframes, interactive prototypes, cohesive design systems, and WCAG-ready interfaces.
+- [API Integration](https://dsainfotech.com/services/api-integration): Payment gateways, ERPs, CRMs, shipping carriers, identity providers, and custom REST or GraphQL integrations.
+- [Cloud Computing](https://dsainfotech.com/services/cloud-computing): AWS, Azure, and Google Cloud architecture, container orchestration, serverless workloads, and cost optimization.
+- [DevOps Solutions](https://dsainfotech.com/services/devops-solutions): CI/CD pipelines, Docker & Kubernetes workflows, automated testing gates, infrastructure as code, and observability.
+- [Cybersecurity Consulting](https://dsainfotech.com/services/cybersecurity-consulting): Application security reviews, authentication hardening, cloud posture assessments, and secure coding standards.
+- [AI Integration](https://dsainfotech.com/services/ai-integration): Practical workflow automation, document intelligence, semantic search, and domain-specific AI features inside your software.
+- [Maintenance and Support](https://dsainfotech.com/services/maintenance-support): Ongoing updates, bug resolution, security patching, uptime monitoring, and flexible retainer engineering support.
+- [Software Testing and QA](https://dsainfotech.com/services/software-testing-qa): Manual and automated QA, regression suites, cross-browser and mobile testing, API verification, and performance checks.
 
-## Featured Work
+## Live Client Portfolio (18)
 
-- [Toeato](https://dsainfotech.com/portfolio/toeato): On-demand food delivery platform and ordering ecosystem.
-- [Pradeshik Khabar](https://dsainfotech.com/portfolio/pradeshik-khabar): High-traffic regional news and digital media publishing platform.
-- [StockForge](https://dsainfotech.com/portfolio/stockforge): Inventory and retail operations SaaS platform.
-- [SajhaBook](https://dsainfotech.com/portfolio/sajhabook): Digital bookkeeping and business accounting product.
-- [Linkwise AI](https://dsainfotech.com/portfolio/linkwise-ai): AI-powered productivity and workflow platform.
-- [Raut Legal Associates](https://dsainfotech.com/portfolio/raut-legal-associates): Professional legal services digital presence.
-- [WeAreKids](https://dsainfotech.com/portfolio/wearekids): Education and child-focused digital platform.
+- [Toeato](https://dsainfotech.com/portfolio/toeato) (On-Demand & Delivery, Birgunj, Nepal): Order meals from nearby restaurants across Nepal on Android, iOS, or web with Toeato. Pay via Cash on Delivery, eSewa, Khalti, or Fonepay.
+- [Pradeshik Khabar](https://dsainfotech.com/portfolio/pradeshik-khabar) (News & Media, Birgunj, Parsa, Nepal): Nepali digital news portal published from Birgunj, Parsa covering politics, society, economy, provincial, national, international, and video news.
+- [Raut Legal Associates](https://dsainfotech.com/portfolio/raut-legal-associates) (Web & Business, Kathmandu & Parsa / Birgunj, Nepal): Trusted advocates in Kathmandu, Nepal offering corporate, civil, land, family, and criminal defense counsel with streamlined consultation scheduling.
+- [WeAreKids](https://dsainfotech.com/portfolio/wearekids) (Education & EdTech, India): Platform for educational institutions combining school management software with custom website development to streamline operations and build parent trust.
+- [StockForge](https://dsainfotech.com/portfolio/stockforge) (SaaS & AI, Birgunj, Nepal): Reliable offline-first desktop inventory management and sales tracking system with SQLite, transaction safety, and gross profit analytics.
+- [LinkWise AI](https://dsainfotech.com/portfolio/linkwise-ai) (SaaS & AI, Nepal / Global): Professional URL intelligence and strategic outreach platform extracting verified contacts, social metrics, strategic gaps, and market rivalry using AI.
+- [SajhaBook](https://dsainfotech.com/portfolio/sajhabook) (SaaS & AI, Nepal): Multi-tenant booking, operations, and financial management SaaS for clinics, dental practices, salons, spas, beauty parlours, and service studios in Nepal.
+- [PSC Nepal](https://dsainfotech.com/portfolio/psc-nepal) (Education & EdTech, Nepal): Prepare for Nepal Lok Sewa Aayog exams with official syllabi, OMR & written simulations, timed MCQs, bilingual answers, and PDF flipbooks.
+- [Nepal MCQ](https://dsainfotech.com/portfolio/nepal-mcq) (Education & EdTech, Nepal): Centralized NEB Grade 11 & 12 Science and Management syllabus, chapter mastery tracking, formula cheatsheets, and computer-based examination platform.
+- [Coiffure Méva](https://dsainfotech.com/portfolio/coiffure-meva) (Web & Business, Luxembourg): Luxury salon website in Luxembourg highlighting bespoke styling, hair care services, and refined editorial brand presentation.
+- [Nepal Health Sewa](https://dsainfotech.com/portfolio/nepal-health-sewa) (Web & Business, Nepal): Dedicated voluntary blood donation and transfusion platform connecting donors, emergency hospital wards, and community blood banks across Nepal.
+- [FourCoders](https://dsainfotech.com/portfolio/fourcoders) (Web & Business, Birgunj, Nepal): Software engineering collective web showcase ("Your Dream Achiever") highlighting web development craft and direct project inquiry flows.
+- [Beautiva](https://dsainfotech.com/portfolio/beautiva) (On-Demand & Delivery, Lucknow & Patna, India): Doorstep salon, luxury facial, skincare, hair styling, bridal makeup, and certified beauty school courses across Lucknow, Patna, and beyond.
+- [Healing Touch Spa & Saloon](https://dsainfotech.com/portfolio/healing-touch-spa-saloon) (Web & Business, Aadarsh Nagar, Birgunj, Nepal): Curated spa rituals, couples hydrotherapy suites, and bespoke unisex hair & beauty artistry in Aadarsh Nagar, Birgunj, Nepal.
+- [The Beard Shop](https://dsainfotech.com/portfolio/the-beard-shop) (Web & Business, Birgunj, Parsa, Nepal): Luxury unisex salon and grooming atelier offering tailored hair styling, precision beard grooming, party glam, and botanical skincare with online booking in NPR.
+- [House of Fashion Nepal](https://dsainfotech.com/portfolio/house-of-fashion-nepal) (Web & Business, Nepal): Independent editorial fashion and commercial modeling & talent agency bridging Nepal’s creative ateliers with international fashion houses.
+- [Surya Hospital & IVF Centre](https://dsainfotech.com/portfolio/surya-hospital-ivf) (Web & Business, Birgunj, Parsa, Nepal): Compassionate healthcare and advanced fertility care in Birgunj, Nepal—covering obstetrics, gynecology, IVF, surgery, and 24/7 emergency services.
+- [Salonline](https://dsainfotech.com/portfolio/salonline) (On-Demand & Delivery, Lucknow & Patna, India): Verified doorstep salon, luxury facial, skincare, hair styling, bridal makeup, and certified beauty school courses across Lucknow, Patna, and beyond.
+
+## Domains for Sale (Demo Listings)
+
+- nepaltechhub.com (USD $850, Technology & Media): Memorable brandable .com ideal for a tech portal, software collective, developer community, or digital directory.
+- quicksewa.com (USD $1,200, On-Demand & Services): Clear, action-oriented domain suited for delivery, booking, home services, or local marketplace startups.
+- bizledger.io (USD $650, SaaS & FinTech): Crisp .io domain built for invoicing, bookkeeping, ERP, or B2B financial software products.
+- cloudkoshi.dev (Make an offer, Cloud & Developer Tools): Clean developer-focused .dev name great for hosting, DevOps tooling, APIs, or cloud infrastructure brands.
 
 ## Optional
 
 - [Privacy Policy](https://dsainfotech.com/privacy-policy): Privacy practices and data handling terms.
-- [Terms & Conditions](https://dsainfotech.com/terms-and-conditions): Legal terms governing use of the website and services.
-- [Sitemap](https://dsainfotech.com/sitemap.xml): Full XML sitemap of public URLs.
+- [Terms & Conditions](https://dsainfotech.com/terms-and-conditions): Legal terms governing website and service use.
+- [Sitemap](https://dsainfotech.com/sitemap.xml): Full XML sitemap of all public URLs.
+- [Full LLM Context](https://dsainfotech.com/llms-full.txt): Detailed markdown reference covering capabilities, case studies, team structure, and FAQs.

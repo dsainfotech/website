@@ -46,16 +46,16 @@ export default function PortfolioPage() {
         ]}
       />
 
-      <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
+      <section className="border-b border-slate-200 dark:border-white/[0.08] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               Portfolio
             </p>
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+            <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08] text-balance">
               Live projects shipped for real businesses.
             </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-6 text-base sm:text-[17px] leading-[1.68] text-slate-600 dark:text-slate-300 max-w-[58ch]">
               Web platforms, SaaS &amp; AI tools, EdTech portals, news publications, healthcare sites, and on-demand delivery ecosystems built for organizations across Nepal and internationally.
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function PortfolioPage() {
           <div
             role="tablist"
             aria-label="Filter portfolio projects"
-            className="mt-10 flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-[#0B1020] w-fit"
+            className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-white/[0.08]"
           >
             {PROJECT_CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -78,14 +78,14 @@ export default function PortfolioPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => dispatch(setActivePortfolioCategory(cat as ProjectCategory))}
-                  className={`min-h-[36px] rounded-md px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`relative -mb-px min-h-[40px] border-b-2 pb-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
-                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                      ? 'border-[#2948D6] text-slate-950 dark:border-[#67E8F9] dark:text-white'
+                      : 'border-transparent text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-70">
+                  <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-65">
                     {count}
                   </span>
                 </button>
@@ -98,7 +98,7 @@ export default function PortfolioPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: EASE_SETTLE }}
-            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
           >
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />

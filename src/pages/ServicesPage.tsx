@@ -45,16 +45,16 @@ export default function ServicesPage() {
         ]}
       />
 
-      <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
+      <section className="border-b border-slate-200 dark:border-white/[0.08] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               All Capabilities
             </p>
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+            <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08] text-balance">
               End-to-end IT solutions engineered to work together.
             </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-6 text-base sm:text-[17px] leading-[1.68] text-slate-600 dark:text-slate-300 max-w-[58ch]">
               Select a service area below to inspect deliverables, technical approach, related capabilities, and frequently asked questions.
             </p>
           </div>
@@ -62,28 +62,29 @@ export default function ServicesPage() {
           <div
             role="tablist"
             aria-label="Filter services"
-            className="mt-10 flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-[#0B1020] w-fit"
+            className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-white/[0.08]"
           >
             {['All', ...SERVICE_CATEGORIES].map((cat) => {
               const count =
                 cat === 'All'
                   ? services.length
                   : services.filter((s) => s.category === cat).length;
+              const active = filter === cat;
               return (
                 <button
                   key={cat}
                   type="button"
                   role="tab"
-                  aria-selected={filter === cat}
+                  aria-selected={active}
                   onClick={() => setFilter(cat)}
-                  className={`min-h-[36px] rounded-md px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    filter === cat
-                      ? 'bg-white text-slate-950 shadow-sm dark:bg-[#2948D6] dark:text-white'
-                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+                  className={`relative -mb-px min-h-[40px] border-b-2 pb-3 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    active
+                      ? 'border-[#2948D6] text-slate-950 dark:border-[#67E8F9] dark:text-white'
+                      : 'border-transparent text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   <span>{cat === 'All' ? 'All Services' : cat}</span>
-                  <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-70">
+                  <span className="ml-1.5 font-mono text-[11px] tabular-nums opacity-65">
                     {count}
                   </span>
                 </button>
@@ -93,7 +94,7 @@ export default function ServicesPage() {
 
           <StaggerContainer
             key={filter}
-            className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filtered.map((service, idx) => (
               <StaggerItem key={service.slug}>

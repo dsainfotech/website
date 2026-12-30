@@ -3,7 +3,7 @@ import { SERVICES_DATA } from './services';
 import { CAREER_ROLES } from './careers';
 
 // Single Source of Truth barrel for website configuration, entities, and derived counts
-export { SITE_CONFIG, getMailtoHref, getTelHref } from '../config/site';
+export { CONTACT_DETAILS, SITE_CONFIG, getMailtoHref, getTelHref } from '../config/site';
 
 export {
   COMPANY_INFO,

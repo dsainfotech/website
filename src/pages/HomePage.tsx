@@ -9,7 +9,7 @@ import { ProcessSection } from '../components/sections/ProcessSection';
 import { TestimonialsSection } from '../components/sections/TestimonialsSection';
 import { FaqSection } from '../components/sections/FaqSection';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
-import { GENERAL_FAQS, SITE_CONFIG, getFeaturedProjects } from '../data';
+import { CONTACT_DETAILS, GENERAL_FAQS, SITE_CONFIG, getFeaturedProjects } from '../data';
 
 const HOME_SCHEMA = [
   {
@@ -45,10 +45,10 @@ export default function HomePage() {
         description={SITE_CONFIG.defaultDescription}
         canonicalPath={SITE_CONFIG.routes.home}
         keywords={[
-          'DSA Infotech',
-          'software engineering Nepal',
+          SITE_CONFIG.name,
+          `software engineering ${CONTACT_DETAILS.country}`,
           'custom software development',
-          'web development Birgunj',
+          `web development ${CONTACT_DETAILS.city}`,
           'mobile app development',
           'SaaS development',
           'AI integration',

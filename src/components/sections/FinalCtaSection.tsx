@@ -14,34 +14,31 @@ export function FinalCtaSection({
   description = SITE_CONFIG.cta.defaultDescription,
 }: FinalCtaProps) {
   return (
-    <section className="py-12 sm:py-20 lg:py-24">
+    <section className="border-t border-white/10 bg-[#080D1A] py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080D1A] px-6 py-12 sm:px-14 sm:py-20">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 grid-pattern-dark opacity-60"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,rgba(79,121,255,0.22),transparent_70%)]"
-            />
-
-            <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center text-center">
-              <h2 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.12]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-7">
+              <p className="text-[13px] font-medium text-[#67E8F9]">
+                Start a conversation
+              </p>
+              <h2 className="mt-4 font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] text-white leading-[1.08] max-w-[18ch]">
                 {title}
               </h2>
-              <p className="mt-4 sm:mt-5 text-[15px] sm:text-lg leading-relaxed text-slate-300">
+            </div>
+
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="text-[15px] sm:text-base leading-[1.6] text-slate-300 max-w-[46ch]">
                 {description}
               </p>
-              <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-6">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <LinkButton to="/get-a-quote" size="lg">
                   <span>{SITE_CONFIG.cta.primaryLabel}</span>
                   <ArrowRight className="h-4 w-4" />
                 </LinkButton>
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-1.5 py-2 text-[15px] font-medium text-slate-200 transition-colors hover:text-white"
+                  className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-slate-200 underline decoration-white/25 underline-offset-[6px] transition-colors hover:text-white hover:decoration-white"
                 >
                   <span>{SITE_CONFIG.cta.secondaryLabel}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />

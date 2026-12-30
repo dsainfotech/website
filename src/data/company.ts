@@ -13,6 +13,7 @@ export const COMPANY_INFO = {
   address: SITE_CONFIG.address,
   availability: SITE_CONFIG.availability,
   heroImage: SITE_CONFIG.assets.heroImage,
+  aboutImage: SITE_CONFIG.assets.aboutImage,
   socials: SITE_CONFIG.socials,
 };
 

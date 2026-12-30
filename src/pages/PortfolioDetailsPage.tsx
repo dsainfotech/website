@@ -78,7 +78,7 @@ export default function PortfolioDetailsPage() {
         ]}
       />
 
-      <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
+      <section className="border-b border-slate-200 dark:border-white/[0.08] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <Link
             to="/portfolio"
@@ -88,17 +88,17 @@ export default function PortfolioDetailsPage() {
             <span>All Projects</span>
           </Link>
 
-          <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
                 <span>{project.category}</span>
                 <span aria-hidden="true" className="mx-1.5">·</span>
                 <span>{project.location}</span>
               </p>
-              <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+              <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08]">
                 {project.title}
               </h1>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-5 text-base sm:text-[17px] leading-[1.68] text-slate-600 dark:text-slate-300 max-w-[60ch]">
                 {project.fullOverview}
               </p>
             </div>
@@ -107,29 +107,29 @@ export default function PortfolioDetailsPage() {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2948D6] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1F3BB8] whitespace-nowrap shrink-0 w-fit"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#2948D6] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1F3BB8] whitespace-nowrap shrink-0 w-fit"
             >
               <span>Visit Live Site</span>
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-6 dark:border-white/10">
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 border-y border-slate-200 py-6 dark:border-white/[0.08]">
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Client</p>
-              <p className="mt-1 font-display text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="mt-1 font-display text-sm font-semibold text-slate-950 dark:text-white">
                 {project.client}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Category</p>
-              <p className="mt-1 font-display text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="mt-1 font-display text-sm font-semibold text-slate-950 dark:text-white">
                 {project.category}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Location</p>
-              <p className="mt-1 font-display text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="mt-1 font-display text-sm font-semibold text-slate-950 dark:text-white">
                 {project.location}
               </p>
             </div>
@@ -146,40 +146,40 @@ export default function PortfolioDetailsPage() {
             </div>
           </div>
 
-          <div className="mt-12 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10">
+          <div className="mt-12 overflow-hidden rounded-lg border border-slate-200/80 dark:border-white/[0.08]">
             <ProjectVisual
               project={project}
               className="aspect-[16/9] max-h-[520px] w-full"
             />
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-10">
+          <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7 space-y-12">
               <div>
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">
                   Project Context
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-3 text-[15px] leading-[1.7] text-slate-600 dark:text-slate-400">
                   {project.challenge}
                 </p>
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
+                <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">
                   Solution Delivered
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-3 text-[15px] leading-[1.7] text-slate-600 dark:text-slate-400">
                   {project.solution}
                 </p>
               </div>
-              <div>
-                <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
+              <div className="border-t border-slate-200 pt-8 dark:border-white/[0.08]">
+                <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   Capabilities &amp; Stack
                 </h2>
-                <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                   {project.technologies.map((tech) => (
                     <li
                       key={tech}
-                      className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 dark:border-white/10 dark:bg-[#0B1020] dark:text-slate-300"
+                      className="flex items-center gap-3 py-1 text-sm text-slate-700 dark:text-slate-300"
                     >
                       <TechIcon
                         name={tech}
@@ -192,41 +192,39 @@ export default function PortfolioDetailsPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6 sm:p-7 dark:border-white/10 dark:bg-[#0B1020]">
-                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-                  Key Highlights
-                </h2>
-                <div className="mt-6 space-y-5 divide-y divide-slate-200 dark:divide-white/10">
-                  {project.highlights.map((item, idx) => (
-                    <div key={item.title} className={idx > 0 ? 'pt-5' : ''}>
-                      <p className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                        {item.title}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                        {item.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-8 flex flex-col gap-3">
-                  <LinkButton to="/get-a-quote" className="w-full">
-                    <span>Start a Similar Project</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </LinkButton>
-                </div>
+            <div className="lg:col-span-5 border-t border-slate-200 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10 dark:border-white/[0.08]">
+              <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                Key Highlights
+              </h2>
+              <div className="mt-6 space-y-5 divide-y divide-slate-200 dark:divide-white/[0.08]">
+                {project.highlights.map((item, idx) => (
+                  <div key={item.title} className={idx > 0 ? 'pt-5' : ''}>
+                    <p className="font-display text-base font-semibold tracking-[-0.015em] text-slate-950 dark:text-slate-100">
+                      {item.title}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8">
+                <LinkButton to="/get-a-quote" className="w-full sm:w-auto">
+                  <span>Start a Similar Project</span>
+                  <ArrowRight className="h-4 w-4" />
+                </LinkButton>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 lg:py-24">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-8">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-white mb-10">
             More live projects
           </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((item) => (
               <ProjectCard key={item.id} project={item} />
             ))}

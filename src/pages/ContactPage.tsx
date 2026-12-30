@@ -28,59 +28,59 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="py-12 sm:py-20 lg:py-24">
+      <section className="py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               Contact
             </p>
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+            <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08] text-balance">
               Start a conversation with our engineering team.
             </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="mt-5 text-base sm:text-[17px] leading-[1.68] text-slate-600 dark:text-slate-300">
               Have a question, an existing product to extend, or a technical roadmap to review? Send us a message directly below.
             </p>
           </div>
 
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 dark:border-white/10 dark:bg-[#0B1020]">
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-12 border-t border-slate-200 pt-10 lg:grid-cols-12 lg:gap-16 dark:border-white/[0.08]">
+            <div className="lg:col-span-7">
               <ContactForm />
             </div>
 
-            <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-8">
-              <div className="rounded-2xl border border-slate-200 bg-[#F7F9FC] p-6 sm:p-8 dark:border-white/10 dark:bg-[#0B1020]">
-                <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
+            <div className="lg:col-span-5 flex flex-col gap-10 border-t border-slate-200 pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12 dark:border-white/[0.08]">
+              <div>
+                <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   Direct Contact
                 </h2>
                 <ul className="mt-6 space-y-5 text-sm text-slate-700 dark:text-slate-300">
                   <li className="flex items-start gap-3">
-                    <Mail className="h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
+                    <Mail className="h-4 w-4 mt-1 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white">Email</p>
-                      <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline">
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Email</p>
+                      <a href={`mailto:${COMPANY_INFO.email}`} className="mt-0.5 inline-block text-slate-950 hover:text-[#2948D6] dark:text-white dark:hover:text-[#67E8F9]">
                         {COMPANY_INFO.email}
                       </a>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Phone className="h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
+                    <Phone className="h-4 w-4 mt-1 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white">Phone</p>
-                      <a href={getTelHref(COMPANY_INFO.phone)} className="tabular-nums hover:underline">
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Phone</p>
+                      <a href={getTelHref(COMPANY_INFO.phone)} className="mt-0.5 inline-block tabular-nums text-slate-950 hover:text-[#2948D6] dark:text-white dark:hover:text-[#67E8F9]">
                         {COMPANY_INFO.phone}
                       </a>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <MapPin className="h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
+                    <MapPin className="h-4 w-4 mt-1 shrink-0 text-[#2948D6] dark:text-[#67E8F9]" />
                     <div>
-                      <p className="font-medium text-slate-900 dark:text-white">Office</p>
-                      <p>{COMPANY_INFO.address}</p>
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Office</p>
+                      <p className="mt-0.5 text-slate-950 dark:text-white">{COMPANY_INFO.address}</p>
                     </div>
                   </li>
                 </ul>
 
-                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-5 text-sm">
+                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap gap-5 text-sm">
                   {COMPANY_INFO.socials.map((s) => (
                     <a
                       key={s.label}
@@ -96,8 +96,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-[#0B1020]">
-                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
+              <div className="border-t border-slate-200 pt-8 dark:border-white/[0.08]">
+                <h2 className="font-display text-base font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   Planning a full build?
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">

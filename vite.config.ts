@@ -3,12 +3,22 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {CONTACT_DETAILS} from './src/config/contact';
+import {applyContactDetailsToHtml, runSeoPrerender} from './scripts/prerender-seo.mjs';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Injects contact details, geo tags, social handles, and Organization
+      // JSON-LD from src/config/contact.ts in both dev and production builds.
+      {
+        name: 'inject-contact-details',
+        transformIndexHtml(html: string): string {
+          return applyContactDetailsToHtml(html, CONTACT_DETAILS);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -25,6 +35,22 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+        },
+      },
+      // Generates per-route static HTML (unique title, description, canonical,
+      // hreflang, OpenGraph, Twitter, JSON-LD, and semantic body HTML), 404.html,
+      // and synced sitemap.xml so non-JS crawlers (Yahoo/Bing/DuckDuckGo/Yandex)
+      // index every public page accurately.
+      {
+        name: 'seo-prerender-routes',
+        apply: 'build',
+        async closeBundle(error?: Error): Promise<void> {
+          if (error) {
+            return;
+          }
+          const rootDir = import.meta.dirname;
+          const distDir = path.resolve(rootDir, 'dist');
+          await runSeoPrerender(rootDir, distDir);
         },
       },
     ],

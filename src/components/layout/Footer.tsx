@@ -14,7 +14,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#060A14]">
+    <footer className="border-t border-slate-200 bg-[#F6F8FB] dark:border-white/[0.08] dark:bg-[#060A14]">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-10 lg:gap-12 lg:grid-cols-12">
           {/* Brand */}

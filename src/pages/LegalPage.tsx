@@ -258,13 +258,13 @@ export default function LegalPage({ type }: LegalPageProps) {
         ]}
       />
 
-      <section className="border-b border-slate-200 py-12 sm:py-20 lg:py-24 dark:border-white/10">
+      <section className="border-b border-slate-200 py-14 sm:py-20 lg:py-24 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+            <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
               Legal
             </p>
-            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl dark:text-white leading-[1.1]">
+            <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08]">
               {title}
             </h1>
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
@@ -272,14 +272,14 @@ export default function LegalPage({ type }: LegalPageProps) {
             </p>
           </div>
 
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 gap-12 border-t border-slate-200 pt-10 lg:grid-cols-12 lg:gap-16 dark:border-white/[0.08]">
             {/* Sidebar Table of Contents */}
             <aside className="lg:col-span-4">
-              <div className="lg:sticky lg:top-24 rounded-xl border border-slate-200 bg-[#F7F9FC] p-6 dark:border-white/10 dark:bg-[#0B1020]">
-                <p className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+              <div className="lg:sticky lg:top-24">
+                <p className="text-xs font-medium tracking-[0.04em] uppercase text-slate-500 dark:text-slate-400">
                   On this page
                 </p>
-                <nav aria-label={`${title} sections`} className="mt-4 space-y-2 text-sm">
+                <nav aria-label={`${title} sections`} className="mt-4 space-y-2.5 text-sm">
                   {sections.map((section) => (
                     <a
                       key={section.id}
@@ -297,11 +297,11 @@ export default function LegalPage({ type }: LegalPageProps) {
                   </a>
                 </nav>
 
-                <div className="mt-6 border-t border-slate-200 pt-5 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+                <div className="mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500 dark:border-white/[0.08] dark:text-slate-400">
                   <p>Also read:</p>
                   <Link
                     to={altPath}
-                    className="mt-1 inline-block text-sm font-medium text-[#2948D6] hover:underline dark:text-[#67E8F9]"
+                    className="mt-1 inline-block text-sm font-medium text-[#2948D6] underline underline-offset-4 decoration-[#2948D6]/30 hover:decoration-[#2948D6] dark:text-[#67E8F9] dark:decoration-[#67E8F9]/30"
                   >
                     {altLabel}
                   </Link>

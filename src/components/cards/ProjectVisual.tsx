@@ -38,11 +38,7 @@ function ProjectFallbackCard({
         role="img"
         aria-label={`${project.title} preview`}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 grid-pattern-dark opacity-40"
-        />
-        <span className="relative z-10 font-display text-sm font-bold tracking-tight text-white">
+        <span className="relative z-10 font-display text-sm font-semibold tracking-[-0.02em] text-white/95">
           {initials}
         </span>
       </div>
@@ -51,26 +47,22 @@ function ProjectFallbackCard({
 
   return (
     <div
-      className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br ${ACCENT_SURFACE[project.visualAccent]} p-6 sm:p-7 ${className}`}
+      className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br ${ACCENT_SURFACE[project.visualAccent]} p-6 sm:p-8 ${className}`}
       role="img"
       aria-label={`${project.title} preview`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 grid-pattern-dark opacity-45"
-      />
-      <div className="relative z-10 flex items-center justify-between gap-3">
+      <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/15 pb-3">
         <span className="text-xs font-medium text-white/75 truncate">
           {project.category}
         </span>
         <ArrowUpRight className="h-4 w-4 shrink-0 text-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
       </div>
 
-      <div className="relative z-10 mt-auto">
-        <p className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-white leading-tight">
+      <div className="relative z-10 mt-auto pt-8">
+        <p className="font-display text-2xl sm:text-[26px] font-semibold tracking-[-0.03em] text-white leading-tight">
           {project.title}
         </p>
-        <p className="mt-1.5 font-mono text-xs text-slate-300 truncate">
+        <p className="mt-1.5 font-mono text-xs text-white/70 truncate">
           {project.domain}
         </p>
       </div>

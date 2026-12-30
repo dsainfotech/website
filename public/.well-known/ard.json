@@ -1,3 +1,81 @@
 {
-  "entries": []
+  "version": "1.0",
+  "organization": {
+    "name": "DSA Infotech",
+    "legalName": "DSA Infotech Pvt. Ltd.",
+    "url": "https://dsainfotech.com/",
+    "location": "Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal",
+    "areaServed": [
+      "Birgunj",
+      "Parsa District",
+      "Madhesh Province",
+      "Madhesh Pradesh",
+      "Nepal",
+      "Worldwide"
+    ],
+    "contactEmail": "hello@dsainfotech.com",
+    "sameAs": [
+      "https://github.com/dsainfotech",
+      "https://www.instagram.com/dsainfotech/",
+      "https://x.com/DSAInfotech"
+    ]
+  },
+  "entries": [
+    {
+      "id": "llms-summary",
+      "type": "documentation",
+      "title": "DSA Infotech Summary for LLMs",
+      "url": "https://dsainfotech.com/llms.txt",
+      "mediaType": "text/plain",
+      "description": "Concise overview of DSA Infotech (21 services, 18 live projects) in Birgunj, Madhesh Province, Nepal."
+    },
+    {
+      "id": "llms-full",
+      "type": "documentation",
+      "title": "DSA Infotech Full Reference for LLMs",
+      "url": "https://dsainfotech.com/llms-full.txt",
+      "mediaType": "text/plain",
+      "description": "Complete markdown knowledge base covering services, case studies, team structure, solutions, domains, and FAQs."
+    },
+    {
+      "id": "sitemap",
+      "type": "sitemap",
+      "title": "XML Sitemap",
+      "url": "https://dsainfotech.com/sitemap.xml",
+      "mediaType": "application/xml",
+      "description": "Canonical list of all public pages, service detail pages, and portfolio case studies."
+    },
+    {
+      "id": "services-catalog",
+      "type": "catalog",
+      "title": "IT, Software & SaaS Services",
+      "url": "https://dsainfotech.com/services",
+      "mediaType": "text/html",
+      "description": "Directory of 21 capabilities including Website Development, Application Development, Full-Stack Development, SaaS Development, CRM Development, SEO Optimization."
+    },
+    {
+      "id": "portfolio",
+      "type": "portfolio",
+      "title": "Live Client Portfolio",
+      "url": "https://dsainfotech.com/portfolio",
+      "mediaType": "text/html",
+      "description": "18 shipped web, mobile, SaaS, AI, healthcare, news, and e-commerce platforms."
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "title": "Contact & Project Inquiries",
+      "url": "https://dsainfotech.com/contact",
+      "mediaType": "text/html",
+      "description": "Reach DSA Infotech Pvt. Ltd. directly at hello@dsainfotech.com."
+    },
+    {
+      "id": "quote",
+      "type": "action",
+      "title": "Request a Project Quote",
+      "url": "https://dsainfotech.com/get-a-quote",
+      "mediaType": "text/html",
+      "description": "Structured project scoping and quote request workflow."
+    }
+  ]
 }

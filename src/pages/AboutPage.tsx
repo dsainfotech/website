@@ -1,26 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Cloud,
-  Code2,
-  Compass,
-  Eye,
-  FileCheck2,
-  Globe,
-  KeyRound,
-  Layers,
-  LifeBuoy,
-  Mail,
-  MapPin,
-  PenTool,
-  Phone,
-  ShieldCheck,
-  Smartphone,
-  Target,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { buildBreadcrumbSchema, SEO, SITE_URL } from '../components/common/SEO';
 import {
   PageTransition,
@@ -44,29 +23,8 @@ import {
   STUDIO_FACTS,
   STUDIO_STANDARDS,
   TEAM_SQUADS,
-  TeamRoleGroup,
   getTelHref,
 } from '../data';
-
-const VALUE_ICONS = [ShieldCheck, Target, Eye, KeyRound] as const;
-const DISCIPLINE_ICONS = [Layers, Smartphone, PenTool, Cloud] as const;
-const MODEL_ICONS = [FileCheck2, Users, LifeBuoy] as const;
-
-const TEAM_ICONS: Record<string, typeof Compass> = {
-  'team-leadership': Compass,
-  'team-fullstack': Code2,
-  'team-mobile': Smartphone,
-  'team-design': PenTool,
-  'team-cloud': ShieldCheck,
-  'team-growth': TrendingUp,
-};
-
-const TEAM_ACCENT_STYLES: Record<TeamRoleGroup['accent'], string> = {
-  blue: 'bg-[#EEF2FF] text-[#2948D6] border-[#4F79FF]/20 dark:bg-[#4F79FF]/15 dark:text-[#93C5FD] dark:border-[#4F79FF]/30',
-  cyan: 'bg-cyan-50 text-cyan-700 border-cyan-200/80 dark:bg-[#67E8F9]/12 dark:text-[#67E8F9] dark:border-[#67E8F9]/25',
-  violet: 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/25',
-  slate: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-white/[0.06] dark:text-slate-200 dark:border-white/15',
-};
 
 export default function AboutPage() {
   return (
@@ -91,21 +49,21 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Hero with Studio Visual */}
-      <section className="border-b border-slate-200 dark:border-white/10 py-12 sm:py-20 lg:py-24">
+      {/* Hero with Editorial Studio Photography */}
+      <section className="border-b border-slate-200 dark:border-white/[0.08] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-7">
-              <p className="text-sm font-medium text-[#2948D6] dark:text-[#67E8F9]">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6 lg:pt-4">
+              <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
                 About {COMPANY_INFO.name}
               </p>
-              <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.1]">
+              <h1 className="mt-4 font-display text-[clamp(2.15rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-slate-950 dark:text-white leading-[1.08] text-balance">
                 Engineering software that earns long-term trust.
               </h1>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-[62ch]">
+              <p className="mt-6 text-base sm:text-[17px] leading-[1.68] text-slate-600 dark:text-slate-300 max-w-[54ch]">
                 Headquartered in {SITE_CONFIG.shortLocation}, we are a multidisciplinary engineering and product design studio partnering with founders, small businesses, and enterprises across {SITE_CONFIG.country} and worldwide. Every engagement prioritizes maintainable code, honest timelines, and measurable business value.
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-9 flex flex-wrap items-center gap-4">
                 <LinkButton to="/get-a-quote" size="lg">
                   <span>Start a Project</span>
                   <ArrowRight className="h-4 w-4" />
@@ -116,77 +74,69 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#080D1A] dark:border-white/12">
+            <figure className="lg:col-span-6">
+              <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100 dark:border-white/[0.08] dark:bg-[#0B1020]">
                 <SafeImage
-                  src={COMPANY_INFO.heroImage}
-                  alt="Abstract geometric software architecture render representing DSA Infotech engineering"
+                  src={COMPANY_INFO.aboutImage}
+                  alt="DSA Infotech daylight studio collaboration table surrounded by tall windows and concrete walls"
                   accent="electric"
                   fallbackTitle={`${SITE_CONFIG.name} Studio`}
-                  containerClassName="aspect-[16/10] w-full"
+                  containerClassName="aspect-[16/9] w-full"
                   className="h-full w-full object-cover"
-                  width={1200}
-                  height={670}
+                  width={1280}
+                  height={714}
                   priority
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080D1A]/90 via-[#080D1A]/25 to-transparent"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="text-xs font-medium text-[#67E8F9]">
-                    {SITE_CONFIG.shortLocation}
-                  </p>
-                  <p className="mt-1 font-display text-base font-semibold text-white">
-                    {SITE_CONFIG.legalName}
-                  </p>
-                </div>
               </div>
-            </div>
+              <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span>{SITE_CONFIG.legalName}</span>
+                <span>{SITE_CONFIG.shortLocation}</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
       {/* Studio Metrics Strip */}
-      <section className="border-b border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#0B1020]">
+      <section className="border-b border-slate-200 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <Reveal>
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-slate-200 dark:divide-white/10 lg:divide-x">
+            <dl className="grid grid-cols-2 lg:grid-cols-4 divide-slate-200 dark:divide-white/[0.08] lg:divide-x">
               {STATS_DATA.map((stat, idx) => (
                 <div
                   key={stat.id}
-                  className={`flex flex-col gap-1 py-7 sm:py-9 ${
+                  className={`flex flex-col gap-1.5 py-8 sm:py-10 ${
                     idx % 2 === 1 ? 'pl-6 sm:pl-8' : 'pr-6 sm:pr-8'
                   } ${idx > 0 ? 'lg:pl-8' : 'lg:pl-0'} ${
                     idx < STATS_DATA.length - 1 ? 'lg:pr-8' : 'lg:pr-0'
-                  } ${idx >= 2 ? 'border-t border-slate-200 dark:border-white/10 lg:border-t-0' : ''}`}
+                  } ${idx >= 2 ? 'border-t border-slate-200 dark:border-white/[0.08] lg:border-t-0' : ''}`}
                 >
-                  <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white tabular-nums">
+                  <dd className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-slate-950 dark:text-white tabular-nums">
                     <CounterNumber value={stat.value} suffix={stat.suffix} />
-                  </p>
-                  <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                  </dd>
+                  <dt className="text-sm font-medium text-slate-900 dark:text-slate-100">
                     {stat.label}
-                  </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  </dt>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {stat.note}
                   </p>
                 </div>
               ))}
-            </div>
+            </dl>
           </Reveal>
         </div>
       </section>
 
       {/* Studio Story + Mission & Vision */}
-      <section className="border-b border-slate-200 py-12 sm:py-20 lg:py-24 dark:border-white/10">
+      <section className="border-b border-slate-200 py-16 sm:py-24 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
               <SectionHeading
                 kicker="Who We Are"
                 title="Built for teams that value craft over agency noise."
               />
-              <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400 max-w-[60ch]">
+              <div className="mt-6 space-y-4 text-[15px] leading-[1.7] text-slate-600 dark:text-slate-400 max-w-[58ch]">
                 <p>
                   {COMPANY_INFO.name} started with a simple observation: too many businesses were forced to choose between slow, overpriced agencies and fragile shortcuts that broke the moment growth arrived.
                 </p>
@@ -199,27 +149,27 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 gap-5">
-              <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6 sm:p-7 dark:border-white/10 dark:bg-[#0B1020]">
-                <p className="text-xs font-semibold text-[#2948D6] dark:text-[#67E8F9]">
+            <div className="lg:col-span-6 divide-y divide-slate-200 border-t border-slate-200 dark:divide-white/[0.08] dark:border-white/[0.08] lg:border-t-0">
+              <div className="pt-8 pb-8 lg:pt-2">
+                <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
                   Our Mission
                 </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-3 font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   Make senior-grade engineering accessible and predictable.
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
                   We remove the friction between ambitious business goals and reliable technical execution—delivering clean, scalable digital products without bloated agency bureaucracy.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-[#F7F9FC] p-6 sm:p-7 dark:border-white/10 dark:bg-[#0B1020]">
-                <p className="text-xs font-semibold text-[#2948D6] dark:text-[#67E8F9]">
+              <div className="pt-8">
+                <p className="text-xs font-medium tracking-[0.06em] uppercase text-[#2948D6] dark:text-[#67E8F9]">
                   Our Vision
                 </p>
-                <h3 className="mt-2 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-3 font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   Become the enduring technology partner teams return to.
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
                   Success means shipping systems that stay fast, secure, and adaptable years after launch—backed by clear documentation and relationships built on transparency.
                 </p>
               </div>
@@ -231,7 +181,7 @@ export default function AboutPage() {
       {/* Our Team & Practice Squads */}
       <section
         id="team"
-        className="border-b border-slate-200 bg-[#F7F9FC] py-12 sm:py-20 lg:py-24 dark:border-white/10 dark:bg-[#0B1020]"
+        className="border-b border-slate-200 bg-[#F6F8FB] py-16 sm:py-24 dark:border-white/[0.08] dark:bg-[#0B1020]"
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -246,53 +196,48 @@ export default function AboutPage() {
             </LinkButton>
           </div>
 
-          <StaggerContainer className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAM_SQUADS.map((member) => {
-              const Icon = TEAM_ICONS[member.id] ?? Users;
-              return (
-                <StaggerItem key={member.id}>
-                  <div className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors duration-150 hover:border-slate-300 dark:border-white/10 dark:bg-[#080D1A] dark:hover:border-white/25">
-                    <div className="flex items-start justify-between gap-3">
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${TEAM_ACCENT_STYLES[member.accent]}`}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
-                        {member.department}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-                      {member.role}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                      {member.summary}
-                    </p>
-
-                    <p className="mt-auto border-t border-slate-100 pt-4 text-xs text-slate-600 dark:border-white/10 dark:text-slate-400">
-                      {member.skills.join(' · ')}
-                    </p>
+          <StaggerContainer className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {TEAM_SQUADS.map((member, idx) => (
+              <StaggerItem key={member.id}>
+                <div className="flex h-full flex-col border-t border-slate-300 pt-6 dark:border-white/15">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {member.department}
+                    </span>
+                    <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                      0{idx + 1}
+                    </span>
                   </div>
-                </StaggerItem>
-              );
-            })}
+
+                  <h3 className="mt-3 font-display text-xl font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                    {member.role}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {member.summary}
+                  </p>
+
+                  <p className="mt-auto pt-5 text-xs text-slate-500 dark:text-slate-400">
+                    {member.skills.join(' · ')}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
           </StaggerContainer>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-[#080D1A]">
+          <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08]">
             <p className="text-sm text-slate-600 dark:text-slate-400">
               Want to collaborate with our engineers or build your career with {COMPANY_INFO.name}?
             </p>
-            <div className="flex flex-wrap items-center gap-5 shrink-0">
+            <div className="flex flex-wrap items-center gap-6 shrink-0">
               <Link
                 to="/careers"
-                className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] underline underline-offset-2 dark:text-[#67E8F9]"
+                className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#2948D6] underline underline-offset-4 decoration-[#2948D6]/40 hover:decoration-[#2948D6] dark:text-[#67E8F9] dark:decoration-[#67E8F9]/40"
               >
                 View open roles
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-slate-800 hover:text-[#2948D6] dark:text-slate-200 dark:hover:text-[#67E8F9]"
+                className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-slate-900 hover:text-[#2948D6] dark:text-slate-200 dark:hover:text-[#67E8F9]"
               >
                 <span>Talk to our team</span>
                 <ArrowRight className="h-4 w-4" />
@@ -302,90 +247,71 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Studio Standards & Working Culture */}
-      <section className="border-b border-slate-200 py-12 sm:py-20 lg:py-24 dark:border-white/10">
+      {/* Studio Standards */}
+      <section className="border-b border-slate-200 py-16 sm:py-24 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <SectionHeading
-            kicker="How We Operate"
-            title="Consistent engineering standards on every project."
-            description="Predictable delivery comes from clear habits practiced across design, development, QA, and launch."
-          />
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+              <SectionHeading
+                kicker="How We Operate"
+                title="Consistent engineering standards on every project."
+                description="Predictable delivery comes from clear habits practiced across design, development, QA, and launch."
+              />
+            </div>
 
-          <div className="mt-10 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0B1020]">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-              {STUDIO_STANDARDS.map((item, idx) => {
-                const isLastMobile = idx === STUDIO_STANDARDS.length - 1;
-                const isLastRowMd = idx >= STUDIO_STANDARDS.length - 2;
-                const isLastRowLg = idx >= STUDIO_STANDARDS.length - 3;
-
-                return (
-                  <div
-                    key={item.title}
-                    className={`flex items-start gap-3.5 p-5 sm:p-6 border-slate-200 dark:border-white/10 ${
-                      isLastMobile ? '' : 'border-b'
-                    } ${isLastRowMd ? 'md:border-b-0' : 'md:border-b'} ${
-                      isLastRowLg ? 'lg:border-b-0' : 'lg:border-b'
-                    } ${idx % 2 === 0 ? 'md:border-r lg:border-r-0' : ''} ${
-                      idx % 3 !== 2 ? 'lg:border-r' : ''
-                    }`}
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#2948D6] dark:text-[#67E8F9]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                        {item.description}
-                      </p>
-                    </div>
+            <div className="lg:col-span-8 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
+              {STUDIO_STANDARDS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6"
+                >
+                  <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9] sm:col-span-2 sm:pt-1">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {item.description}
+                    </p>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* Core Values */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#0B1020]">
+      <section className="py-16 sm:py-24 border-b border-slate-200 bg-[#F6F8FB] dark:border-white/[0.08] dark:bg-[#0B1020]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <SectionHeading
             kicker="Core Values"
             title="Principles that guide every architecture and design call."
           />
           <StaggerContainer className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {COMPANY_VALUES.map((val, idx) => {
-              const Icon = VALUE_ICONS[idx % VALUE_ICONS.length];
-              return (
-                <StaggerItem key={val.title}>
-                  <div className="border-t border-slate-300 dark:border-white/15 pt-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                      <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
-                        0{idx + 1}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                      {val.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                      {val.description}
-                    </p>
-                  </div>
-                </StaggerItem>
-              );
-            })}
+            {COMPANY_VALUES.map((val, idx) => (
+              <StaggerItem key={val.title}>
+                <div className="border-t border-slate-300 dark:border-white/15 pt-5">
+                  <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                    {val.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {val.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
           </StaggerContainer>
         </div>
       </section>
 
       {/* Journey */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 dark:border-white/10">
+      <section className="py-16 sm:py-24 border-b border-slate-200 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <SectionHeading
             kicker="Our Journey"
@@ -397,10 +323,10 @@ export default function AboutPage() {
                 key={step.year}
                 className="border-t border-slate-300 pt-5 dark:border-white/15"
               >
-                <p className="font-mono text-xs font-semibold text-[#2948D6] dark:text-[#67E8F9]">
+                <p className="font-mono text-xs font-medium text-[#2948D6] dark:text-[#67E8F9] tabular-nums">
                   {step.year}
                 </p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-slate-900 dark:text-white">
+                <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -413,7 +339,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Disciplines */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 bg-[#F7F9FC] dark:border-white/10 dark:bg-[#0B1020]">
+      <section className="py-16 sm:py-24 border-b border-slate-200 bg-[#F6F8FB] dark:border-white/[0.08] dark:bg-[#0B1020]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
@@ -426,80 +352,69 @@ export default function AboutPage() {
             </LinkButton>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {CORE_DISCIPLINES.map((discipline, idx) => {
-              const Icon = DISCIPLINE_ICONS[idx % DISCIPLINE_ICONS.length];
-              return (
-                <div
-                  key={discipline.number}
-                  className="border-t border-slate-300 pt-5 dark:border-white/15"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
-                      {discipline.number}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">
-                    {discipline.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {discipline.focus}
-                  </p>
-                </div>
-              );
-            })}
+            {CORE_DISCIPLINES.map((discipline) => (
+              <div
+                key={discipline.number}
+                className="border-t border-slate-300 pt-5 dark:border-white/15"
+              >
+                <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                  {discipline.number}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                  {discipline.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {discipline.focus}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Engagement Models */}
-      <section className="py-12 sm:py-20 lg:py-24 border-b border-slate-200 dark:border-white/10">
+      <section className="py-16 sm:py-24 border-b border-slate-200 dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <SectionHeading
             kicker="How We Engage"
             title="Flexible collaboration built around your roadmap."
             description="Choose the engagement structure that fits your stage—every option includes direct engineer access and full ownership."
           />
-          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3 border-t border-slate-200 pt-8 dark:border-white/10">
-            {ENGAGEMENT_MODELS.map((model, idx) => {
-              const Icon = MODEL_ICONS[idx % MODEL_ICONS.length];
-              return (
-                <div key={model.number} className="flex flex-col">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 dark:border-white/12 dark:bg-white/[0.03] dark:text-slate-300">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <span className="text-xs text-slate-600 dark:text-slate-400">
-                      {model.cadence}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-slate-900 dark:text-white">
-                    {model.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">
-                    Best for: {model.bestFor}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {model.description}
-                  </p>
-                  <ul className="mt-5 space-y-1.5 border-t border-slate-200 pt-4 text-sm text-slate-700 dark:border-white/10 dark:text-slate-300">
-                    {model.included.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3 border-t border-slate-200 pt-8 dark:border-white/[0.08]">
+            {ENGAGEMENT_MODELS.map((model) => (
+              <div key={model.number} className="flex flex-col">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-mono text-xs tabular-nums text-[#2948D6] dark:text-[#67E8F9]">
+                    {model.number}
+                  </span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {model.cadence}
+                  </span>
                 </div>
-              );
-            })}
+                <h3 className="mt-3 font-display text-xl font-semibold tracking-[-0.02em] text-slate-950 dark:text-white">
+                  {model.title}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Best for: {model.bestFor}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {model.description}
+                </p>
+                <ul className="mt-5 space-y-1.5 border-t border-slate-200 pt-4 text-sm text-slate-700 dark:border-white/[0.08] dark:text-slate-300">
+                  {model.included.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Studio Facts & Location */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#F7F9FC] dark:bg-[#0B1020]">
+      <section className="py-16 sm:py-20 bg-[#F6F8FB] dark:bg-[#0B1020]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <SectionHeading
                 kicker="Studio Details"
@@ -528,22 +443,21 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <dl className="lg:col-span-7 grid grid-cols-1 gap-x-8 sm:grid-cols-2 divide-y divide-slate-200 border-t border-slate-200 sm:border-t-0 sm:divide-y-0 dark:divide-white/[0.08] dark:border-white/[0.08]">
               {STUDIO_FACTS.map((fact) => (
                 <div
                   key={fact.label}
-                  className="rounded-xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#080D1A]"
+                  className="py-5 sm:border-t sm:border-slate-200 dark:sm:border-white/[0.08]"
                 >
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
-                    <Globe className="h-3.5 w-3.5 text-[#2948D6] dark:text-[#67E8F9]" aria-hidden="true" />
-                    <span>{fact.label}</span>
-                  </div>
-                  <p className="mt-2 font-display text-base font-semibold text-slate-900 dark:text-white">
+                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1.5 font-display text-base font-semibold tracking-[-0.015em] text-slate-950 dark:text-white">
                     {fact.value}
-                  </p>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </section>

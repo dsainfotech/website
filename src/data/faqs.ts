@@ -1,4 +1,5 @@
 import { FaqItem } from '../types';
+import { CONTACT_DETAILS } from '../config/contact';
 import { SITE_CONFIG } from '../config/site';
 
 export const GENERAL_FAQS: FaqItem[] = [
@@ -51,9 +52,15 @@ export const GENERAL_FAQS: FaqItem[] = [
       'Yes. We integrate payment processors like Stripe, CRMs, ERPs, shipping carriers, SMS/email providers, authentication systems, and custom REST or GraphQL services with robust error handling and webhook safety.',
   },
   {
+    id: 'faq-location',
+    question: 'Where is DSA Infotech located and which areas do you serve?',
+    answer:
+      `${SITE_CONFIG.legalName} is headquartered in ${CONTACT_DETAILS.addressWithAlt}. We partner with startups, SMEs, and enterprises across ${CONTACT_DETAILS.city}, ${CONTACT_DETAILS.region}, and ${CONTACT_DETAILS.country}—as well as international clients worldwide—for custom software development, IT services, SaaS platforms, web and mobile apps, AI integration, cloud systems, and domain solutions.`,
+  },
+  {
     id: 'faq-global',
     question: 'Do you work with international clients?',
     answer:
-      `Yes. Headquartered in ${SITE_CONFIG.shortLocation}, our delivery process is built for collaboration across ${SITE_CONFIG.country}, India, the Middle East, Europe, North America, and Asia-Pacific with overlapping meeting windows, clear async updates, and shared project boards.`,
+      `Yes. Headquartered in ${SITE_CONFIG.shortLocation}, our delivery process is built for collaboration across ${SITE_CONFIG.country}, India, the Middle East, Europe, North America, and Asia-Pacific with clear async updates, milestone demos, and shared project boards.`,
   },
 ];
