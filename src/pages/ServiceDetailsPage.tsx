@@ -9,7 +9,7 @@ import { ServiceCard } from '../components/cards/ServiceCard';
 import { FinalCtaSection } from '../components/sections/FinalCtaSection';
 import { DomainsForSaleSection } from '../components/sections/DomainsForSaleSection';
 import { TechIcon } from '../components/common/TechIcon';
-import { SITE_CONFIG, getRelatedServices, getServiceBySlug } from '../data';
+import { CONTACT_DETAILS, SITE_CONFIG, getRelatedServices, getServiceBySlug } from '../data';
 import { getLucideIcon } from '../utils/iconMap';
 
 export default function ServiceDetailsPage() {
@@ -45,6 +45,14 @@ export default function ServiceDetailsPage() {
       description: service.summary,
       url: `${SITE_URL}/services/${service.slug}`,
       inLanguage: 'en',
+      areaServed: [
+        { '@type': 'City', name: CONTACT_DETAILS.city },
+        { '@type': 'AdministrativeArea', name: `${CONTACT_DETAILS.district} District` },
+        { '@type': 'AdministrativeArea', name: CONTACT_DETAILS.legacyRegion },
+        { '@type': 'AdministrativeArea', name: CONTACT_DETAILS.region, alternateName: CONTACT_DETAILS.regionAlt },
+        { '@type': 'Country', name: CONTACT_DETAILS.country },
+        { '@type': 'Place', name: 'Worldwide' },
+      ],
       provider: {
         '@type': 'Organization',
         '@id': SITE_CONFIG.schemaIds.organization,
@@ -82,9 +90,9 @@ export default function ServiceDetailsPage() {
         canonicalPath={`/services/${service.slug}`}
         keywords={[
           service.title,
+          ...CONTACT_DETAILS.localSeoRegions.map((loc) => `${service.title} in ${loc}`),
           service.category,
           SITE_CONFIG.name,
-          SITE_CONFIG.shortLocation,
         ]}
         schema={schema}
       />

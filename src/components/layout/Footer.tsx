@@ -4,6 +4,7 @@ import { BrandMark } from '../common/BrandMark';
 import { SocialIcon } from '../common/SocialIcon';
 import {
   COMPANY_INFO,
+  CONTACT_DETAILS,
   SERVICES_DATA,
   SITE_CONFIG,
   SITE_METRICS,
@@ -30,7 +31,7 @@ export function Footer() {
               {COMPANY_INFO.description}
             </p>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
-              {COMPANY_INFO.availability}
+              Serving {CONTACT_DETAILS.serviceAreaLine}.
             </p>
           </div>
 

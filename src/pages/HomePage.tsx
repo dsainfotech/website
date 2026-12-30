@@ -46,13 +46,20 @@ export default function HomePage() {
         canonicalPath={SITE_CONFIG.routes.home}
         keywords={[
           SITE_CONFIG.name,
-          `software engineering ${CONTACT_DETAILS.country}`,
-          'custom software development',
-          `web development ${CONTACT_DETAILS.city}`,
-          'mobile app development',
-          'SaaS development',
+          SITE_CONFIG.legalName,
+          ...CONTACT_DETAILS.localSeoRegions.map((loc) => `software development in ${loc}`),
+          `IT company in ${CONTACT_DETAILS.city}`,
+          `custom software development ${CONTACT_DETAILS.country}`,
+          `SaaS product development ${CONTACT_DETAILS.country}`,
+          `website development ${CONTACT_DETAILS.city}`,
+          `mobile app development ${CONTACT_DETAILS.city}`,
+          `SEO services ${CONTACT_DETAILS.city}`,
+          `software company ${CONTACT_DETAILS.regionAlt}`,
+          `software company ${CONTACT_DETAILS.legacyRegion}`,
+          'CRM development',
           'AI integration',
           'cloud solutions',
+          'domain solutions Nepal',
         ]}
         schema={HOME_SCHEMA}
       />

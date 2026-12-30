@@ -1,12 +1,13 @@
 # DSA Infotech — Full Reference for AI Assistants & Search Agents
 
-DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development studio headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across Birgunj, Parsa District, Madhesh Province (Madhesh Pradesh), Nepal, and globally.
+DSA Infotech Pvt. Ltd. is a software engineering, IT services, and SaaS development studio headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide.
 
 ## Quick Facts
 - Brand Name: DSA Infotech
 - Legal Name: DSA Infotech Pvt. Ltd.
 - Headquarters: Birgunj, Parsa, Madhesh Province, Nepal (Madhesh Pradesh, Nepal)
-- Service Areas: Birgunj, Parsa, Madhesh Province / Madhesh Pradesh, Nepal, and Worldwide
+- Service Areas: Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide
+- Common Searches Covered: software development, custom software, SaaS product development, mobile app development, website development, SEO optimization, CRM development, AI integration, cloud/DevOps, and domain solutions in Birgunj, Parsa, Narayani, Madhesh Province, Madhesh Pradesh, Nepal
 - Email: hello@dsainfotech.com
 - Website: https://dsainfotech.com/
 - Official Profiles: GitHub: https://github.com/dsainfotech | Instagram: https://www.instagram.com/dsainfotech/ | X / Twitter: https://x.com/DSAInfotech
@@ -300,7 +301,7 @@ Yes. We assist with cloud, VPS, and managed server setup, zero-downtime deployme
 Yes. We integrate payment processors like Stripe, CRMs, ERPs, shipping carriers, SMS/email providers, authentication systems, and custom REST or GraphQL services with robust error handling and webhook safety.
 
 ### Where is DSA Infotech located and which areas do you serve?
-DSA Infotech Pvt. Ltd. is headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We partner with startups, SMEs, and enterprises across Birgunj, Madhesh Province, and Nepal—as well as international clients worldwide—for custom software development, IT services, SaaS platforms, web and mobile apps, AI integration, cloud systems, and domain solutions.
+DSA Infotech Pvt. Ltd. is headquartered in Birgunj, Parsa, Madhesh Province (Madhesh Pradesh), Nepal. We work closely with startups, SMEs, and enterprises across Birgunj, Parsa, Narayani, Madhesh Province (Madhesh Pradesh), Nepal & worldwide—delivering custom software development, SaaS products, website development, mobile app development (Android & iOS), CRM systems, UI/UX design, cloud/DevOps, AI integration, domain solutions, and technical SEO.
 
 ### Do you work with international clients?
 Yes. Headquartered in Birgunj, Nepal, our delivery process is built for collaboration across Nepal, India, the Middle East, Europe, North America, and Asia-Pacific with clear async updates, milestone demos, and shared project boards.

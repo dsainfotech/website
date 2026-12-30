@@ -133,7 +133,7 @@ function buildBreadcrumb(siteUrl, items) {
   };
 }
 
-function renderShellHtml({ siteConfig, companyInfo, heading, lead, bodyHtml }) {
+function renderShellHtml({ siteConfig, companyInfo, contactDetails, heading, lead, bodyHtml }) {
   const navLinks = [
     { label: 'Home', to: '/' },
     { label: 'Services', to: '/services' },
@@ -160,7 +160,7 @@ function renderShellHtml({ siteConfig, companyInfo, heading, lead, bodyHtml }) {
     ${bodyHtml}
   </main>
   <footer>
-    <p>${escapeHtml(companyInfo.legalName)} · ${escapeHtml(companyInfo.address)} · <a href="mailto:${escapeHtml(companyInfo.email)}">${escapeHtml(companyInfo.email)}</a></p>
+    <p>${escapeHtml(companyInfo.legalName)} · Serving ${escapeHtml(contactDetails.serviceAreaLine)} · <a href="mailto:${escapeHtml(companyInfo.email)}">${escapeHtml(companyInfo.email)}</a></p>
     <p><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-and-conditions">Terms &amp; Conditions</a> · <a href="/sitemap.xml">Sitemap</a></p>
   </footer>
 </div>`;
@@ -193,13 +193,20 @@ function buildRoutes(data) {
       description: SITE_CONFIG.defaultDescription,
       keywords: [
         SITE_CONFIG.name,
-        `software engineering ${data.CONTACT_DETAILS.country}`,
-        'custom software development',
-        `web development ${data.CONTACT_DETAILS.city}`,
-        'mobile app development',
-        'SaaS development',
+        SITE_CONFIG.legalName,
+        ...data.CONTACT_DETAILS.localSeoRegions.map((loc) => `software development in ${loc}`),
+        `IT company in ${data.CONTACT_DETAILS.city}`,
+        `custom software development ${data.CONTACT_DETAILS.country}`,
+        `SaaS product development ${data.CONTACT_DETAILS.country}`,
+        `website development ${data.CONTACT_DETAILS.city}`,
+        `mobile app development ${data.CONTACT_DETAILS.city}`,
+        `SEO services ${data.CONTACT_DETAILS.city}`,
+        `software company ${data.CONTACT_DETAILS.regionAlt}`,
+        `software company ${data.CONTACT_DETAILS.legacyRegion}`,
+        'CRM development',
         'AI integration',
         'cloud solutions',
+        'domain solutions Nepal',
       ],
       schema: [
         {
@@ -235,6 +242,10 @@ function buildRoutes(data) {
       <h2>Selected Projects</h2>
       <ul>${featuredProjects.map((p) => `<li><a href="/portfolio/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a> (${escapeHtml(p.category)}) — ${escapeHtml(p.shortDescription)}</li>`).join('')}</ul>
       <p><a href="/portfolio">View all ${SITE_METRICS.projectCount} live projects</a></p>
+    </section>
+    <section>
+      <h2>Service Areas</h2>
+      <p>Serving ${escapeHtml(data.CONTACT_DETAILS.serviceAreaLine)} with custom software development, SaaS products, website development, mobile app development, and SEO optimization.</p>
     </section>
     <section>
       <h2>Frequently Asked Questions</h2>
@@ -545,6 +556,14 @@ function buildRoutes(data) {
         description: service.summary,
         url: `${siteUrl}/services/${service.slug}`,
         inLanguage: 'en',
+        areaServed: [
+          { '@type': 'City', name: data.CONTACT_DETAILS.city },
+          { '@type': 'AdministrativeArea', name: `${data.CONTACT_DETAILS.district} District` },
+          { '@type': 'AdministrativeArea', name: data.CONTACT_DETAILS.legacyRegion },
+          { '@type': 'AdministrativeArea', name: data.CONTACT_DETAILS.region, alternateName: data.CONTACT_DETAILS.regionAlt },
+          { '@type': 'Country', name: data.CONTACT_DETAILS.country },
+          { '@type': 'Place', name: 'Worldwide' },
+        ],
         provider: {
           '@type': 'Organization',
           '@id': SITE_CONFIG.schemaIds.organization,
@@ -583,7 +602,12 @@ function buildRoutes(data) {
       changefreq: 'monthly',
       title: `${service.title} – ${SITE_CONFIG.name}`,
       description: service.summary,
-      keywords: [service.title, service.category, SITE_CONFIG.name, SITE_CONFIG.shortLocation],
+      keywords: [
+        service.title,
+        ...data.CONTACT_DETAILS.localSeoRegions.map((loc) => `${service.title} in ${loc}`),
+        service.category,
+        SITE_CONFIG.name,
+      ],
       schema,
       heading: service.heroHeadline,
       lead: service.introduction,
@@ -674,7 +698,7 @@ function buildRoutes(data) {
   return routes;
 }
 
-function applySeoToTemplate(template, route, siteConfig, companyInfo) {
+function applySeoToTemplate(template, route, siteConfig, companyInfo, contactDetails) {
   const siteUrl = siteConfig.url;
   const hostname = new URL(siteUrl).hostname;
   const pathKey = normalizePath(route.path);
@@ -754,6 +778,7 @@ function applySeoToTemplate(template, route, siteConfig, companyInfo) {
   const shellHtml = renderShellHtml({
     siteConfig,
     companyInfo,
+    contactDetails,
     heading: route.heading,
     lead: route.lead,
     bodyHtml: route.bodyHtml,
@@ -788,6 +813,7 @@ export function applyContactDetailsToHtml(html, contact) {
   const areaServedNodes = [
     { '@type': 'City', name: contact.city },
     { '@type': 'AdministrativeArea', name: `${contact.district} District` },
+    { '@type': 'AdministrativeArea', name: contact.legacyRegion },
     { '@type': 'AdministrativeArea', name: contact.region, alternateName: contact.regionAlt },
     { '@type': 'Country', name: contact.country },
     { '@type': 'Place', name: 'Worldwide' },
@@ -881,11 +907,11 @@ function buildLlmsTxt(data) {
   return [
     `# ${SITE_CONFIG.name} (${COMPANY_INFO.legalName})`,
     '',
-    `> ${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development company headquartered in ${CONTACT_DETAILS.addressWithAlt}. We build custom software, web applications, mobile apps, multi-tenant SaaS platforms, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across ${CONTACT_DETAILS.regionalLocation}, and worldwide.`,
+    `> ${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development company headquartered in ${CONTACT_DETAILS.addressWithAlt}. We build custom software, SaaS products, website development, mobile app development, CRM systems, AI integrations, UI/UX design, cloud/DevOps infrastructure, technical SEO, and domain solutions for startups, growing businesses, and enterprises across ${CONTACT_DETAILS.serviceAreaLine}.`,
     '',
     `- Legal Name: ${COMPANY_INFO.legalName}`,
     `- Location: ${CONTACT_DETAILS.address} (${CONTACT_DETAILS.regionAlt}, ${CONTACT_DETAILS.country})`,
-    `- Service Areas: ${CONTACT_DETAILS.city}, ${CONTACT_DETAILS.district} District, ${CONTACT_DETAILS.region} (${CONTACT_DETAILS.regionAlt}), ${CONTACT_DETAILS.country}, and Worldwide`,
+    `- Service Areas: ${CONTACT_DETAILS.serviceAreaLine}`,
     `- Contact Email: ${CONTACT_DETAILS.email}`,
     `- Website: ${siteUrl}/`,
     `- Official Profiles: ${CONTACT_DETAILS.socials.map((s) => `${s.label} (${s.href})`).join(', ')}`,
@@ -947,13 +973,14 @@ function buildLlmsFullTxt(data) {
   const sections = [
     `# ${SITE_CONFIG.name} — Full Reference for AI Assistants & Search Agents`,
     '',
-    `${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development studio headquartered in ${CONTACT_DETAILS.addressWithAlt}. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across ${CONTACT_DETAILS.city}, ${CONTACT_DETAILS.district} District, ${CONTACT_DETAILS.region} (${CONTACT_DETAILS.regionAlt}), ${CONTACT_DETAILS.country}, and globally.`,
+    `${COMPANY_INFO.legalName} is a software engineering, IT services, and SaaS development studio headquartered in ${CONTACT_DETAILS.addressWithAlt}. Founded to give businesses reliable senior-grade engineering without agency bloat, we serve clients across ${CONTACT_DETAILS.serviceAreaLine}.`,
     '',
     '## Quick Facts',
     `- Brand Name: ${SITE_CONFIG.name}`,
     `- Legal Name: ${COMPANY_INFO.legalName}`,
     `- Headquarters: ${CONTACT_DETAILS.address} (${CONTACT_DETAILS.regionAlt}, ${CONTACT_DETAILS.country})`,
-    `- Service Areas: ${CONTACT_DETAILS.city}, ${CONTACT_DETAILS.district}, ${CONTACT_DETAILS.region} / ${CONTACT_DETAILS.regionAlt}, ${CONTACT_DETAILS.country}, and Worldwide`,
+    `- Service Areas: ${CONTACT_DETAILS.serviceAreaLine}`,
+    `- Common Searches Covered: software development, custom software, SaaS product development, mobile app development, website development, SEO optimization, CRM development, AI integration, cloud/DevOps, and domain solutions in ${CONTACT_DETAILS.localSeoRegions.join(', ')}`,
     `- Email: ${CONTACT_DETAILS.email}`,
     `- Website: ${siteUrl}/`,
     `- Official Profiles: ${CONTACT_DETAILS.socials.map((s) => `${s.label}: ${s.href}`).join(' | ')}`,
@@ -1099,12 +1126,12 @@ export async function runSeoPrerender(rootDir, distDir) {
 
   const rawTemplate = fs.readFileSync(indexHtmlPath, 'utf8');
   const data = await loadSiteData(rootDir);
-  const { SITE_CONFIG, COMPANY_INFO } = data;
+  const { SITE_CONFIG, COMPANY_INFO, CONTACT_DETAILS } = data;
   const template = enrichBaseOrganizationSchema(rawTemplate, data);
   const routes = buildRoutes(data);
 
   for (const route of routes) {
-    const rendered = applySeoToTemplate(template, route, SITE_CONFIG, COMPANY_INFO);
+    const rendered = applySeoToTemplate(template, route, SITE_CONFIG, COMPANY_INFO, CONTACT_DETAILS);
     if (route.path === '/') {
       fs.writeFileSync(indexHtmlPath, rendered, 'utf8');
     } else {
@@ -1129,6 +1156,7 @@ export async function runSeoPrerender(rootDir, distDir) {
     },
     SITE_CONFIG,
     COMPANY_INFO,
+    CONTACT_DETAILS,
   );
   fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf8');
 

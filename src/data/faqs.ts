@@ -55,7 +55,7 @@ export const GENERAL_FAQS: FaqItem[] = [
     id: 'faq-location',
     question: 'Where is DSA Infotech located and which areas do you serve?',
     answer:
-      `${SITE_CONFIG.legalName} is headquartered in ${CONTACT_DETAILS.addressWithAlt}. We partner with startups, SMEs, and enterprises across ${CONTACT_DETAILS.city}, ${CONTACT_DETAILS.region}, and ${CONTACT_DETAILS.country}—as well as international clients worldwide—for custom software development, IT services, SaaS platforms, web and mobile apps, AI integration, cloud systems, and domain solutions.`,
+      `${SITE_CONFIG.legalName} is headquartered in ${CONTACT_DETAILS.addressWithAlt}. We work closely with startups, SMEs, and enterprises across ${CONTACT_DETAILS.serviceAreaLine}—delivering custom software development, SaaS products, website development, mobile app development (Android & iOS), CRM systems, UI/UX design, cloud/DevOps, AI integration, domain solutions, and technical SEO.`,
   },
   {
     id: 'faq-global',

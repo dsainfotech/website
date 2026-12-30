@@ -6,6 +6,7 @@ export interface SocialProfile {
 
 const CITY = 'Birgunj';
 const DISTRICT = 'Parsa';
+const LEGACY_REGION = 'Narayani';
 const REGION = 'Madhesh Province';
 const REGION_ALT = 'Madhesh Pradesh';
 const COUNTRY = 'Nepal';
@@ -29,6 +30,7 @@ export const CONTACT_DETAILS = {
   // Office location & address
   city: CITY,
   district: DISTRICT,
+  legacyRegion: LEGACY_REGION,
   region: REGION,
   regionAlt: REGION_ALT,
   country: COUNTRY,
@@ -38,15 +40,26 @@ export const CONTACT_DETAILS = {
   regionalLocation: `${CITY}, ${REGION}, ${COUNTRY}`,
   address: `${CITY}, ${DISTRICT}, ${REGION}, ${COUNTRY}`,
   addressWithAlt: `${CITY}, ${DISTRICT}, ${REGION} (${REGION_ALT}), ${COUNTRY}`,
+  serviceAreaLine: `${CITY}, ${DISTRICT}, ${LEGACY_REGION}, ${REGION} (${REGION_ALT}), ${COUNTRY} & worldwide`,
 
   // Service areas (used in JSON-LD, llms.txt, llms-full.txt, ard.json)
   areaServed: [
     CITY,
     `${DISTRICT} District`,
+    LEGACY_REGION,
     REGION,
     REGION_ALT,
     COUNTRY,
     'Worldwide',
+  ] as const,
+
+  localSeoRegions: [
+    CITY,
+    DISTRICT,
+    LEGACY_REGION,
+    REGION,
+    REGION_ALT,
+    COUNTRY,
   ] as const,
 
   // Official social profiles & handles
